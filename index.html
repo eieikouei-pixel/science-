@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>ChemMaster v2.2 - 大学受験化学</title>
+<title>ChemMaster v2.3 - 大学受験化学</title>
 <link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;ChemMaster 大学受験化学&quot;,&quot;short_name&quot;:&quot;ChemMaster&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#ffffff&quot;,&quot;theme_color&quot;:&quot;#ffffff&quot;}">
 <style>
 :root{
@@ -19,10 +19,10 @@
   --sh:0 1px 3px rgba(15,23,42,.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:15px;line-height:1.55;height:100dvh;overflow:hidden}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:15px;line-height:1.55;height:100svh;height:100dvh;overflow:hidden}
 button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}
 input,textarea,select{font-family:inherit;font-size:14px;color:var(--tx);background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px}
-.app{max-width:600px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+.app{max-width:600px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:var(--bg)}
 .scr{display:none;flex-direction:column;height:100%;overflow:hidden}
 .scr.on{display:flex}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--bd2);flex-shrink:0;gap:8px}
@@ -31,9 +31,9 @@ input,textarea,select{font-family:inherit;font-size:14px;color:var(--tx);backgro
 .hd-acts{display:flex;align-items:center;gap:6px}
 .icon-btn{padding:7px 11px;border-radius:10px;background:var(--bg3);border:1px solid var(--bd2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
 .icon-btn:active{transform:scale(.96)}
-.body{flex:1;overflow-y:auto;padding:12px 14px 20px;-webkit-overflow-scrolling:touch}
-.ft{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--bd2);display:flex;gap:8px;flex-shrink:0}
-.btn{flex:1;padding:13px 12px;border-radius:12px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s}
+.body{flex:1;overflow-y:auto;padding:12px 14px 24px;-webkit-overflow-scrolling:touch}
+.ft{padding:10px 14px calc(28px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--bd2);display:flex;gap:10px;flex-shrink:0;box-shadow:0 -2px 8px rgba(15,23,42,.04)}
+.btn{flex:1;padding:12px 10px;border-radius:12px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s}
 .btn:active{transform:scale(.97)}
 .btn-p{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 2px 6px rgba(2,132,199,.25)}
 .btn-s{background:var(--bg3);border:1px solid var(--bd);color:var(--tx)}
@@ -64,10 +64,10 @@ input,textarea,select{font-family:inherit;font-size:14px;color:var(--tx);backgro
 .unit-r{font-size:12.5px;font-weight:800;color:var(--ac);white-space:nowrap}
 .q-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .q-tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--ac-bg);color:var(--ac)}
-.q-text{font-size:16.5px;font-weight:700;line-height:1.6;margin-bottom:12px}
+.q-text{font-size:16px;font-weight:700;line-height:1.6;margin-bottom:10px}
 .svg-box{background:#fff;border:1px solid var(--bd2);border-radius:12px;padding:8px;margin:10px 0;text-align:center;overflow-x:auto}
-.svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.fc-box{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;background:var(--bg2);border:2px solid var(--bd2);border-radius:16px;box-shadow:var(--sh);cursor:pointer}
+.svg-box svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.fc-box{min-height:185px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;background:var(--bg2);border:2px solid var(--bd2);border-radius:16px;box-shadow:var(--sh);cursor:pointer}
 .fc-ans{width:100%;border-top:1px dashed var(--bd);margin-top:14px;padding-top:14px;text-align:left}
 .opt{width:100%;text-align:left;padding:13px 14px;border-radius:12px;background:var(--bg2);border:1.5px solid var(--bd);margin-bottom:8px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:10px}
 .opt:active{background:var(--bg3)}
@@ -101,7 +101,7 @@ body.mask-on .mk.rev{background:#fee2e2;color:#b91c1c}
 .pt-el.sel{outline:2px solid var(--ac);background:var(--ac-bg)}
 .pt-el b{display:block;font-size:12px}
 .pt-nm{background:#e0f2fe}.pt-mt{background:#fef3c7}.pt-tr{background:#ede9fe}.pt-ng{background:#dcfce7}
-.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 sub,sup{font-size:72%;line-height:0}
 </style>
@@ -112,7 +112,7 @@ sub,sup{font-size:72%;line-height:0}
 <!-- 1. ホーム画面 -->
 <section id="scr-home" class="scr on">
   <header class="hd">
-    <div class="hd-title">⚗️ ChemMaster <span class="badge">v2.2</span></div>
+    <div class="hd-title">⚗️ ChemMaster <span class="badge">v2.3</span></div>
     <div class="hd-acts">
       <button class="icon-btn" id="btn-go-ref">📖 資料</button>
       <button class="icon-btn" id="btn-go-data">⚙️</button>
@@ -272,12 +272,6 @@ function fmtChem(s){
   t = t.replace(/([A-Za-z\)\]])([0-9]+)/g,'$1<sub>$2</sub>');
   return t;
 }
-function fmtRef(s){
-  let t = fmtChem(s);
-  t = t.replace(/\[\[(#[0-9a-fA-F]{3,6})\]\]/g,'<span class="swatch" style="background:$1"></span>');
-  t = t.replace(/\{\{([\s\S]*?)\}\}/g,'<span class="mk" onclick="this.classList.toggle(\'rev\')">$1</span>');
-  return t;
-}
 function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -286,127 +280,174 @@ function toast(msg){
   toast._t = setTimeout(()=>el.classList.remove('on'), 2200);
 }
 
-// ===== 3. SVG図解ライブラリ =====
+// ===== 3. SVG図解ライブラリ (フロー進行連動・①②③段階表示対応) =====
+function sv(step, idx, ans){
+  if(step === undefined || step > idx) return ans;
+  return ['①','②','③','④'][idx] || '?';
+}
+function sc(step, idx, col='#0f172a'){
+  if(step === undefined) return col;
+  if(step > idx) return '#16a34a';
+  if(step === idx) return '#dc2626';
+  return '#64748b';
+}
 const SVG_LIB = {
-  kipp: () => `<svg viewBox="0 0 280 180" width="270"><rect width="280" height="180" rx="8" fill="#f8fafc"/>
-    <path d="M100,20 C75,20 75,55 100,60 L100,90 C70,95 70,130 100,135 L100,155 L140,155 L140,135 C170,130 170,95 140,90 L140,60 C165,55 165,20 140,20 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-    <rect x="115" y="55" width="10" height="75" fill="#bae6fd" stroke="#0284c7"/>
-    <circle cx="95" cy="108" r="5" fill="#94a3b8"/><circle cx="107" cy="112" r="5" fill="#94a3b8"/><circle cx="133" cy="108" r="5" fill="#94a3b8"/><circle cx="143" cy="113" r="5" fill="#94a3b8"/>
-    <line x1="155" y1="100" x2="210" y2="100" stroke="#334155" stroke-width="3"/><rect x="172" y="92" width="12" height="16" rx="2" fill="#dc2626"/>
-    <text x="195" y="42" font-size="11" font-weight="bold" fill="#0f172a">キップの装置</text>
-    <text x="180" y="62" font-size="10" fill="#475569">上: 希塩酸 HCl</text>
-    <text x="180" y="78" font-size="10" fill="#475569">中: 石灰石 CaCO3</text>
-    <text x="165" y="122" font-size="10" font-weight="bold" fill="#0284c7">活栓を開→CO2発生</text>
-    <text x="165" y="137" font-size="10" fill="#64748b">閉→液圧で分離し停止</text></svg>`,
+  kipp: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
+    <path d="M88,20 C63,20 63,55 88,60 L88,90 C58,95 58,130 88,135 L88,155 L128,155 L128,135 C158,130 158,95 128,90 L128,60 C153,55 153,20 128,20 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <rect x="103" y="55" width="10" height="75" fill="#bae6fd" stroke="#0284c7"/>
+    <circle cx="83" cy="108" r="5" fill="#94a3b8"/><circle cx="95" cy="112" r="5" fill="#94a3b8"/><circle cx="121" cy="108" r="5" fill="#94a3b8"/><circle cx="131" cy="113" r="5" fill="#94a3b8"/>
+    <line x1="143" y1="100" x2="188" y2="100" stroke="#334155" stroke-width="3"/><rect x="158" y="92" width="12" height="16" rx="2" fill="#dc2626"/>
+    <text x="172" y="34" font-size="11.5" font-weight="bold" fill="#0f172a">キップの装置</text>
+    <text x="166" y="52" font-size="10" fill="#475569">上: 希塩酸 / 中: CaCO₃</text>
+    <text x="166" y="72" font-size="10.5" font-weight="bold" fill="${sc(st,0,'#0284c7')}">発生気体: ${sv(st,0,'CO₂')}</text>
+    <text x="166" y="122" font-size="10" font-weight="bold" fill="${sc(st,1,'#0f172a')}">NH₃乾燥: ${sv(st,1,'ソーダ石灰')}</text>
+    <text x="166" y="140" font-size="10" font-weight="bold" fill="${sc(st,2,'#dc2626')}">濃H₂SO₄不可: ${sv(st,2,'H₂S')}</text>
+    <text x="150" y="174" text-anchor="middle" font-size="10" fill="#64748b">活栓を開→発生 / 閉→液圧で分離し停止</text></svg>`,
 
-  gas_collect: () => `<svg viewBox="0 0 300 130" width="290"><rect width="300" height="130" rx="8" fill="#f8fafc"/>
-    <g transform="translate(8,10)"><rect x="2" y="50" width="84" height="55" fill="#e0f2fe" stroke="#0284c7"/><rect x="26" y="18" width="36" height="52" fill="#fff" stroke="#334155"/><path d="M5,85 L44,85 L44,58" fill="none" stroke="#0f172a" stroke-width="2"/><text x="44" y="116" text-anchor="middle" font-size="10" font-weight="bold">水上置換(難溶)</text></g>
-    <g transform="translate(106,10)"><rect x="26" y="10" width="36" height="60" fill="#fff" stroke="#334155"/><path d="M12,92 L44,92 L44,24" fill="none" stroke="#0f172a" stroke-width="2"/><text x="44" y="116" text-anchor="middle" font-size="10" font-weight="bold">上方置換(軽・易溶)</text></g>
-    <g transform="translate(204,10)"><rect x="26" y="34" width="36" height="60" fill="#fff" stroke="#334155"/><path d="M12,18 L44,18 L44,82" fill="none" stroke="#0f172a" stroke-width="2"/><text x="44" y="116" text-anchor="middle" font-size="10" font-weight="bold">下方置換(重・易溶)</text></g></svg>`,
+  gas_collect: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 135"><rect width="300" height="135" rx="8" fill="#f8fafc"/>
+    <g transform="translate(8,8)"><rect x="2" y="48" width="84" height="50" fill="#e0f2fe" stroke="#0284c7"/><rect x="26" y="14" width="36" height="50" fill="#fff" stroke="#334155"/><path d="M5,82 L44,82 L44,54" fill="none" stroke="#0f172a" stroke-width="2"/><text x="44" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,1,'#0f172a')}">${st===undefined?'水上置換(難溶)':sv(st,1,'水上置換')}</text></g>
+    <g transform="translate(106,8)"><rect x="26" y="10" width="36" height="56" fill="#fff" stroke="#334155"/><path d="M12,86 L44,86 L44,24" fill="none" stroke="#0f172a" stroke-width="2"/><text x="44" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">上方置換(軽・易溶)</text></g>
+    <g transform="translate(204,8)"><rect x="26" y="32" width="36" height="56" fill="#fff" stroke="#334155"/><path d="M12,18 L44,18 L44,78" fill="none" stroke="#0f172a" stroke-width="2"/><text x="44" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">下方置換(重・易溶)</text></g>
+    <text x="150" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,0,'#0284c7')}">${st===undefined?'気体の捕集法':`発生: ${sv(st,0,'NO')} → 空気中で ${sv(st,2,'赤褐色のNO₂')}`}</text></svg>`,
 
-  daniell: () => `<svg viewBox="0 0 300 185" width="290"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
+  cl2_prep: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140"><rect width="300" height="140" rx="8" fill="#f8fafc"/>
+    <rect x="8" y="34" width="76" height="52" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="46" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">MnO₂+濃HCl</text><text x="46" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${sc(st,0,'#16a34a')}">→ ${sv(st,0,'Cl₂')}</text>
+    <text x="95" y="64" font-size="13" fill="#0f172a">→</text>
+    <rect x="108" y="34" width="66" height="52" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="141" y="52" text-anchor="middle" font-size="9" fill="#475569">HCl除去</text><text x="141" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="${sc(st,1,'#0284c7')}">${sv(st,1,'水')}</text>
+    <text x="185" y="64" font-size="13" fill="#0f172a">→</text>
+    <rect x="198" y="34" width="66" height="52" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="231" y="52" text-anchor="middle" font-size="9" fill="#475569">乾燥剤</text><text x="231" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${sc(st,2,'#dc2626')}">${sv(st,2,'濃硫酸')}</text>
+    <text x="280" y="64" font-size="12" font-weight="bold" fill="#0f172a">→捕</text>
+    <text x="150" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">塩素の実験室的製法と精製（下方置換で捕集）</text></svg>`,
+
+  daniell: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
     <path d="M62,48 L62,25 L238,25 L238,48" fill="none" stroke="#334155" stroke-width="2"/>
     <circle cx="150" cy="25" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="150" y="29" text-anchor="middle" font-size="11">💡</text>
-    <text x="100" y="18" font-size="10" font-weight="bold" fill="#dc2626">e⁻ →</text>
-    <text x="182" y="18" font-size="10" font-weight="bold" fill="#0284c7">← 電流</text>
+    <text x="100" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,1,'#dc2626')}">${st===undefined?'e⁻ →':sv(st,1,'e⁻: Zn→Cu')}</text>
+    <text x="200" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">← 電流</text>
     <rect x="35" y="55" width="230" height="105" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
     <line x1="150" y1="55" x2="150" y2="160" stroke="#94a3b8" stroke-width="4" stroke-dasharray="5,3"/>
-    <text x="150" y="70" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">素焼き板</text>
-    <rect x="52" y="45" width="20" height="82" fill="#94a3b8" stroke="#334155"/><text x="62" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Zn</text>
-    <rect x="228" y="45" width="20" height="82" fill="#d97706" stroke="#334155"/><text x="238" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Cu</text>
-    <text x="40" y="50" font-size="11" font-weight="bold">(−)</text><text x="254" y="50" font-size="11" font-weight="bold">(+)</text>
-    <text x="90" y="148" font-size="10" fill="#0f172a">ZnSO4aq</text><text x="175" y="148" font-size="10" fill="#0f172a">CuSO4aq</text>
-    <text x="150" y="176" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">ダニエル電池 (起電力 1.1V)</text></svg>`,
+    <text x="150" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">素焼き板</text>
+    <rect x="52" y="45" width="22" height="82" fill="#94a3b8" stroke="#334155"/><text x="63" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Zn</text>
+    <rect x="226" y="45" width="22" height="82" fill="#d97706" stroke="#334155"/><text x="237" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Cu</text>
+    <text x="38" y="50" font-size="11" font-weight="bold" fill="#0f172a">(−)</text><text x="252" y="50" font-size="11" font-weight="bold" fill="#0f172a">(+)</text>
+    <text x="110" y="114" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,0,'#dc2626')}">${st===undefined?'→ Zn²⁺':sv(st,0,'Zn→Zn²⁺+2e⁻')}</text>
+    <text x="195" y="114" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,2,'#0284c7')}">${st===undefined?'Cu²⁺ →':sv(st,2,'Cu析出・増加')}</text>
+    <text x="90" y="148" text-anchor="middle" font-size="10.5" fill="#0f172a">ZnSO₄aq</text><text x="210" y="148" text-anchor="middle" font-size="10.5" fill="#0f172a">CuSO₄aq</text>
+    <text x="150" y="176" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">ダニエル電池 (起電力 1.1V)</text></svg>`,
 
-  lead_bat: () => `<svg viewBox="0 0 300 185" width="290"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
+  lead_bat: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
     <path d="M75,48 L75,25 L225,25 L225,48" fill="none" stroke="#334155" stroke-width="2"/>
     <circle cx="150" cy="25" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="150" y="29" text-anchor="middle" font-size="11">💡</text>
-    <text x="102" y="18" font-size="10" font-weight="bold" fill="#dc2626">放電時 e⁻ →</text>
+    <text x="100" y="18" font-size="10" font-weight="bold" fill="#dc2626">放電時 e⁻ →</text>
     <text x="180" y="18" font-size="10" font-weight="bold" fill="#0284c7">← 電流</text>
     <rect x="45" y="55" width="210" height="105" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
-    <rect x="65" y="45" width="22" height="85" fill="#64748b" stroke="#334155"/><text x="76" y="90" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">Pb</text>
-    <rect x="213" y="45" width="22" height="85" fill="#78350f" stroke="#334155"/><text x="224" y="90" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">PbO2</text>
-    <text x="52" y="50" font-size="11" font-weight="bold">(−)</text><text x="242" y="50" font-size="11" font-weight="bold">(+)</text>
-    <text x="150" y="102" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">両極とも PbSO4(白) が付着</text>
-    <text x="150" y="148" text-anchor="middle" font-size="10.5" fill="#0f172a">希硫酸 H2SO4aq (放電で薄くなる)</text>
-    <text x="150" y="176" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">鉛蓄電池 (起電力 2.0V)</text></svg>`,
+    <rect x="65" y="45" width="24" height="85" fill="#64748b" stroke="#334155"/><text x="77" y="90" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">Pb</text>
+    <rect x="211" y="45" width="26" height="85" fill="#78350f" stroke="#334155"/><text x="224" y="90" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">PbO₂</text>
+    <text x="50" y="50" font-size="11" font-weight="bold" fill="#0f172a">(−)</text><text x="242" y="50" font-size="11" font-weight="bold" fill="#0f172a">(+)</text>
+    <text x="150" y="96" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${sc(st,0,'#dc2626')}">付着: ${sv(st,0,'両極ともPbSO₄(白)')}</text>
+    <text x="150" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,2,'#4f46e5')}">${st===undefined?'':'充電電源(+)→ '+sv(st,2,'正極(PbO₂)')}</text>
+    <text x="150" y="148" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,1,'#0f172a')}">希硫酸 H₂SO₄aq (${sv(st,1,'放電で薄くなる')})</text>
+    <text x="150" y="176" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">鉛蓄電池 (起電力 2.0V)</text></svg>`,
 
-  li_ion: () => `<svg viewBox="0 0 300 185" width="290"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
+  li_ion: () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185"><rect width="300" height="185" rx="8" fill="#f8fafc"/>
     <path d="M75,48 L75,25 L225,25 L225,48" fill="none" stroke="#334155" stroke-width="2"/>
     <circle cx="150" cy="25" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="150" y="29" text-anchor="middle" font-size="11">💡</text>
-    <text x="102" y="18" font-size="10" font-weight="bold" fill="#dc2626">放電時 e⁻ →</text>
+    <text x="100" y="18" font-size="10.5" font-weight="bold" fill="#dc2626">放電時 e⁻ →</text>
+    <text x="180" y="18" font-size="10.5" font-weight="bold" fill="#0284c7">← 電流</text>
     <rect x="45" y="55" width="210" height="105" fill="#ede9fe" stroke="#0f172a" stroke-width="2"/>
-    <rect x="58" y="65" width="48" height="80" fill="#334155" rx="4"/><text x="82" y="108" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">LiC6</text>
-    <rect x="194" y="65" width="48" height="80" fill="#4f46e5" rx="4"/><text x="218" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">LiCoO2</text>
+    <rect x="56" y="65" width="52" height="80" fill="#334155" rx="4"/><text x="82" y="108" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">LiC₆</text>
+    <rect x="190" y="65" width="56" height="80" fill="#4f46e5" rx="4"/><text x="218" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Li₁₋ₓCoO₂</text>
     <text x="150" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">Li⁺ ⇄</text>
-    <text x="150" y="120" text-anchor="middle" font-size="9.5" fill="#475569">有機溶媒＋Li塩</text>
-    <text x="48" y="50" font-size="11" font-weight="bold">(−)</text><text x="242" y="50" font-size="11" font-weight="bold">(+)</text>
-    <text x="150" y="176" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">リチウムイオン電池 (3.7V)</text></svg>`,
+    <text x="150" y="122" text-anchor="middle" font-size="9.5" fill="#475569">有機溶媒＋Li塩</text>
+    <text x="48" y="50" font-size="11" font-weight="bold" fill="#0f172a">(−)</text><text x="242" y="50" font-size="11" font-weight="bold" fill="#0f172a">(+)</text>
+    <text x="150" y="176" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">リチウムイオン電池 (3.7V)</text></svg>`,
 
-  fuel_cell: () => `<svg viewBox="0 0 300 150" width="290"><rect width="300" height="150" rx="8" fill="#f8fafc"/>
+  fuel_cell: () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><rect width="300" height="150" rx="8" fill="#f8fafc"/>
     <rect x="55" y="25" width="190" height="95" fill="#dcfce7" stroke="#0f172a" stroke-width="2"/>
     <rect x="75" y="35" width="18" height="75" fill="#64748b"/><rect x="207" y="35" width="18" height="75" fill="#64748b"/>
-    <text x="35" y="75" font-size="11" font-weight="bold" fill="#dc2626">H2 →</text>
-    <text x="250" y="75" font-size="11" font-weight="bold" fill="#0284c7">← O2</text>
-    <text x="84" y="20" text-anchor="middle" font-size="10" font-weight="bold">(−)Pt</text>
-    <text x="216" y="20" text-anchor="middle" font-size="10" font-weight="bold">(+)Pt</text>
-    <text x="150" y="68" text-anchor="middle" font-size="10.5" font-weight="bold">H3PO4aq (or KOH)</text>
-    <text x="150" y="88" text-anchor="middle" font-size="10" fill="#16a34a">H⁺移動 → 生成物 H2O</text>
-    <text x="150" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">水素-酸素燃料電池 (1.2V)</text></svg>`,
+    <text x="32" y="75" font-size="11" font-weight="bold" fill="#dc2626">H₂ →</text>
+    <text x="250" y="75" font-size="11" font-weight="bold" fill="#0284c7">← O₂</text>
+    <text x="84" y="20" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">(−)Pt</text>
+    <text x="216" y="20" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">(+)Pt</text>
+    <text x="150" y="68" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">H₃PO₄aq (or KOH)</text>
+    <text x="150" y="88" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#16a34a">H⁺移動 → 生成物 H₂O</text>
+    <text x="150" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">水素-酸素燃料電池 (1.2V)</text></svg>`,
 
-  electrolysis: () => `<svg viewBox="0 0 300 165" width="290"><rect width="300" height="165" rx="8" fill="#f8fafc"/>
-    <rect x="125" y="12" width="50" height="22" rx="4" fill="#0f172a"/><text x="150" y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">+ 電源 −</text>
-    <path d="M125,23 L75,23 L75,55 M175,23 L225,23 L225,55" fill="none" stroke="#334155" stroke-width="2"/>
+  electrolysis: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 165"><rect width="300" height="165" rx="8" fill="#f8fafc"/>
+    <rect x="120" y="12" width="60" height="22" rx="4" fill="#0f172a"/><text x="150" y="27" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">+ 電源 −</text>
+    <path d="M120,23 L75,23 L75,55 M180,23 L225,23 L225,55" fill="none" stroke="#334155" stroke-width="2"/>
     <rect x="45" y="60" width="210" height="82" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
     <rect x="65" y="52" width="20" height="72" fill="#475569"/><rect x="215" y="52" width="20" height="72" fill="#475569"/>
     <text x="75" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">陽極(酸化)</text>
     <text x="225" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">陰極(還元)</text>
-    <text x="150" y="102" text-anchor="middle" font-size="10" fill="#0f172a">陽極でe⁻奪う / 陰極でe⁻渡す</text>
-    <text x="150" y="156" text-anchor="middle" font-size="10" font-weight="bold" fill="#4f46e5">電気分解の極板と電子移動</text></svg>`,
+    <text x="150" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,0,'#0f172a')}">${st===undefined?'陽極でe⁻奪う / 陰極でe⁻渡す':'融剤: '+sv(st,0,'氷晶石(Na₃AlF₆)')}</text>
+    <text x="150" y="108" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,1,'#0284c7')}">${st===undefined?'':'陰極析出: '+sv(st,1,'Al(融解)')}</text>
+    <text x="150" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,2,'#dc2626')}">${st===undefined?'':'炭素陽極: '+sv(st,2,'CO/CO₂発生・消耗')}</text>
+    <text x="150" y="156" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#4f46e5">${st===undefined?'電気分解の極板と電子移動':'Alの融解塩電解（ホール・エルー法）'}</text></svg>`,
 
-  amp: () => `<svg viewBox="0 0 300 135" width="290"><rect width="300" height="135" rx="8" fill="#f8fafc"/>
-    <rect x="10" y="45" width="68" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="44" y="67" text-anchor="middle" font-size="11" font-weight="bold">Mⁿ⁺(aq)</text>
-    <text x="106" y="40" text-anchor="middle" font-size="9.5">少量OH⁻</text><text x="106" y="65" text-anchor="middle" font-size="14">→</text>
-    <rect x="134" y="45" width="76" height="36" rx="6" fill="#fff" stroke="#64748b"/><text x="172" y="67" text-anchor="middle" font-size="10.5" font-weight="bold">沈殿(水酸化物)</text>
-    <text x="234" y="25" text-anchor="middle" font-size="9">過剰NaOH</text><text x="234" y="45" text-anchor="middle" font-size="12">↗</text>
-    <text x="234" y="90" text-anchor="middle" font-size="12">↘</text><text x="234" y="108" text-anchor="middle" font-size="9">過剰NH3</text>
-    <text x="272" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">Al,Zn,Sn,Pb</text>
-    <text x="272" y="96" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0284c7">Ag,Cu,Zn</text></svg>`,
+  ostwald: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130"><rect width="300" height="130" rx="8" fill="#f8fafc"/>
+    <rect x="10" y="36" width="52" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="36" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">NH₃</text>
+    <text x="80" y="44" text-anchor="middle" font-size="8.5" fill="#dc2626">Pt/800℃</text><text x="80" y="58" text-anchor="middle" font-size="13" fill="#0f172a">→</text>
+    <rect x="98" y="36" width="54" height="34" rx="6" fill="#fff" stroke="#64748b"/><text x="125" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="${sc(st,0,'#0f172a')}">${sv(st,0,'NO')}</text>
+    <text x="166" y="44" text-anchor="middle" font-size="8.5" fill="#475569">+O₂</text><text x="166" y="58" text-anchor="middle" font-size="13" fill="#0f172a">→</text>
+    <rect x="180" y="36" width="54" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="207" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="${sc(st,1,'#b45309')}">${sv(st,1,'NO₂')}</text>
+    <text x="246" y="44" text-anchor="middle" font-size="8" fill="#0284c7">+温水</text><text x="246" y="58" text-anchor="middle" font-size="13" fill="#0f172a">→</text>
+    <text x="275" y="50" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">HNO₃</text>
+    <text x="275" y="66" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,2,'#dc2626')}">+${sv(st,2,'NO')}</text>
+    <text x="150" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">オストワルト法（硝酸の工業製法）</text></svg>`,
 
-  sep_ion: () => `<svg viewBox="0 0 300 155" width="290"><rect width="300" height="155" rx="8" fill="#f8fafc"/>
-    <rect x="10" y="10" width="90" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="55" y="26" text-anchor="middle" font-size="10" font-weight="bold">混合溶液</text>
-    <text x="150" y="26" text-anchor="middle" font-size="10" font-weight="bold">① +HCl → 沈殿: AgCl, PbCl2(白)</text>
-    <text x="150" y="52" text-anchor="middle" font-size="10" font-weight="bold">② +H2S(酸性) → 沈殿: CuS, PbS(黒)</text>
-    <text x="150" y="78" text-anchor="middle" font-size="10" font-weight="bold">③ 煮沸+HNO3+NH3 → Fe(OH)3赤褐, Al(OH)3白</text>
-    <text x="150" y="104" text-anchor="middle" font-size="10" font-weight="bold">④ +H2S(塩基性) → 沈殿: ZnS(白)</text>
-    <text x="150" y="130" text-anchor="middle" font-size="10" font-weight="bold">⑤ +(NH4)2CO3 → CaCO3, BaCO3(白)</text>
-    <text x="150" y="148" text-anchor="middle" font-size="9.5" fill="#0284c7">⑥ ろ液: Na⁺, K⁺ (炎色反応で検出)</text></svg>`,
+  amp: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 135"><rect width="310" height="135" rx="8" fill="#f8fafc"/>
+    <rect x="8" y="45" width="64" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="40" y="67" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Al³⁺/Zn²⁺</text>
+    <text x="96" y="40" text-anchor="middle" font-size="9.5" fill="#475569">少量OH⁻</text><text x="96" y="65" text-anchor="middle" font-size="14" fill="#0f172a">→</text>
+    <rect x="118" y="45" width="84" height="36" rx="6" fill="#fff" stroke="#64748b"/><text x="160" y="67" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,0,'#0f172a')}">${sv(st,0,'Al(OH)₃(白)')}</text>
+    <text x="222" y="25" text-anchor="middle" font-size="9" fill="#dc2626">過剰NaOH</text><text x="218" y="45" text-anchor="middle" font-size="12" fill="#dc2626">↗</text>
+    <text x="218" y="90" text-anchor="middle" font-size="12" fill="#0284c7">↘</text><text x="222" y="108" text-anchor="middle" font-size="9" fill="#0284c7">過剰NH₃</text>
+    <text x="272" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,1,'#dc2626')}">${st===undefined?'Al,Zn,Sn,Pb':sv(st,1,'Al,Zn溶解')}</text>
+    <text x="272" y="96" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,2,'#0284c7')}">${st===undefined?'Ag,Cu,Zn':sv(st,2,'Znのみ溶解')}</text></svg>`,
 
-  benzene_sub: () => `<svg viewBox="0 0 300 130" width="290"><rect width="300" height="130" rx="8" fill="#f8fafc"/>
+  sep_ion: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 160"><rect width="310" height="160" rx="8" fill="#f8fafc"/>
+    <rect x="8" y="10" width="70" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="43" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">混合溶液</text>
+    <text x="195" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,0,'#0f172a')}">① +HCl → 沈殿: ${sv(st,0,'AgCl, PbCl₂(白)')}</text>
+    <text x="155" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,1,'#0f172a')}">② +H₂S(酸性) → 沈殿: ${sv(st,1,'CuS(黒)')}</text>
+    <text x="155" y="80" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,2,'#dc2626')}">③ 煮沸+HNO₃+NH₃ → ${sv(st,2,'Fe(OH)₃赤褐')}</text>
+    <text x="155" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,3,'#0f172a')}">④ +H₂S(塩基性) → 沈殿: ${sv(st,3,'ZnS(白)')}</text>
+    <text x="155" y="132" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">⑤ +(NH₄)₂CO₃ → CaCO₃, BaCO₃(白)</text>
+    <text x="155" y="152" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">⑥ ろ液: Na⁺, K⁺ (炎色反応で検出)</text></svg>`,
+
+  ethanol: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 135"><rect width="300" height="135" rx="8" fill="#f8fafc"/>
+    <rect x="8" y="48" width="84" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="50" y="70" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">エタノール</text>
+    <text x="128" y="34" text-anchor="middle" font-size="9" fill="#dc2626">170℃ ↗</text>
+    <text x="128" y="70" text-anchor="middle" font-size="9" fill="#475569">130℃ →</text>
+    <text x="128" y="106" text-anchor="middle" font-size="9" fill="#0284c7">酸化 ↘</text>
+    <rect x="164" y="12" width="126" height="28" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="227" y="30" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${sc(st,0,'#dc2626')}">${sv(st,0,'エチレン (C₂H₄)')}</text>
+    <rect x="164" y="52" width="126" height="28" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="227" y="70" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${sc(st,1,'#0f172a')}">${sv(st,1,'ジエチルエーテル')}</text>
+    <rect x="164" y="92" width="126" height="28" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="227" y="110" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${sc(st,2,'#0284c7')}">${sv(st,2,'アセトアルデヒド')}</text></svg>`,
+
+  benzene_sub: () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130"><rect width="300" height="130" rx="8" fill="#f8fafc"/>
     <polygon points="35,45 55,33 75,45 75,69 55,81 35,69" fill="#fff" stroke="#0f172a" stroke-width="2"/><circle cx="55" cy="57" r="11" fill="none" stroke="#0f172a" stroke-width="1.5"/>
-    <text x="55" y="105" text-anchor="middle" font-size="10" font-weight="bold">ベンゼン</text>
-    <text x="105" y="45" text-anchor="middle" font-size="9" fill="#dc2626">HNO3/H2SO4</text><text x="105" y="60" text-anchor="middle" font-size="14">→</text>
-    <rect x="130" y="38" width="66" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="163" y="61" text-anchor="middle" font-size="10" font-weight="bold">C6H5NO2</text>
-    <text x="218" y="45" text-anchor="middle" font-size="9" fill="#0284c7">Sn+HCl</text><text x="218" y="60" text-anchor="middle" font-size="14">→</text>
-    <rect x="236" y="38" width="56" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="264" y="61" text-anchor="middle" font-size="10" font-weight="bold">アニリン</text></svg>`,
+    <text x="55" y="105" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">ベンゼン</text>
+    <text x="105" y="45" text-anchor="middle" font-size="9" fill="#dc2626">HNO₃/H₂SO₄</text><text x="105" y="60" text-anchor="middle" font-size="14" fill="#0f172a">→</text>
+    <rect x="132" y="38" width="64" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="164" y="61" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">C₆H₅NO₂</text>
+    <text x="218" y="45" text-anchor="middle" font-size="9" fill="#0284c7">Sn+HCl</text><text x="218" y="60" text-anchor="middle" font-size="14" fill="#0f172a">→</text>
+    <rect x="236" y="38" width="56" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="264" y="61" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">アニリン</text></svg>`,
 
-  sep_funnel: () => `<svg viewBox="0 0 300 180" width="290"><rect width="300" height="180" rx="8" fill="#f8fafc"/>
-    <rect x="75" y="8" width="150" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="150" y="24" text-anchor="middle" font-size="10" font-weight="bold">アニリン・サリチル酸・フェノール(エーテル)</text>
+  sep_funnel: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180"><rect width="300" height="180" rx="8" fill="#f8fafc"/>
+    <rect x="55" y="8" width="190" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="150" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">アニリン・サリチル酸・フェノール(エーテル)</text>
     <text x="150" y="46" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">↓ + HClaq (分液漏斗)</text>
-    <rect x="10" y="55" width="115" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="67" y="71" text-anchor="middle" font-size="9.5" font-weight="bold">水層A: アニリン塩酸塩</text><text x="67" y="85" text-anchor="middle" font-size="9">+NaOH → アニリン</text>
-    <rect x="145" y="55" width="145" height="38" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="217" y="71" text-anchor="middle" font-size="9.5" font-weight="bold">エーテル層: サリチル酸, フェノール</text><text x="217" y="85" text-anchor="middle" font-size="9">↓ + NaHCO3aq</text>
-    <rect x="95" y="108" width="100" height="58" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="145" y="124" text-anchor="middle" font-size="9.5" font-weight="bold">水層B: サリチル酸Na</text><text x="145" y="139" text-anchor="middle" font-size="9">↓ +HCl</text><text x="145" y="154" text-anchor="middle" font-size="9.5" font-weight="bold">サリチル酸</text>
-    <rect x="205" y="108" width="85" height="42" rx="5" fill="#ede9fe" stroke="#4f46e5"/><text x="247" y="125" text-anchor="middle" font-size="9.5" font-weight="bold">エーテル層</text><text x="247" y="140" text-anchor="middle" font-size="9.5" font-weight="bold">フェノール</text></svg>`,
+    <rect x="10" y="55" width="118" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="69" y="71" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,0,'#0f172a')}">水層A: ${sv(st,0,'アニリン塩酸塩')}</text><text x="69" y="85" text-anchor="middle" font-size="9" fill="#475569">+NaOH → 遊離</text>
+    <rect x="142" y="55" width="148" height="38" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="216" y="71" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">エーテル層(残り2種)</text><text x="216" y="85" text-anchor="middle" font-size="9" fill="#dc2626">↓ + NaHCO₃aq</text>
+    <rect x="92" y="108" width="104" height="58" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="144" y="124" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,1,'#0f172a')}">水層B: ${sv(st,1,'サリチル酸Na')}</text><text x="144" y="139" text-anchor="middle" font-size="9" fill="#475569">↓ +HCl</text><text x="144" y="154" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${sc(st,1,'#0f172a')}">${sv(st,1,'サリチル酸')}</text>
+    <rect x="206" y="108" width="84" height="46" rx="5" fill="#ede9fe" stroke="#4f46e5"/><text x="248" y="125" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">エーテル層(フェノール)</text><text x="248" y="142" text-anchor="middle" font-size="8.5" font-weight="bold" fill="${sc(st,2,'#4f46e5')}">${sv(st,2,'FeCl₃で青紫')}</text></svg>`,
 
-  salicylic: () => `<svg viewBox="0 0 300 120" width="290"><rect width="300" height="120" rx="8" fill="#f8fafc"/>
-    <rect x="95" y="10" width="110" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="150" y="28" text-anchor="middle" font-size="10.5" font-weight="bold">サリチル酸 (OH+COOH)</text>
-    <text x="72" y="55" text-anchor="middle" font-size="9.5" fill="#dc2626">+ (CH3CO)2O ↙</text>
-    <text x="228" y="55" text-anchor="middle" font-size="9.5" fill="#0284c7">↘ + CH3OH (H2SO4)</text>
-    <rect x="10" y="68" width="130" height="38" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="75" y="85" text-anchor="middle" font-size="10" font-weight="bold">アセチルサリチル酸</text><text x="75" y="99" text-anchor="middle" font-size="9">(解熱鎮痛・FeCl3呈色×)</text>
-    <rect x="160" y="68" width="130" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="225" y="85" text-anchor="middle" font-size="10" font-weight="bold">サリチル酸メチル</text><text x="225" y="99" text-anchor="middle" font-size="9">(消炎塗布薬・FeCl3紫)</text></svg>`
+  salicylic: (st) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120"><rect width="300" height="120" rx="8" fill="#f8fafc"/>
+    <rect x="88" y="10" width="124" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="150" y="28" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">サリチル酸 (OH+COOH)</text>
+    <text x="72" y="55" text-anchor="middle" font-size="9.5" fill="#dc2626">+ (CH₃CO)₂O ↙</text>
+    <text x="228" y="55" text-anchor="middle" font-size="9.5" fill="#0284c7">↘ + CH₃OH (H₂SO₄)</text>
+    <rect x="10" y="68" width="130" height="38" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="75" y="85" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,0,'#0f172a')}">${sv(st,0,'アセチルサリチル酸')}</text><text x="75" y="99" text-anchor="middle" font-size="9" fill="#475569">解熱鎮痛薬</text>
+    <rect x="160" y="68" width="130" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="225" y="85" text-anchor="middle" font-size="10" font-weight="bold" fill="${sc(st,1,'#0f172a')}">${sv(st,1,'サリチル酸メチル')}</text><text x="225" y="99" text-anchor="middle" font-size="9" font-weight="bold" fill="${sc(st,2,'#475569')}">FeCl₃呈色: ${sv(st,2,'メチルのみ')}</text></svg>`
 };
 
-// ===== 4. 単元定義 & 問題データ (約149問・計算公式問題ゼロ) =====
+// ===== 4. 単元定義 & 問題データ (149問・計算公式問題ゼロ) =====
 const UNITS = [
   {id:'th1', sec:'th', name:'Step 1 物質量・周期表・元素の性質', ref:'r_th1'},
   {id:'th2', sec:'th', name:'Step 2 酸・塩基と酸化還元', ref:'r_th2'},
@@ -419,9 +460,7 @@ const UNITS = [
   {id:'or3', sec:'or', name:'Step 3 構造決定の条件反射', ref:'r_or3'}
 ];
 
-// [id, unit, q, ans, d1, d2, d3, c(結論), p(原理), t(ひっかけ), svg?]
 const RAW_Q = [
-  // --- th1 (17問) ---
   ['th_1_01','th1','同族元素で原子番号が大きくなるほど、第一イオン化エネルギーはどうなるか？','小さくなる','大きくなる','変わらない','周期的に増減する','同族は下へ行くほどイオン化エネルギーが小さい','電子殻が増えて最外殻電子が原子核から遠くなり、引き抜かれやすくなる','同周期(左→右)は大きくなる点と混同しない'],
   ['th_1_02','th1','同周期の元素（貴ガスを除く）で左から右へ行くほど、第一イオン化エネルギーはどうなるか？','大きくなる','小さくなる','変わらない','14族で最大になる','同周期は右(17族方向)ほど大きい','原子番号が増えて核電荷が大きくなり、電子を強く引きつけるため','18族(貴ガス)は全周期で極大、2族と13族の逆転も出題される'],
   ['th_1_03','th1','電子親和力が最も大きい元素の族はどれか？','17族（ハロゲン）','18族（貴ガス）','1族（アルカリ金属）','16族','電子親和力は17族が最大','あと1個電子を受け取ると貴ガス型安定配置になるため放出エネルギーが最大','18族の電子親和力はほぼ0(負)である'],
@@ -440,7 +479,6 @@ const RAW_Q = [
   ['th_1_16','th1','極性分子の集合において、無極性分子である二酸化炭素（CO2）が極性をもたない理由は？','直線形構造で極性が打ち消し合うから','C-O結合に極性がないから','二重結合を含まないから','分子量が大きいから','対称的な直線形で双極子モーメントが0','C=O結合自体は極性があるが逆向きで打ち消す','折れ線形のH2Oは極性が打ち消されず極性分子になる'],
   ['th_1_17','th1','第2周期元素のうち、原子半径が最小の元素（貴ガスを除く）はどれか？','F（フッ素）','Li（リチウム）','C（炭素）','O（酸素）','同周期(貴ガス除く)は右ほど原子半径が小さい','同じ電子殻で核電荷が増えるため電子が内側に引き寄せられる','イオン化エネルギーは右ほど大、半径は右ほど小'],
 
-  // --- th2 (16問) ---
   ['th_2_01','th2','フェノールフタレイン指示薬の変色域と、塩基性側での色は？','pH 8.0〜9.8 で無色→赤色','pH 3.1〜4.4 で赤色→黄色','pH 6.0〜7.6 で黄色→青色','pH 8.0〜9.8 で黄色→赤色','フェノールフタレインは塩基性域で無色→赤','弱酸＋強塩基の中和滴定（中和点が塩基性）の指示薬に使う','メチルオレンジは酸性域(pH3.1〜4.4)で赤→黄'],
   ['th_2_02','th2','強酸（HCl）と弱塩基（NH3）の中和滴定で最も適切な指示薬は？','メチルオレンジ','フェノールフタレイン','どちらも不可','BTBのみ不可','中和点が酸性になるためメチルオレンジ','生成するNH4ClのNH4^+が加水分解し酸性(pH<7)になるため','フェノールフタレインは塩基性で変色するため誤差が大きい'],
   ['th_2_03','th2','次の塩の水溶液のうち、塩基性を示すものはどれか？','CH3COONa と Na2CO3','NH4Cl と NaCl','NaHSO4 と KNO3','(NH4)2SO4 と CuSO4','弱酸と強塩基の塩が加水分解して塩基性','CH3COO^-やCO3^2-が水からH^+を奪いOH^-を生じる','NaHSO4は強酸由来の酸性塩なので強酸性を示す'],
@@ -448,84 +486,80 @@ const RAW_Q = [
   ['th_2_05','th2','過マンガン酸イオン（MnO4^-）が酸性条件で還元剤と反応した後の色と化学式は？','無色（ほとんど無色）の Mn^2+','黒褐色沈殿の MnO2','緑色の Cr^3+','赤褐色の Fe^3+','酸性条件ではMnO4^-(赤紫)→Mn^2+(無色)','酸化数+7から+2へ変化し、5e^-を受け取る','中性・塩基性では黒褐色沈殿MnO2で止まる'],
   ['th_2_06','th2','二クロム酸イオン（Cr2O7^2-）の酸性条件での変化（色・生成物）は？','橙赤色 → 緑色の Cr^3+','黄色 → 赤褐色の Cr^3+','赤紫色 → 無色の Mn^2+','褐色 → 無色の I^-','Cr2O7^2-(橙赤)→2Cr^3+(緑)','酸化数+6から+3へ変化し、6e^-を受け取る','塩基性にすると黄色のクロム酸イオンCrO4^2-に変わる'],
   ['th_2_07','th2','過酸化水素（H2O2）が還元剤として働く相手（相手の条件）は？','KMnO4 や K2Cr2O7 などの強い酸化剤','KI などの還元剤','希硫酸のみ','NaOH などの強塩基','相手の酸化力が自分より強いと還元剤になる','このときH2O2は酸化されてO2気体を発生する','普段は酸化剤として働き、自分はH2Oになる'],
-  ['th_2_08','th2','シュウ酸（H2C2O4）が還元剤として働くとき、変化して生じる気体は？','二酸化炭素（CO2）','一酸化炭素（CO）','水素（H2）','酸素（O2）','H2C2O4 → 2CO2 + 2H^+ + 2e^-','炭素の酸化数が+3から+4に上がる','反応速度が遅いため、KMnO4滴定では約60〜80℃に加熱する'],
-  ['th_2_09','th2','二酸化硫黄（SO2）は通常還元剤だが、酸化剤として働くのはどの物質と反応したときか？','硫化水素（H2S）','過マンガン酸カリウム（KMnO4）','ヨウ素（I2）','塩素（Cl2）','SO2 + 2H2S → 3S↓ + 2H2O','Sの酸化数はH2S(-2)＜S(0)＜SO2(+4)のため、中間のS(0)が析出する','同じ反応でH2Sが還元剤、SO2が酸化剤として働く'],
+  ['th_2_08','th2','シュウ酸（H2C2O4）が還元剤として働くとき、変化して生じる気体は？','二酸化炭素（CO2）','一酸化炭素（CO）','水素（H2）','酸素（O2）','H2C2O4 -> 2CO2 + 2H^+ + 2e^-','炭素の酸化数が+3から+4に上がる','反応速度が遅いため、KMnO4滴定では約60〜80℃に加熱する'],
+  ['th_2_09','th2','二酸化硫黄（SO2）は通常還元剤だが、酸化剤として働くのはどの物質と反応したときか？','硫化水素（H2S）','過マンガン酸カリウム（KMnO4）','ヨウ素（I2）','塩素（Cl2）','SO2 + 2H2S -> 3S↓ + 2H2O','Sの酸化数はH2S(-2)＜S(0)＜SO2(+4)のため、中間のS(0)が析出する','同じ反応でH2Sが還元剤、SO2が酸化剤として働く'],
   ['th_2_10','th2','金属のイオン化傾向で、常温の水と激しく反応してH2を発生するのはどの金属までか？','K, Ca, Na','Mg, Al, Zn','Fe, Ni, Sn','Cu, Hg, Ag','イオン化傾向トップのK,Ca,Naが冷水と反応','Mgは熱水と反応し、Al〜Feは高温の水蒸気と反応する','Pb以降は水蒸気とも反応しない'],
   ['th_2_11','th2','濃硝酸（濃HNO3）に溶けない（不動態をつくる）金属の組み合わせは？','Fe, Ni, Al, Cr','Cu, Ag, Hg','Zn, Pb, Sn','Mg, Ca, Na','Fe,Ni,Al,Cr(とCo)は濃硝酸で不動態','表面に緻密な酸化被膜ができ内部の反応を止める','CuやAgは不動態にならず濃硝酸に溶けてNO2を発生する'],
   ['th_2_12','th2','金属のCuやAgが塩酸や希硫酸に溶けないが、硝酸や熱濃硫酸に溶ける理由は？','酸化力のある酸だから','酸性度が塩酸より強いから','錯イオンをつくるから','両性金属だから','イオン化傾向でHより小さい金属は酸化力のある酸が必要','HNO3や熱濃H2SO4はH^+ではなくNO3^-やSO4^2-が酸化剤として働く','AuやPtは硝酸にも溶けず王水(濃HCl:濃HNO3=3:1)が必要'],
-  ['th_2_13','th2','ヨウ素デンプン反応で青紫色になった溶液にチオ硫酸ナトリウム（Na2S2O3）を加えるとどうなるか？','青紫色が消える（脱色）','赤褐色に変わる','白色沈殿が生じる','泡が出る','I2が還元されてI^-になり色が消える','I2 + 2S2O3^2- → 2I^- + S4O6^2-','ヨウ素滴定の終点判定に使われる超頻出反応'],
-  ['th_2_14','th2','塩化鉄(III)水溶液に硫化水素（H2S）を通じると起こる変化は？','Fe^3+がFe^2+に還元され、硫黄(S)が析出','FeSの黒色沈殿ができる','Fe(OH)3が沈殿する','反応しない','2Fe^3+ + H2S → 2Fe^2+ + 2H^+ + S↓','酸化力のあるFe^3+がH2Sを酸化し、黄白色の単体Sが濁って生じる','酸性条件ではFeSは沈殿しない点に注意'],
+  ['th_2_13','th2','ヨウ素デンプン反応で青紫色になった溶液にチオ硫酸ナトリウム（Na2S2O3）を加えるとどうなるか？','青紫色が消える（脱色）','赤褐色に変わる','白色沈殿が生じる','泡が出る','I2が還元されてI^-になり色が消える','I2 + 2S2O3^2- -> 2I^- + S4O6^2-','ヨウ素滴定の終点判定に使われる超頻出反応'],
+  ['th_2_14','th2','塩化鉄(III)水溶液に硫化水素（H2S）を通じると起こる変化は？','Fe^3+がFe^2+に還元され、硫黄(S)が析出','FeSの黒色沈殿ができる','Fe(OH)3が沈殿する','反応しない','2Fe^3+ + H2S -> 2Fe^2+ + 2H^+ + S↓','酸化力のあるFe^3+がH2Sを酸化し、黄白色の単体Sが濁って生じる','酸性条件ではFeSは沈殿しない点に注意'],
   ['th_2_15','th2','緩衝液（CH3COOH＋CH3COONa水溶液）に少量の酸や塩基を加えてもpHがほぼ変わらない理由は？','弱酸とその共役塩基が多量に共存してH^+やOH^-を吸収するから','中和熱が発生しないから','水分子がすべて電離しているから','電離度が1だから','CH3COOHとCH3COO^-がバランスを保つ','H^+を加えるとCH3COO^-が受け取り、OH^-を加えるとCH3COOHが中和する','強酸＋その塩では緩衝作用は示さない'],
-  ['th_2_16','th2','炭酸水素ナトリウム（NaHCO3）水溶液が弱塩基性を示す理由は？','HCO3^-の加水分解が電離より優勢だから','Na^+がOH^-を生じるから','CO2が溶けているから','強塩基の塩だから','HCO3^- + H2O ⇄ H2CO3 + OH^- が主','電離(HCO3^- ⇄ H^+ + CO3^2-)より水からH^+を奪う反応が大きい','NaHSO4(強酸性)との対比でよく出題される'],
+  ['th_2_16','th2','炭酸水素ナトリウム（NaHCO3）水溶液が弱塩基性を示す理由は？','HCO3^-の加水分解が電離より優勢だから','Na^+がOH^-を生じるから','CO2が溶けているから','強塩基の塩だから','HCO3^- + H2O <-> H2CO3 + OH^- が主','電離(HCO3^- <-> H^+ + CO3^2-)より水からH^+を奪う反応が大きい','NaHSO4(強酸性)との対比でよく出題される'],
 
-  // --- th3 (17問) ---
-  ['th_3_01','th3','ダニエル電池の正極（Cu板）側で起こる変化は？','Cu^2+が電子を受け取りCuが析出する','Cu板が溶けてCu^2+になる','H2気体が発生する','Zn^2+が析出する','正極(還元): Cu^2+ + 2e^- → Cu','負極Znが溶けて出た電子が導線を通り正極でCu^2+に受け取られる','ボルタ電池のようにH2による分極が起きないため電圧が安定する', 'daniell'],
-  ['th_3_02','th3','ダニエル電池で両液を仕切る「素焼き板」の役割は？','両液の混合を防ぎつつイオンを通過させて電気的中性を保つ','電子を溶液中で直接通す','Cu板の酸化を防ぐ','起電力を2倍にする','液の混合防止＋イオン移動による電気的中性保持','負極側で増えたZn^2+や正極側で余ったSO4^2-が素焼き板を通ってバランスを取る','電子は素焼き板を通らず外部導線のみを通る', 'daniell'],
-  ['th_3_03','th3','鉛蓄電池を放電すると、負極（Pb）と正極（PbO2）の質量はどうなるか？','両極とも増加する','負極は減少し、正極は増加する','両極とも減少する','変わらない','両極とも難溶性のPbSO4(白)が付着するため質量増加','Pb→PbSO4(+SO4分増)、PbO2→PbSO4(O2→SO4で+64g/mol増)','同時に電解液のH2SO4は消費されて薄くなる(比重低下)', 'lead_bat'],
-  ['th_3_04','th3','鉛蓄電池を充電するとき、外部電源の正極(+)につなぐのは電池のどちらの極か？','電池の正極（PbO2側）','電池の負極（Pb側）','どちらでもよい','交互につなぐ','充電時は正極(+)に電源(+)をつなぐ','放電と逆の反応を起こすため、PbO2側へ電源の(+)から電子を引き抜く','正極の逆反応はPbSO4+2H2O→PbO2+4H^++SO4^2-+2e^-', 'lead_bat'],
-  ['th_3_05','th3','リチウムイオン電池が充放電を繰り返しても劣化しにくい主な理由は？','Li^+が電極の層間を出入りするだけで電極構造が壊れにくいから','電解液が水だから','PbSO4が生成しないから','電極がすべて白金だから','インターカレーション(層間への出入り)による可逆反応','負極(黒鉛LiC6)と正極(Li1-xCoO2)の間をLi^+が移動する','電解液には水と反応しない有機溶媒＋Li塩が使われる', 'li_ion'],
-  ['th_3_06','th3','リン酸型燃料電池の負極と正極の反応として正しい組み合わせは？','負極: H2→2H^++2e^-、正極: O2+4H^++4e^-→2H2O','負極: O2→H2O、正極: H2→H^+','負極: H2+2OH^-→2H2O+2e^-、正極: O2→OH^-','負極: Pt→Pt^2+、正極: H2→H^+','電解液が酸性(H3PO4)なのでH^+を使った半反応式になる','全体の反応は 2H2 + O2 → 2H2O で水だけが生じる','アルカリ型(KOH)ではOH^-を使った式になる', 'fuel_cell'],
-  ['th_3_07','th3','食塩水（NaClaq）を白金(Pt)または炭素(C)電極で電気分解したとき、陰極と陽極から発生する気体は？','陰極: H2、陽極: Cl2','陰極: Na、陽極: Cl2','陰極: H2、陽極: O2','陰極: O2、陽極: H2','陰極は水が還元されH2(溶液は塩基性に)、陽極はCl^-が酸化されCl2','Na^+はイオン化傾向が大きいため水中では還元されない','陽極でO2が発生するのはSO4^2-やNO3^-など酸素を含む陰イオンのとき', 'electrolysis'],
-  ['th_3_08','th3','硫酸銅(II)水溶液（CuSO4aq）を銅(Cu)電極で電気分解すると、陽極では何が起こるか？','Cu電極が溶けてCu^2+になる','O2が発生する','SO2が発生する','Cuが析出する','陽極が活性電極(Cu,Ag)なら極板自身が溶ける','Cu → Cu^2+ + 2e^- となり、溶液の青色の濃度は変わらない','PtやC(不活性電極)なら水からO2が発生する', 'electrolysis'],
-  ['th_3_09','th3','希硫酸（H2SO4aq）を白金電極で電気分解すると、発生する気体の体積比（陰極：陽極）は？','2：1（H2：O2）','1：2（H2：O2）','1：1','4：1','実質的に水の電気分解であり H2:O2 = 2:1','陰極: 2H^+ + 2e^- → H2、陽極: 2H2O → O2 + 4H^+ + 4e^-','同じ4molのe^-でH2が2mol、O2が1mol生じる', 'electrolysis'],
-  ['th_3_10','th3','化学平衡 N2 + 3H2 ⇄ 2NH3 + 92kJ において、NH3の収率を上げる条件は？','低温・高圧','高温・低圧','低温・低圧','高温・高圧','発熱反応なので低温、気体分子数減(4→2)なので高圧が有利','ルシャトリエの原理により変化を和らげる方向(右)へ移動する','実際は反応速度確保のため400〜500℃と鉄触媒(Fe3O4)を用いる'],
-  ['th_3_11','th3','平衡 2NO2(赤褐) ⇄ N2O4(無色) + 57kJ の入った試験管を氷水で冷やすと色は？','薄くなる（無色に近づく）','濃くなる（赤褐色が増す）','変化しない','青くなる','冷却すると発熱方向(右)へ移動し無色のN2O4が増える','お湯で温めると吸熱方向(左)へ移動し赤褐色が濃くなる','圧力を高く(体積小)しても分子数減の右へ移動し色が薄くなる'],
+  ['th_3_01','th3','ダニエル電池の正極（Cu板）側で起こる変化は？','Cu^2+が電子を受け取りCuが析出する','Cu板が溶けてCu^2+になる','H2気体が発生する','Zn^2+が析出する','正極(還元): Cu^2+ + 2e^- -> Cu','負極Znが溶けて出た電子が導線を通り正極でCu^2+に受け取られる','ボルタ電池のようにH2による分極が起きないため電圧が安定する','daniell'],
+  ['th_3_02','th3','ダニエル電池で両液を仕切る「素焼き板」の役割は？','両液の混合を防ぎつつイオンを通過させて電気的中性を保つ','電子を溶液中で直接通す','Cu板の酸化を防ぐ','起電力を2倍にする','液の混合防止＋イオン移動による電気的中性保持','負極側で増えたZn^2+や正極側で余ったSO4^2-が素焼き板を通ってバランスを取る','電子は素焼き板を通らず外部導線のみを通る','daniell'],
+  ['th_3_03','th3','鉛蓄電池を放電すると、負極（Pb）と正極（PbO2）の質量はどうなるか？','両極とも増加する','負極は減少し、正極は増加する','両極とも減少する','変わらない','両極とも難溶性のPbSO4(白)が付着するため質量増加','Pb->PbSO4(+SO4分増)、PbO2->PbSO4(O2->SO4で+64g/mol増)','同時に電解液のH2SO4は消費されて薄くなる(比重低下)','lead_bat'],
+  ['th_3_04','th3','鉛蓄電池を充電するとき、外部電源の正極(+)につなぐのは電池のどちらの極か？','電池の正極（PbO2側）','電池の負極（Pb側）','どちらでもよい','交互につなぐ','充電時は正極(+)に電源(+)をつなぐ','放電と逆の反応を起こすため、PbO2側へ電源の(+)から電子を引き抜く','正極の逆反応はPbSO4+2H2O->PbO2+4H^++SO4^2-+2e^-','lead_bat'],
+  ['th_3_05','th3','リチウムイオン電池が充放電を繰り返しても劣化しにくい主な理由は？','Li^+が電極の層間を出入りするだけで電極構造が壊れにくいから','電解液が水だから','PbSO4が生成しないから','電極がすべて白金だから','インターカレーション(層間への出入り)による可逆反応','負極(黒鉛LiC6)と正極(Li1-xCoO2)の間をLi^+が移動する','電解液には水と反応しない有機溶媒＋Li塩が使われる','li_ion'],
+  ['th_3_06','th3','リン酸型燃料電池の負極と正極の反応として正しい組み合わせは？','負極: H2->2H^++2e^-、正極: O2+4H^++4e^-->2H2O','負極: O2->H2O、正極: H2->H^+','負極: H2+2OH^-->2H2O+2e^-、正極: O2->OH^-','負極: Pt->Pt^2+、正極: H2->H^+','電解液が酸性(H3PO4)なのでH^+を使った半反応式になる','全体の反応は 2H2 + O2 -> 2H2O で水だけが生じる','アルカリ型(KOH)ではOH^-を使った式になる','fuel_cell'],
+  ['th_3_07','th3','食塩水（NaClaq）を白金(Pt)または炭素(C)電極で電気分解したとき、陰極と陽極から発生する気体は？','陰極: H2、陽極: Cl2','陰極: Na、陽極: Cl2','陰極: H2、陽極: O2','陰極: O2、陽極: H2','陰極は水が還元されH2(溶液は塩基性に)、陽極はCl^-が酸化されCl2','Na^+はイオン化傾向が大きいため水中では還元されない','陽極でO2が発生するのはSO4^2-やNO3^-など酸素を含む陰イオンのとき','electrolysis'],
+  ['th_3_08','th3','硫酸銅(II)水溶液（CuSO4aq）を銅(Cu)電極で電気分解すると、陽極では何が起こるか？','Cu電極が溶けてCu^2+になる','O2が発生する','SO2が発生する','Cuが析出する','陽極が活性電極(Cu,Ag)なら極板自身が溶ける','Cu -> Cu^2+ + 2e^- となり、溶液の青色の濃度は変わらない','PtやC(不活性電極)なら水からO2が発生する','electrolysis'],
+  ['th_3_09','th3','希硫酸（H2SO4aq）を白金電極で電気分解すると、発生する気体の体積比（陰極：陽極）は？','2：1（H2：O2）','1：2（H2：O2）','1：1','4：1','実質的に水の電気分解であり H2:O2 = 2:1','陰極: 2H^+ + 2e^- -> H2、陽極: 2H2O -> O2 + 4H^+ + 4e^-','同じ4molのe^-でH2が2mol、O2が1mol生じる','electrolysis'],
+  ['th_3_10','th3','化学平衡 N2 + 3H2 <-> 2NH3 + 92kJ において、NH3の収率を上げる条件は？','低温・高圧','高温・低圧','低温・低圧','高温・高圧','発熱反応なので低温、気体分子数減(4->2)なので高圧が有利','ルシャトリエの原理により変化を和らげる方向(右)へ移動する','実際は反応速度確保のため400〜500℃と鉄触媒(Fe3O4)を用いる'],
+  ['th_3_11','th3','平衡 2NO2(赤褐) <-> N2O4(無色) + 57kJ の入った試験管を氷水で冷やすと色は？','薄くなる（無色に近づく）','濃くなる（赤褐色が増す）','変化しない','青くなる','冷却すると発熱方向(右)へ移動し無色のN2O4が増える','お湯で温めると吸熱方向(左)へ移動し赤褐色が濃くなる','圧力を高く(体積小)しても分子数減の右へ移動し色が薄くなる'],
   ['th_3_12','th3','平衡状態にある可逆反応に触媒を加えると、平衡と反応速度はどうなるか？','正・逆反応速度がともに速くなり、平衡は移動しない','正反応だけ速くなり右へ移動する','逆反応だけ速くなり左へ移動する','平衡定数Kが大きくなる','触媒は活性化エネルギーを下げ、平衡に達する時間を短くするだけ','平衡定数Kの値を変えるのは「温度」だけ','濃度や圧力を変えても平衡定数K自体は変わらない'],
-  ['th_3_13','th3','弱酸HAの電離平衡 HA ⇄ H^+ + A^- に少量の純水を加えて薄めると、電離度αと[H^+]はどうなるか？','電離度αは大きくなり、[H^+]は小さくなる','αも[H^+]も大きくなる','αは小さくなり、[H^+]は大きくなる','αは変わらない','希釈すると粒子数が増える右へ移動(α大)するが、体積増が勝り[H^+]は減少','オストワルトの希釈律として知られる現象','ただし極端に薄めると水の電離(10^-7)によりpHは7に近づく'],
+  ['th_3_13','th3','弱酸HAの電離平衡 HA <-> H^+ + A^- に少量の純水を加えて薄めると、電離度αと[H^+]はどうなるか？','電離度αは大きくなり、[H^+]は小さくなる','αも[H^+]も大きくなる','αは小さくなり、[H^+]は大きくなる','αは変わらない','希釈すると粒子数が増える右へ移動(α大)するが、体積増が勝り[H^+]は減少','オストワルトの希釈律として知られる現象','ただし極端に薄めると水の電離(10^-7)によりpHは7に近づく'],
   ['th_3_14','th3','ボルタ電池で放電を始めるとすぐに起電力が低下する現象（分極）の原因は？','正極(Cu)表面に発生したH2の気泡が覆うから','負極(Zn)がすぐ溶けきるから','希硫酸が蒸発するから','銅板が酸化されるから','正極に付着したH2が反応を妨げる','過酸化水素などの減極剤を入れるかダニエル電池に改良すると防げる','ボルタ電池の起電力は約1V、ダニエル電池は1.1V'],
   ['th_3_15','th3','電気分解の陽極において、次のうち最も酸化されやすい（優先して反応する）ものは？','CuやAgなどの極板（活性電極）','I^- や Br^- や Cl^-','H2O（O2発生）','SO4^2- や NO3^-','陽極の反応優先順：極板(Cu,Ag) ＞ ハロゲン化物イオン ＞ H2O','SO4^2-やNO3^-は極めて酸化されにくいため代わりにH2Oが反応する','陰極はイオン化傾向が小さい金属イオン(Ag^+,Cu^2+)が最優先'],
-  ['th_3_16','th3','化学平衡 H2(気) + I2(気) ⇄ 2HI(気) で、体積を半分にして圧力を2倍にすると平衡は？','移動しない','右へ移動する','左へ移動する','完全に右へ進む','両辺の気体物質量の合計が同じ(2mol＝2mol)ため影響なし','全圧を変えても平衡は動かない代表例','温度を変えれば吸熱・発熱に応じて移動する'],
-  ['th_3_17','th3','固体のイオン結晶が水に溶けるとき、塩化ナトリウム(NaCl)飽和水溶液に濃塩酸(HCl)を加えると？','NaClの白色結晶が析出する','すべて溶けて透明になる','塩素ガスが発生する','発熱して沸騰する','共通イオン効果：Cl^-の濃度が急増し平衡が左へ移動','NaCl(固) ⇄ Na^+ + Cl^- で溶解度積[Na^+][Cl^-]を超えた分が析出','精製時などに利用される重要現象'],
+  ['th_3_16','th3','化学平衡 H2(気) + I2(気) <-> 2HI(気) で、体積を半分にして圧力を2倍にすると平衡は？','移動しない','右へ移動する','左へ移動する','完全に右へ進む','両辺の気体物質量の合計が同じ(2mol＝2mol)ため影響なし','全圧を変えても平衡は動かない代表例','温度を変えれば吸熱・発熱に応じて移動する'],
+  ['th_3_17','th3','塩化ナトリウム(NaCl)飽和水溶液に濃塩酸(HCl)を加えるとどうなるか？','NaClの白色結晶が析出する','すべて溶けて透明になる','塩素ガスが発生する','発熱して沸騰する','共通イオン効果：Cl^-の濃度が急増し平衡が左へ移動','NaCl(固) <-> Na^+ + Cl^- で溶解度積[Na^+][Cl^-]を超えた分が析出','精製時などに利用される重要現象'],
 
-  // --- in1 (17問) ---
-  ['in_1_01','in1','キップの装置を使って希塩酸と石灰石（CaCO3）から発生させる気体は？','CO2（二酸化炭素）','H2S（硫化水素）','NH3（アンモニア）','Cl2（塩素）','石灰石＋希塩酸 → CO2（常温で発生・水に難溶ではない）','キップの装置は「固体の塊＋液体・加熱不要・水に溶けすぎない」気体向き','FeS+希H2SO4→H2SやZn+希H2SO4→H2にも使える', 'kipp'],
-  ['in_1_02','in1','塩素（Cl2）の常温での色・におい・捕集法の組み合わせは？','黄緑色・刺激臭・下方置換','無色・無臭・水上置換','赤褐色・刺激臭・下方置換','黄緑色・腐卵臭・上方置換','Cl2は黄緑色・刺激臭・空気より重く水にやや溶けるため下方置換','乾燥剤は中性(CaCl2)または酸性(濃H2SO4)を使用','空気より重いので下方置換、毒性が強く塩基には吸収される', 'gas_collect'],
-  ['in_1_03','in1','硫化水素（H2S）の乾燥剤として「使えない（不適な）」ものはどれか？','濃硫酸（H2SO4）','塩化カルシウム（CaCl2）','五酸化二リン（P4O10）','シリカゲル','H2Sは還元力が強く濃硫酸(酸化剤)と反応するため不可','H2S + H2SO4 → S↓ + SO2 + 2H2O が起きてしまう','NH3にCaCl2や濃H2SO4が使えない点と並ぶ乾燥剤の超頻出ひっかけ'],
-  ['in_1_04','in1','アンモニア（NH3）の乾燥剤として適切なものはどれか？','ソーダ石灰（NaOH＋CaO）','濃硫酸（H2SO4）','塩化カルシウム（CaCl2）','五酸化二リン（P4O10）','NH3は塩基性気体なので塩基性乾燥剤(ソーダ石灰・生石灰)を使う','酸性乾燥剤(濃H2SO4,P4O10)とは中和し、CaCl2とは錯イオン[Ca(NH3)6]Cl2をつくる','空気より軽く水に非常に溶けやすいため上方置換で集める', 'gas_collect'],
-  ['in_1_05','in1','二酸化窒素（NO2）と一酸化窒素（NO）の色・水への溶解性・捕集法は？','NO:無色/難溶/水上、NO2:赤褐色/易溶/下方','NO:赤褐色/水上、NO2:無色/下方','両方無色・水上置換','両方赤褐色・下方置換','NOは無色・水上置換、NO2は赤褐色・下方置換','NOは空気中のO2とすぐ反応して赤褐色のNO2に変わる','NO2を水に溶かすと硝酸とNOを生じる(3NO2+H2O→2HNO3+NO)'],
+  ['in_1_01','in1','キップの装置を使って希塩酸と石灰石（CaCO3）から発生させる気体は？','CO2（二酸化炭素）','H2S（硫化水素）','NH3（アンモニア）','Cl2（塩素）','石灰石＋希塩酸 -> CO2（常温で発生・水に難溶ではない）','キップの装置は「固体の塊＋液体・加熱不要・水に溶けすぎない」気体向き','FeS+希H2SO4->H2SやZn+希H2SO4->H2にも使える','kipp'],
+  ['in_1_02','in1','塩素（Cl2）の常温での色・におい・捕集法の組み合わせは？','黄緑色・刺激臭・下方置換','無色・無臭・水上置換','赤褐色・刺激臭・下方置換','黄緑色・腐卵臭・上方置換','Cl2は黄緑色・刺激臭・空気より重く水にやや溶けるため下方置換','乾燥剤は中性(CaCl2)または酸性(濃H2SO4)を使用','空気より重いので下方置換、毒性が強く塩基には吸収される','gas_collect'],
+  ['in_1_03','in1','硫化水素（H2S）の乾燥剤として「使えない（不適な）」ものはどれか？','濃硫酸（H2SO4）','塩化カルシウム（CaCl2）','五酸化二リン（P4O10）','シリカゲル','H2Sは還元力が強く濃硫酸(酸化剤)と反応するため不可','H2S + H2SO4 -> S↓ + SO2 + 2H2O が起きてしまう','NH3にCaCl2や濃H2SO4が使えない点と並ぶ乾燥剤の超頻出ひっかけ'],
+  ['in_1_04','in1','アンモニア（NH3）の乾燥剤として適切なものはどれか？','ソーダ石灰（NaOH＋CaO）','濃硫酸（H2SO4）','塩化カルシウム（CaCl2）','五酸化二リン（P4O10）','NH3は塩基性気体なので塩基性乾燥剤(ソーダ石灰・生石灰)を使う','酸性乾燥剤(濃H2SO4,P4O10)とは中和し、CaCl2とは錯イオン[Ca(NH3)6]Cl2をつくる','空気より軽く水に非常に溶けやすいため上方置換で集める','gas_collect'],
+  ['in_1_05','in1','二酸化窒素（NO2）と一酸化窒素（NO）の色・水への溶解性・捕集法は？','NO:無色/難溶/水上、NO2:赤褐色/易溶/下方','NO:赤褐色/水上、NO2:無色/下方','両方無色・水上置換','両方赤褐色・下方置換','NOは無色・水上置換、NO2は赤褐色・下方置換','NOは空気中のO2とすぐ反応して赤褐色のNO2に変わる','NO2を水に溶かすと硝酸とNOを生じる(3NO2+H2O->2HNO3+NO)'],
   ['in_1_06','in1','実験室で塩素（Cl2）を発生させる際、MnO2＋濃HClの反応を「加熱する」理由は？','反応の活性化エネルギーが大きく常温では進まないから','発生したCl2を気化させるため','HClを蒸発させて除くため','水を飛ばすため','MnO2と濃HClは加熱が必要','サラシ粉(CaCl(ClO))＋希HClの反応なら常温でもCl2が発生する','発生したCl2中のHClを除くのに水、H2Oを除くのに濃H2SO4を通す'],
   ['in_1_07','in1','塩化水素（HCl）を実験室で得るための代表的な反応は？','NaCl ＋ 濃H2SO4（加熱）','NaCl ＋ 濃HNO3','CaCl2 ＋ 水','Cu ＋ 希HCl','揮発性酸の遊離：不揮発性の濃硫酸＋塩化物塩','濃硫酸の強い不揮発性を利用した追い出し反応','HBrやHIの製法に濃H2SO4を使うと酸化されてBr2,I2になるためリン酸(H3PO4)を使う'],
   ['in_1_08','in1','ハロゲン単体 F2, Cl2, Br2, I2 のうち、酸化力が最も強いものはどれか？','F2（フッ素）','Cl2（塩素）','Br2（臭素）','I2（ヨウ素）','原子番号が小さい上ほど電子を引きつける力が強く酸化力最大','酸化力の順: F2 ＞ Cl2 ＞ Br2 ＞ I2','KBr水溶液にCl2を通じるとBr2が遊離する(弱いハロゲンが追い出される)'],
-  ['in_1_09','in1','フッ素（F2）は水と激しく反応して何という気体を発生するか？','酸素（O2）（一部O3）','水素（H2）','次亜フッ素酸のみ','反応しない','2F2 + 2H2O → 4HF + O2','酸化力が強すぎて水のO(-2)から電子を奪いO2を発生させる','Cl2と水は Cl2 + H2O ⇄ HCl + HClO となる'],
+  ['in_1_09','in1','フッ素（F2）は水と激しく反応して何という気体を発生するか？','酸素（O2）（一部O3）','水素（H2）','次亜フッ素酸のみ','反応しない','2F2 + 2H2O -> 4HF + O2','酸化力が強すぎて水のO(-2)から電子を奪いO2を発生させる','Cl2と水は Cl2 + H2O <-> HCl + HClO となる'],
   ['in_1_10','in1','ハロゲン化銀 AgF, AgCl, AgBr, AgI のうち、水に溶けやすいものはどれか？','AgF（フッ化銀）','AgCl（塩化銀）','AgBr（臭化銀）','AgI（ヨウ化銀）','AgFのみ水に溶け、AgCl(白), AgBr(淡黄), AgI(黄)は難溶','AgClはNH3水に溶けるが、AgIはNH3水にもチオ硫酸Naにも溶けにくい','AgCl, AgBrは光で分解して銀(黒)を析出する(感光性)'],
-  ['in_1_11','in1','フッ化水素（HF）の水溶液（フッ化水素酸）がガラスを溶かす理由となる反応生成物は？','ヘキサフルオロケイ酸（H2SiF6）や SiF4','ケイ酸（H2SiO3）','塩化ケイ素（SiCl4）','二酸化ケイ素の結晶','SiO2 + 6HF → H2SiF6 + 2H2O','ガラスの主成分SiO2を溶かすためポリエチレン容器に保存する','HFはハロゲン化水素の中で唯一の弱酸(H-F結合が強く分子間水素結合も強い)'],
-  ['in_1_12','in1','二酸化硫黄（SO2）を発生させる「強酸による弱酸の遊離」の組み合わせは？','亜硫酸ナトリウム（Na2SO3）＋ 希硫酸','硫酸ナトリウム ＋ 塩酸','硫化鉄(II) ＋ 希硫酸','銅 ＋ 希硫酸','Na2SO3 + H2SO4 → Na2SO4 + H2O + SO2↑','「Cu＋濃硫酸(加熱)」の酸化還元でもSO2は発生する','SO2は水に溶けて亜硫酸(酸性)になり、還元剤・漂白剤として働く'],
+  ['in_1_11','in1','フッ化水素（HF）の水溶液（フッ化水素酸）がガラスを溶かす理由となる反応生成物は？','ヘキサフルオロケイ酸（H2SiF6）や SiF4','ケイ酸（H2SiO3）','塩化ケイ素（SiCl4）','二酸化ケイ素の結晶','SiO2 + 6HF -> H2SiF6 + 2H2O','ガラスの主成分SiO2を溶かすためポリエチレン容器に保存する','HFはハロゲン化水素の中で唯一の弱酸(H-F結合が強く分子間水素結合も強い)'],
+  ['in_1_12','in1','二酸化硫黄（SO2）を発生させる「強酸による弱酸の遊離」の組み合わせは？','亜硫酸ナトリウム（Na2SO3）＋ 希硫酸','硫酸ナトリウム ＋ 塩酸','硫化鉄(II) ＋ 希硫酸','銅 ＋ 希硫酸','Na2SO3 + H2SO4 -> Na2SO4 + H2O + SO2↑','「Cu＋濃硫酸(加熱)」の酸化還元でもSO2は発生する','SO2は水に溶けて亜硫酸(酸性)になり、還元剤・漂白剤として働く'],
   ['in_1_13','in1','アンモニア（NH3）の実験室的製法として正しいものは？','塩化アンモニウム（NH4Cl）＋ 水酸化カルシウム（Ca(OH)2）を加熱','硝酸アンモニウム ＋ 希塩酸','硫酸アンモニウム ＋ 濃硫酸','窒素 ＋ 水素（常温）','弱塩基の遊離：強塩基Ca(OH)2でNH4^+からNH3を追い出す','試験管の口を少し下向きにして加熱する（生じた水が逆流して割れるのを防ぐ）','発生したNH3は赤色リトマス紙を青変し、HClと触れると白煙(NH4Cl)を生じる'],
-  ['in_1_14','in1','銅に「希硝酸」を加えたときに発生する気体は？','一酸化窒素（NO・無色）','二酸化窒素（NO2・赤褐色）','水素（H2）','アンモニア（NH3）','3Cu + 8HNO3(希) → 3Cu(NO3)2 + 2NO↑ + 4H2O','濃硝酸なら赤褐色のNO2が発生する(Cu+4HNO3→Cu(NO3)2+2NO2+2H2O)','どちらも水上/下方置換の違いが出題される'],
+  ['in_1_14','in1','銅に「希硝酸」を加えたときに発生する気体は？','一酸化窒素（NO・無色）','二酸化窒素（NO2・赤褐色）','水素（H2）','アンモニア（NH3）','3Cu + 8HNO3(希) -> 3Cu(NO3)2 + 2NO↑ + 4H2O','濃硝酸なら赤褐色のNO2が発生する(Cu+4HNO3->Cu(NO3)2+2NO2+2H2O)','どちらも水上/下方置換の違いが出題される'],
   ['in_1_15','in1','次の気体のうち、水に溶けると「酸性」を示さないものはどれか？','CO（一酸化炭素）','CO2（二酸化炭素）','SO2（二酸化硫黄）','NO2（二酸化窒素）','COは中性酸化物であり水に溶けにくい','CO2,SO2,NO2は非金属の酸性酸化物で水に溶けると酸性になる','COは還元性が強く、製鉄(Fe2O3の還元)に使われる'],
-  ['in_1_16','in1','湿らせたヨウ化カリウムデンプン紙を青変させる気体はどれか？','塩素（Cl2）やオゾン（O3）','水素（H2）','アンモニア（NH3）','二酸化炭素（CO2）','酸化力のある気体がI^-をI2に酸化しデンプンと反応して青変する','2I^- + Cl2 → I2 + 2Cl^-','H2Sは還元剤なのでKIデンプン紙は変化しない'],
-  ['in_1_17','in1','オゾン（O3）の性質として正しいものは？','淡青色・特異臭・強い酸化力','無色・無臭・強い還元力','赤褐色・水によく溶ける','空気より軽い','O3は酸素の同素体で酸化力が非常に強い(殺菌・漂白)','KI水溶液に通じるとI2を遊離する(O3+2KI+H2O→O2+2KOH+I2)','無声放電や紫外線照射でO2から生成する'],
+  ['in_1_16','in1','湿らせたヨウ化カリウムデンプン紙を青変させる気体はどれか？','塩素（Cl2）やオゾン（O3）','水素（H2）','アンモニア（NH3）','二酸化炭素（CO2）','酸化力のある気体がI^-をI2に酸化しデンプンと反応して青変する','2I^- + Cl2 -> I2 + 2Cl^-','H2Sは還元剤なのでKIデンプン紙は変化しない'],
+  ['in_1_17','in1','オゾン（O3）の性質として正しいものは？','淡青色・特異臭・強い酸化力','無色・無臭・強い還元力','赤褐色・水によく溶ける','空気より軽い','O3は酸素の同素体で酸化力が非常に強い(殺菌・漂白)','KI水溶液に通じるとI2を遊離する(O3+2KI+H2O->O2+2KOH+I2)','無声放電や紫外線照射でO2から生成する'],
 
-  // --- in2 (17問) ---
-  ['in_2_01','in2','【工業製法】オストワルト法は何を原料に何をつくる製法か？','アンモニア（NH3）から硝酸（HNO3）','窒素と水素からアンモニア','硫黄から硫酸','塩化ナトリウムから炭酸ナトリウム','オストワルト法はNH3の酸化による硝酸の工業的製法','白金(Pt)触媒・約800℃でNH3→NO→NO2→HNO3と変化させる','副生するNOは回収して再びO2と反応させ再利用する'],
+  ['in_2_01','in2','【工業製法】オストワルト法は何を原料に何をつくる製法か？','アンモニア（NH3）から硝酸（HNO3）','窒素と水素からアンモニア','硫黄から硫酸','塩化ナトリウムから炭酸ナトリウム','オストワルト法はNH3の酸化による硝酸の工業的製法','白金(Pt)触媒・約800℃でNH3->NO->NO2->HNO3と変化させる','副生するNOは回収して再びO2と反応させ再利用する'],
   ['in_2_02','in2','【工業製法】接触法で SO2 を SO3 に酸化するときに使う触媒は？','酸化バナジウム(V)（V2O5）','四酸化三鉄（Fe3O4）','白金（Pt）のみ','二酸化マンガン（MnO2）','硫酸の工業製法(接触法)の触媒はV2O5','生じたSO3は水に直接溶かさず濃硫酸に吸収させて発煙硫酸にする','水と直接反応させると多量の発熱で硫酸の霧ができ回収困難になるため'],
   ['in_2_03','in2','【工業製法】アンモニアソーダ法（ソルベー法）で最終的に得られる製品は？','炭酸ナトリウム（Na2CO3）','水酸化ナトリウム（NaOH）','塩化アンモニウム（NH4Cl）','塩素（Cl2）','NaClとCaCO3を原料にNa2CO3をつくる','飽和NaClaqにNH3とCO2を吹き込み、溶解度の小さいNaHCO3を沈殿させる','副生するNH4ClはCa(OH)2でNH3を回収して再利用するため廃棄物はCaCl2のみ'],
-  ['in_2_04','in2','【工業製法】溶鉱炉（高炉）での製鉄において、鉄鉱石(Fe2O3)を主に還元している物質は？','一酸化炭素（CO）','水素（H2）','石灰石（CaCO3）','スラグ（CaSiO3）','コークス(C)がO2と反応してできたCOが鉄鉱石を段階的に還元する','Fe2O3 → Fe3O4 → FeO → Fe の順に還元され銑鉄が得られる','石灰石CaCO3は不純物SiO2と反応しスラグ(CaSiO3)として除く'],
+  ['in_2_04','in2','【工業製法】溶鉱炉（高炉）での製鉄において、鉄鉱石(Fe2O3)を主に還元している物質は？','一酸化炭素（CO）','水素（H2）','石灰石（CaCO3）','スラグ（CaSiO3）','コークス(C)がO2と反応してできたCOが鉄鉱石を段階的に還元する','Fe2O3 -> Fe3O4 -> FeO -> Fe の順に還元され銑鉄が得られる','石灰石CaCO3は不純物SiO2と反応しスラグ(CaSiO3)として除く'],
   ['in_2_05','in2','【工業製法】アルミニウムの精錬（バイヤー法・ホール・エルー法）で、アルミナ(Al2O3)を融解させる際に加える物質は？','氷晶石（Na3AlF6）','コークス（C）','水酸化ナトリウム（NaOH）','塩化カルシウム（CaCl2）','氷晶石を加えて融点を約2050℃から約950℃に下げる','融解塩電解（溶融塩電解）により陰極にAlが析出し陽極炭素はCO/CO2になる','Alはイオン化傾向が大きいため水溶液の電気分解では析出しない'],
-  ['in_2_06','in2','両性元素「Al, Zn, Sn, Pb」の単体が強酸だけでなく強塩基(NaOHaq)にも溶けるときに発生する気体は？','水素（H2）','酸素（O2）','二酸化炭素（CO2）','アンモニア（NH3）','両性金属は酸とも塩基とも反応してH2を発生する','例: 2Al + 2NaOH + 6H2O → 2Na[Al(OH)4] + 3H2↑','Al2O3やAl(OH)3など酸化物・水酸化物の溶解では気体は発生しない', 'amp'],
-  ['in_2_07','in2','Al^3+ を含む水溶液に NaOH 水溶液を「少量」加えた後、「過剰」に加えるとどうなるか？','白色沈殿が生じ、過剰で溶けて無色透明になる','変化せず透明のまま','白色沈殿のまま溶けない','青白色沈殿が生じ溶ける','Al(OH)3(白)が生成し、過剰OH^-で[Al(OH)4]^-(無色)になり再溶解','Al(OH)3はNH3水には過剰に加えても溶けない点に注意','Zn^2+は過剰NaOHでも過剰NH3水でも再溶解する', 'amp'],
+  ['in_2_06','in2','両性元素「Al, Zn, Sn, Pb」の単体が強酸だけでなく強塩基(NaOHaq)にも溶けるときに発生する気体は？','水素（H2）','酸素（O2）','二酸化炭素（CO2）','アンモニア（NH3）','両性金属は酸とも塩基とも反応してH2を発生する','例: 2Al + 2NaOH + 6H2O -> 2Na[Al(OH)4] + 3H2↑','Al2O3やAl(OH)3など酸化物・水酸化物の溶解では気体は発生しない','amp'],
+  ['in_2_07','in2','Al^3+ を含む水溶液に NaOH 水溶液を「少量」加えた後、「過剰」に加えるとどうなるか？','白色沈殿が生じ、過剰で溶けて無色透明になる','変化せず透明のまま','白色沈殿のまま溶けない','青白色沈殿が生じ溶ける','Al(OH)3(白)が生成し、過剰OH^-で[Al(OH)4]^-(無色)になり再溶解','Al(OH)3はNH3水には過剰に加えても溶けない点に注意','Zn^2+は過剰NaOHでも過剰NH3水でも再溶解する','amp'],
   ['in_2_08','in2','ナトリウム（Na）の単体の保存方法と、水との反応のようすは？','石油中に保存し、水と反応してH2を発生し水面を動き回る','水中に保存し、反応しない','濃硫酸中に保存','空気中に放置してよい','Naは空気中のO2・H2Oとすぐ反応するため石油中に保存','密度が水より小さく(0.97)反応熱で溶けて球状になりH2を出して動く','反応後の水溶液はNaOHが生成しフェノールフタレインで赤色になる'],
-  ['in_2_09','in2','カルシウム（Ca）とその化合物について、消石灰・生石灰・石灰石の正しい対応は？','生石灰:CaO、消石灰:Ca(OH)2、石灰石:CaCO3','生石灰:Ca(OH)2、消石灰:CaO、石灰石:CaCO3','生石灰:CaCO3、消石灰:CaO、石灰石:CaSO4','生石灰:CaCl2、消石灰:CaO、石灰石:CaCO3','CaCO3(加熱)→CaO(生石灰) ＋水→Ca(OH)2(消石灰)','消石灰にCl2を吸収させるとサラシ粉CaCl(ClO)・H2Oができる','Ca(OH)2飽和水溶液が石灰水でCO2を通じるとCaCO3(白)が濁る'],
-  ['in_2_10','in2','石灰水に二酸化炭素（CO2）を少量通じた後、さらに過剰に通じるとどうなるか？','白く濁った後、無色透明に戻る','白く濁ったまま変化しない','黄色く変色する','泡が出て沈殿が増え続ける','CaCO3(白)ができた後、水溶性のCa(HCO3)2になり溶ける','CaCO3 + H2O + CO2 → Ca(HCO3)2 の反応(鍾乳洞形成)','この透明な溶液を加熱すると逆反応で再びCaCO3が白く濁る'],
+  ['in_2_09','in2','カルシウム（Ca）とその化合物について、消石灰・生石灰・石灰石の正しい対応は？','生石灰:CaO、消石灰:Ca(OH)2、石灰石:CaCO3','生石灰:Ca(OH)2、消石灰:CaO、石灰石:CaCO3','生石灰:CaCO3、消石灰:CaO、石灰石:CaSO4','生石灰:CaCl2、消石灰:CaO、石灰石:CaCO3','CaCO3(加熱)->CaO(生石灰) ＋水->Ca(OH)2(消石灰)','消石灰にCl2を吸収させるとサラシ粉CaCl(ClO)・H2Oができる','Ca(OH)2飽和水溶液が石灰水でCO2を通じるとCaCO3(白)が濁る'],
+  ['in_2_10','in2','石灰水に二酸化炭素（CO2）を少量通じた後、さらに過剰に通じるとどうなるか？','白く濁った後、無色透明に戻る','白く濁ったまま変化しない','黄色く変色する','泡が出て沈殿が増え続ける','CaCO3(白)ができた後、水溶性のCa(HCO3)2になり溶ける','CaCO3 + H2O + CO2 -> Ca(HCO3)2 の反応(鍾乳洞形成)','この透明な溶液を加熱すると逆反応で再びCaCO3が白く濁る'],
   ['in_2_11','in2','次のアルカリ土類金属の硫酸塩のうち、水に最も「溶けにくい（白色沈殿をつくる）」組み合わせは？','CaSO4, SrSO4, BaSO4','MgSO4, CaSO4','BeSO4, MgSO4','Na2SO4, K2SO4','Ca^2+, Sr^2+, Ba^2+はSO4^2-と白色沈殿をつくる','特にBaSO4は酸にも溶けない白色沈殿(胃のX線造影剤)','MgSO4は水に溶けやすい点が重要な違い'],
   ['in_2_12','in2','リン（P）の同素体「黄リン」と「赤リン」のうち、自然発火するため水中に保存するのは？','黄リン（P4）','赤リン','どちらも水中保存','どちらも空気中保存','黄リンは発火点が約34〜60℃と低く猛毒で自然発火するため水中保存','黄リンは正四面体型のP4分子で二硫化炭素(CS2)に溶ける','赤リンは網目状高分子で自然発火せずマッチ箱の側薬に使われる'],
-  ['in_2_13','in2','ケイ素（Si）の化合物である水ガラス（Na2SiO3濃水溶液）に塩酸を加えて加熱乾燥すると何が得られるか？','シリカゲル（乾燥剤）','ガラス繊維','炭化ケイ素','石英','水ガラス＋HCl→ケイ酸ゲル→加熱脱水でシリカゲル','シリカゲルは多孔質で吸湿性が大きく中性の乾燥剤になる','単体ケイ素は半導体の材料として使われる'],
+  ['in_2_13','in2','ケイ素（Si）の化合物である水ガラス（Na2SiO3濃水溶液）に塩酸を加えて加熱乾燥すると何が得られるか？','シリカゲル（乾燥剤）','ガラス繊維','炭化ケイ素','石英','水ガラス＋HCl->ケイ酸ゲル->加熱脱水でシリカゲル','シリカゲルは多孔質で吸湿性が大きく中性の乾燥剤になる','単体ケイ素は半導体の材料として使われる'],
   ['in_2_14','in2','漂白剤として働く「塩素系（Cl2, サラシ粉）」と「二酸化硫黄（SO2）」の漂白作用の違いは？','塩素系は酸化作用(不可逆)、SO2は還元作用(元に戻ることがある)','塩素系は還元作用、SO2は酸化作用','どちらも中和反応','どちらも沈殿反応','塩素系は強い酸化力で色素を分解、SO2は還元力で脱色','SO2で漂白したものは空気中の酸素で酸化され色が戻ることがある','H2O2も酸化作用による漂白剤として使われる'],
-  ['in_2_15','in2','銅（Cu）を空気中で強熱すると黒色の酸化銅(II)（CuO）になるが、さらに1000℃以上で強熱すると何になるか？','赤色の酸化銅(I)（Cu2O）','金属銅（Cu）','青色の水酸化銅(II)','変化しない','4CuO → 2Cu2O + O2 (高温でO2を放出)','Cu2Oはフェーリング反応で生じる赤色沈殿と同じ物質','Cu(OH)2(青白)を軽く加熱しても黒色のCuOに変化する'],
+  ['in_2_15','in2','銅（Cu）を空気中で強熱すると黒色の酸化銅(II)（CuO）になるが、さらに1000℃以上で強熱すると何になるか？','赤色の酸化銅(I)（Cu2O）','金属銅（Cu）','青色の水酸化銅(II)','変化しない','4CuO -> 2Cu2O + O2 (高温でO2を放出)','Cu2Oはフェーリング反応で生じる赤色沈殿と同じ物質','Cu(OH)2(青白)を軽く加熱しても黒色のCuOに変化する'],
   ['in_2_16','in2','銅（Cu）を主成分とする合金で、真鍮（黄銅）と青銅にそれぞれ混ぜられている金属は？','真鍮: 亜鉛(Zn)、青銅: スズ(Sn)','真鍮: スズ(Sn)、青銅: 亜鉛(Zn)','真鍮: ニッケル(Ni)、青銅: アルミニウム(Al)','真鍮: 鉛(Pb)、青銅: 鉄(Fe)','黄銅(真鍮)＝Cu＋Zn、青銅＝Cu＋Sn','白銅＝Cu＋Ni、ジュラルミン＝Al＋Cu＋Mg＋Mn','合金の組成は共通テスト頻出知識'],
-  ['in_2_17','in2','アルカリ金属の炭酸塩（Na2CO3）と炭酸水素ナトリウム（NaHCO3）のうち、加熱すると分解してCO2を出すのは？','NaHCO3（炭酸水素ナトリウム）','Na2CO3（炭酸ナトリウム）','両方分解する','両方安定で分解しない','2NaHCO3 → Na2CO3 + H2O + CO2↑','Na2CO3は熱に極めて安定で融点まで分解しない','NaHCO3はベーキングパウダーや胃腸薬に使われる'],
+  ['in_2_17','in2','アルカリ金属の炭酸塩（Na2CO3）と炭酸水素ナトリウム（NaHCO3）のうち、加熱すると分解してCO2を出すのは？','NaHCO3（炭酸水素ナトリウム）','Na2CO3（炭酸ナトリウム）','両方分解する','両方安定で分解しない','2NaHCO3 -> Na2CO3 + H2O + CO2↑','Na2CO3は熱に極めて安定で融点まで分解しない','NaHCO3はベーキングパウダーや胃腸薬に使われる'],
 
-  // --- in3 (16問) ---
-  ['in_3_01','in3','混合溶液にまず希塩酸（HCl）を加えたときに白色沈殿として分離される（第1属）イオンは？','Ag^+ と Pb^2+','Cu^2+ と Zn^2+','Ba^2+ と Ca^2+','Fe^3+ と Al^3+','第1属：AgCl(白) と PbCl2(白)','PbCl2は熱水に溶けるため、熱湯を加えてろ過すればAgClと分離できる','AgClはNH3水に錯イオン[Ag(NH3)2]^+となって溶ける', 'sep_ion'],
-  ['in_3_02','in3','第1属をろ過した「酸性」のろ液に硫化水素（H2S）を通じると、黒色沈殿する（第2属）代表イオンは？','Cu^2+（と残りのPb^2+）','Zn^2+ と Fe^2+','Fe^3+ と Al^3+','Ba^2+ と Na^+','酸性下で硫化物が沈殿するのはイオン化傾向が小さいCu^2+,Pb^2+,Ag^+など','CuS(黒)、PbS(黒)、CdS(黄)はいずれも酸性でも沈殿する','ZnS(白)やFeS(黒)は酸性下ではS^2-濃度が低く沈殿しない', 'sep_ion'],
-  ['in_3_03','in3','系統分離の第3属操作で、ろ液を「煮沸してから濃硝酸(HNO3)を加えて加熱する」理由は？','H2Sを追い出し、Fe^2+をFe^3+に酸化して沈殿させるため','Cu^2+を溶かすため','Al^3+を酸化するため','溶液を中和するため','H2Sを残すと後でS^2-が悪さをする＆Fe(OH)2よりFe(OH)3の方が沈殿しやすい','2Fe^2+ + H2Sで還元されていたFe^2+をHNO3でFe^3+に戻す','その後過剰NH3水を加えるとFe(OH)3(赤褐)とAl(OH)3(白)が沈殿する', 'sep_ion'],
-  ['in_3_04','in3','第3属で過剰のアンモニア水を加えたとき、ろ液中に錯イオンとして溶け残るイオンは？','Zn^2+（[Zn(NH3)4]^2+）','Al^3+','Fe^3+','Cr^3+','Zn^2+は過剰NH3水で無色のテトラアンミン亜鉛(II)イオンとなり溶ける','Fe^3+とAl^3+は過剰NH3水に溶けず水酸化物として沈殿する','もしCu^2+が残っていれば[Cu(NH3)4]^2+(深青色)になる', 'sep_ion'],
-  ['in_3_05','in3','第4属として、塩基性にしたろ液に硫化水素（H2S）を通じると生じる沈殿と色は？','ZnS（白色）','CuS（黒色）','CdS（黄色）','Ag2S（黒色）','塩基性下ではS^2-濃度が上がりZnS(白), FeS(黒), MnS(淡赤)などが沈殿','白色の硫化物はZnSだけなので必ず色とセットで覚える','ZnSに希HClを加えると再び溶けてH2Sを発生する', 'sep_ion'],
-  ['in_3_06','in3','第5属で炭酸アンモニウム((NH4)2CO3)を加えると白色沈殿するイオンは？','Ca^2+, Ba^2+（やSr^2+）','Na^+, K^+','Mg^2+, Al^3+','Zn^2+, Cu^2+','第5属はCaCO3(白)、BaCO3(白)','最後に残った第6属のNa^+, K^+は炎色反応（黄・赤紫）で検出する','Na^+, K^+の塩はほぼすべて水溶性で沈殿しない', 'sep_ion'],
-  ['in_3_07','in3','Fe^2+ イオンと Fe^3+ イオンの検出で、K3[Fe(CN)6]（赤血塩）を加えたときに濃青色沈殿を生じるのは？','Fe^2+（鉄(II)イオン）','Fe^3+（鉄(III)イオン）','両方','どちらも反応しない','Fe^2+ + K3[Fe(CN)6] → 濃青色沈殿（ターンブル青）','Fe^3+にはK4[Fe(CN)6](黄血塩)で濃青色沈殿(ベルリン青)が生じる','「2価には3(K3)、3価には4(K4)」と覚えると間違えない'],
+  ['in_3_01','in3','混合溶液にまず希塩酸（HCl）を加えたときに白色沈殿として分離される（第1属）イオンは？','Ag^+ と Pb^2+','Cu^2+ と Zn^2+','Ba^2+ と Ca^2+','Fe^3+ と Al^3+','第1属：AgCl(白) と PbCl2(白)','PbCl2は熱水に溶けるため、熱湯を加えてろ過すればAgClと分離できる','AgClはNH3水に錯イオン[Ag(NH3)2]^+となって溶ける','sep_ion'],
+  ['in_3_02','in3','第1属をろ過した「酸性」のろ液に硫化水素（H2S）を通じると、黒色沈殿する（第2属）代表イオンは？','Cu^2+（と残りのPb^2+）','Zn^2+ と Fe^2+','Fe^3+ と Al^3+','Ba^2+ と Na^+','酸性下で硫化物が沈殿するのはイオン化傾向が小さいCu^2+,Pb^2+,Ag^+など','CuS(黒)、PbS(黒)、CdS(黄)はいずれも酸性でも沈殿する','ZnS(白)やFeS(黒)は酸性下ではS^2-濃度が低く沈殿しない','sep_ion'],
+  ['in_3_03','in3','系統分離の第3属操作で、ろ液を「煮沸してから濃硝酸(HNO3)を加えて加熱する」理由は？','H2Sを追い出し、Fe^2+をFe^3+に酸化して沈殿させるため','Cu^2+を溶かすため','Al^3+を酸化するため','溶液を中和するため','H2Sを残すと後でS^2-が悪さをする＆Fe(OH)2よりFe(OH)3の方が沈殿しやすい','2Fe^2+ + H2Sで還元されていたFe^2+をHNO3でFe^3+に戻す','その後過剰NH3水を加えるとFe(OH)3(赤褐)とAl(OH)3(白)が沈殿する','sep_ion'],
+  ['in_3_04','in3','第3属で過剰のアンモニア水を加えたとき、ろ液中に錯イオンとして溶け残るイオンは？','Zn^2+（[Zn(NH3)4]^2+）','Al^3+','Fe^3+','Cr^3+','Zn^2+は過剰NH3水で無色のテトラアンミン亜鉛(II)イオンとなり溶ける','Fe^3+とAl^3+は過剰NH3水に溶けず水酸化物として沈殿する','もしCu^2+が残っていれば[Cu(NH3)4]^2+(深青色)になる','sep_ion'],
+  ['in_3_05','in3','第4属として、塩基性にしたろ液に硫化水素（H2S）を通じると生じる沈殿と色は？','ZnS（白色）','CuS（黒色）','CdS（黄色）','Ag2S（黒色）','塩基性下ではS^2-濃度が上がりZnS(白), FeS(黒), MnS(淡赤)などが沈殿','白色の硫化物はZnSだけなので必ず色とセットで覚える','ZnSに希HClを加えると再び溶けてH2Sを発生する','sep_ion'],
+  ['in_3_06','in3','第5属で炭酸アンモニウム((NH4)2CO3)を加えると白色沈殿するイオンは？','Ca^2+, Ba^2+（やSr^2+）','Na^+, K^+','Mg^2+, Al^3+','Zn^2+, Cu^2+','第5属はCaCO3(白)、BaCO3(白)','最後に残った第6属のNa^+, K^+は炎色反応（黄・赤紫）で検出する','Na^+, K^+の塩はほぼすべて水溶性で沈殿しない','sep_ion'],
+  ['in_3_07','in3','Fe^2+ イオンと Fe^3+ イオンの検出で、K3[Fe(CN)6]（赤血塩）を加えたときに濃青色沈殿を生じるのは？','Fe^2+（鉄(II)イオン）','Fe^3+（鉄(III)イオン）','両方','どちらも反応しない','Fe^2+ + K3[Fe(CN)6] -> 濃青色沈殿（ターンブル青）','Fe^3+にはK4[Fe(CN)6](黄血塩)で濃青色沈殿(ベルリン青)が生じる','「2価には3(K3)、3価には4(K4)」と覚えると間違えない'],
   ['in_3_08','in3','Fe^3+ イオンにチオシアン酸カリウム（KSCN）水溶液を加えたときの変化は？','血赤色（濃赤色）の溶液になる','濃青色沈殿が生じる','赤褐色沈殿が生じる','無色透明になる','Fe^3+に対して極めて高感度な血赤色呈色反応（[Fe(SCN)(H2O)5]^2+）','沈殿ではなく「溶液の色」が血赤色になる点がポイント','Fe^2+ではKSCNを加えても変化しない'],
-  ['in_3_09','in3','Cu^2+ 水溶液に過剰のアンモニア水を加えたときの色の変化は？','淡青色 → 青白色沈殿 → 深青色溶液','青白色沈殿のまま溶けない','緑色 → 赤褐色沈殿','無色 → 黄色沈殿','少量でCu(OH)2(青白)、過剰で[Cu(NH3)4]^2+(深青色)','平面正方形型のテトラアンミン銅(II)イオンをつくる','Cu(OH)2は過剰NaOHには溶けない(両性ではない)', 'amp'],
-  ['in_3_10','in3','Ag^+ 水溶液に「少量」のNaOH水溶液またはNH3水を加えたときに生じる沈殿の色と式は？','褐色（黒褐色）の Ag2O','白色の AgOH','黄色の Ag2O','青白色の Ag(OH)2','AgOHは極めて不安定ですぐに脱水し褐色の酸化銀(Ag2O)になる','2Ag^+ + 2OH^- → Ag2O↓ + H2O','過剰のNH3水を加えると無色の[Ag(NH3)2]^+となって溶ける'],
+  ['in_3_09','in3','Cu^2+ 水溶液に過剰のアンモニア水を加えたときの色の変化は？','淡青色 → 青白色沈殿 → 深青色溶液','青白色沈殿のまま溶けない','緑色 → 赤褐色沈殿','無色 → 黄色沈殿','少量でCu(OH)2(青白)、過剰で[Cu(NH3)4]^2+(深青色)','平面正方形型のテトラアンミン銅(II)イオンをつくる','Cu(OH)2は過剰NaOHには溶けない(両性ではない)','amp'],
+  ['in_3_10','in3','Ag^+ 水溶液に「少量」のNaOH水溶液またはNH3水を加えたときに生じる沈殿の色と式は？','褐色（黒褐色）の Ag2O','白色の AgOH','黄色の Ag2O','青白色の Ag(OH)2','AgOHは極めて不安定ですぐに脱水し褐色の酸化銀(Ag2O)になる','2Ag^+ + 2OH^- -> Ag2O↓ + H2O','過剰のNH3水を加えると無色の[Ag(NH3)2]^+となって溶ける'],
   ['in_3_11','in3','クロム酸カリウム（K2CrO4・黄色）水溶液と混ぜると「赤褐色」の沈殿を生じるイオンは？','Ag^+（Ag2CrO4）','Pb^2+（PbCrO4）','Ba^2+（BaCrO4）','Cu^2+','Ag2CrO4は赤褐色沈殿、PbCrO4とBaCrO4は黄色沈殿','K2CrO4にH^+を加えると橙赤色の二クロム酸イオン(Cr2O7^2-)に変わる','OH^-を加えると再び黄色のCrO4^2-に戻る平衡がある'],
   ['in_3_12','in3','次の金属水酸化物・硫化物沈殿のうち、「白色」でないものはどれか？','Fe(OH)2（緑白色）','Al(OH)3','Zn(OH)2','ZnS','Fe(OH)2は緑白色(空気中で酸化されすぐ褐色Fe(OH)3に変わる)','Al(OH)3, Zn(OH)2, Mg(OH)2, ZnSはいずれも白色','Fe(OH)3は赤褐色沈殿'],
   ['in_3_13','in3','塩化銀（AgCl）の白色沈殿を溶かすことができる試薬の組み合わせは？','アンモニア水、チオ硫酸Na水溶液、シアン化K水溶液','希硝酸、希硫酸','過剰のNaOH水溶液','塩酸のみ','いずれも安定な錯イオン([Ag(NH3)2]^+, [Ag(S2O3)2]^3-, [Ag(CN)2]^-)をつくる','写真現像の定着液にはチオ硫酸ナトリウム(Na2S2O3)が使われる','AgClは希硝酸(HNO3)には溶けない'],
@@ -533,9 +567,8 @@ const RAW_Q = [
   ['in_3_15','in3','Fe(OH)3 と Al(OH)3 の混合沈殿を分離したいとき、どの試薬を加えればよいか？','過剰の水酸化ナトリウム（NaOH）水溶液','過剰のアンモニア水','希塩酸','純水','両性水酸化物Al(OH)3だけが過剰NaOHに溶けて[Al(OH)4]^-になる','Fe(OH)3は溶けずに沈殿として残るためろ過で分離できる','希塩酸では両方溶け、過剰NH3水では両方溶けない'],
   ['in_3_16','in3','硫化銅(II)（CuS）と硫化亜鉛（ZnS）の混合物から ZnS だけを溶かして分離するには？','希塩酸（または希硫酸）を加える','水を加える','濃硝酸を加える','アンモニア水を加える','イオン化傾向の大きいZnの硫化物ZnSは希酸に溶けてH2Sを発生する','CuSは希酸に溶けず、酸化力のある硝酸でなければ溶けない','硫化物沈殿の溶解度の違いを利用した分離法'],
 
-  // --- or1 (17問) ---
   ['or_1_01','or1','分子式 C4H10O で表されるアルコールの構造異性体は全部で何種類あるか？','4種類','2種類','3種類','5種類','1-ブタノール, 2-ブタノール, 2-メチル-1-プロパノール, 2-メチル-2-プロパノール','ちなみにC4H10Oのエーテルは3種類あり合計7種類の異性体','C3H8Oのアルコールは2種、C5H12Oのアルコールは8種'],
-  ['or_1_02','or1','第一級アルコール（R-CH2OH）を酸化すると、順にどのような物質に変化するか？','アルデヒド → カルボン酸','ケトン → カルボン酸','アルケン → エステル','酸化されない','第一級アルコール → アルデヒド(-CHO) → カルボン酸(-COOH)','例：エタノール → アセトアルデヒド → 酢酸','第二級アルコールはケトンになり、第三級アルコールは酸化されにくい'],
+  ['or_1_02','or1','第一級アルコール（R-CH2OH）を酸化すると、順にどのような物質に変化するか？','アルデヒド → カルボン酸','ケトン → カルボン酸','アルケン → エステル','酸化されない','第一級アルコール -> アルデヒド(-CHO) -> カルボン酸(-COOH)','例：エタノール -> アセトアルデヒド -> 酢酸','第二級アルコールはケトンになり、第三級アルコールは酸化されにくい'],
   ['or_1_03','or1','ヨードホルム反応（I2＋NaOHaqを加えて加熱→CHI3黄色沈殿）を示す部分構造は？','CH3-CO- または CH3-CH(OH)-','H-CO- のみ','-COOH のみ','CH3-CH2-CH2-OH','アセチル基(CH3-CO-)または酸化されてそれになる構造(CH3-CH(OH)-)','エタノール、アセトアルデヒド、アセトン、2-プロパノールなどが陽性','酢酸(CH3COOH)や酢酸エチル(CH3COOC2H5)は陰性である点に要注意'],
   ['or_1_04','or1','銀鏡反応（アンモニア性硝酸銀水溶液を加えて温める→Ag析出）が陽性となるカルボン酸は？','ギ酸（HCOOH）','酢酸（CH3COOH）','シュウ酸（(COOH)2）','安息香酸（C6H5COOH）','ギ酸は分子内にアルデヒド基(-CHO)の構造をもつ唯一のカルボン酸','HCOOHはフェーリング液とも反応してCu2O(赤色沈殿)を生じる','ギ酸エステル(HCOOR)も同様に銀鏡・フェーリング反応を示す'],
   ['or_1_05','or1','フェーリング反応（フェーリング液と混ぜて加熱）で生じる赤色沈殿の化学式は？','Cu2O（酸化銅(I)）','CuO（酸化銅(II)）','Cu（銅）','Cu(OH)2','アルデヒド基がCu^2+を還元し、赤色の酸化銅(I)(Cu2O)が沈殿する','自身は酸化されてカルボン酸塩になる','芳香族アルデヒド(ベンズアルデヒド)は銀鏡反応は陽性だがフェーリング反応は陰性'],
@@ -545,32 +578,30 @@ const RAW_Q = [
   ['or_1_09','or1','天然の油脂（高級脂肪酸のトリグリセリド）のうち、常温で「液体」のもの（脂肪油）の特徴は？','不飽和脂肪酸（二重結合）を多く含む','飽和脂肪酸のみを含む','分子量が非常に小さい','エステル結合がない','二重結合の折れ曲がりにより分子が規則正しく並ばず融点が低い','液体油脂にH2を付加(硬化)させると固体(マーガリン等の硬化油)になる','ヨウ素価が大きいほど二重結合が多い'],
   ['or_1_10','or1','アルケン（C=C）に臭素（Br2）を加えたときの色変化と、反応の種類は？','赤褐色が無色に脱色する・付加反応','青紫色になる・置換反応','白色沈殿・中和反応','気体発生・酸化反応','二重結合が開いてBrが付加し無色のジブロモアルカンになる','不飽和結合(C=C, C≡C)の検出反応として使われる','アルカンは光がなければBr2と置換反応を起こさない'],
   ['or_1_11','or1','プロペン（CH3-CH=CH2）に水（H2O）や臭化水素（HBr）を付加させたときの主生成物は？','2-プロパノール / 2-ブロモプロパン','1-プロパノール / 1-ブロモプロパン','プロパノールとプロパンの等量混合物','アセトン','マルコフニコフ則：Hの多くついている炭素にH^+が付加する','そのため-OHや-Brは内側の2位の炭素につきやすい','2-プロパノールを酸化するとケトン(アセトン)ができる'],
-  ['or_1_12','or1','酢酸カルシウム（(CH3COO)2Ca）を乾留（空気を断って強熱）すると得られる物質は？','アセトン（CH3COCH3）','アセトアルデヒド','ジエチルエーテル','エタン','(CH3COO)2Ca → CH3COCH3 + CaCO3','酢酸＋Ca(OH)2の中和からアセトンをつくる有名な経路','アセトンは最も簡単なケトンで水にも有機溶媒にもよく溶ける'],
+  ['or_1_12','or1','酢酸カルシウム（(CH3COO)2Ca）を乾留（空気を断って強熱）すると得られる物質は？','アセトン（CH3COCH3）','アセトアルデヒド','ジエチルエーテル','エタン','(CH3COO)2Ca -> CH3COCH3 + CaCO3','酢酸＋Ca(OH)2の中和からアセトンをつくる有名な経路','アセトンは最も簡単なケトンで水にも有機溶媒にもよく溶ける'],
   ['or_1_13','or1','次の官能基のうち、金属ナトリウム（Na）と反応して水素（H2）を発生「しない」ものは？','エーテル結合（-O-）とアルデヒド基（-CHO）','ヒドロキシ基（-OH）','カルボキシ基（-COOH）','フェノール性ヒドロキシ基','NaとH2を出すのは-OHや-COOHなど活性水素(O-H)をもつもの','エーテル・ケトン・アルデヒド・エステルはNaと反応しない','アルコールとエーテルの異性体の区別にNa反応がよく使われる'],
   ['or_1_14','or1','2-ブテン（CH3-CH=CH-CH3）に存在する異性体は何か？','シス-トランス異性体（幾何異性体）','鏡像異性体（光学異性体）','構造異性体のみ','異性体はない','二重結合が回転できないため、シス型とトランス型がある','二重結合の同じ炭素に同じ原子団が2つつく(1-ブテン等)と幾何異性体はない','不斉炭素原子(4つの異なる基)をもつと鏡像異性体が生じる'],
   ['or_1_15','or1','マレイン酸（シス体）とフマル酸（トランス体）のうち、加熱すると容易に分子内脱水して酸無水物をつくるのは？','マレイン酸（シス体）','フマル酸（トランス体）','両方ともつくる','両方ともつくらない','シス体は2つの-COOHが同じ側にあって近く、脱水して無水マレイン酸になる','トランス体のフマル酸は-COOHが反対側で離れており分子内脱水できない','水への溶解度も極性の大きいマレイン酸の方が高い'],
   ['or_1_16','or1','アルコール類の中で、分子量が大きくなるほど水への溶解度はどうなるか？','小さくなる（水に溶けにくくなる）','大きくなる','変わらない','無限に溶ける','疎水性の炭化水素鎖が長くなり、親水性の-OHの割合が減るため','メタノール・エタノール・プロパノールは水に任意の割合で溶ける','ブタノール(C4)以上になると水に溶けにくくなる'],
   ['or_1_17','or1','酢酸（CH3COOH）と無水酢酸（(CH3CO)2O）を区別するとき、NaHCO3水溶液で発泡するのはどちらか？','酢酸（CH3COOH）のみ','無水酢酸のみ','両方発泡する','両方発泡しない','カルボン酸(-COOH)は炭酸より強酸なのでNaHCO3でCO2を発泡する','無水酢酸はカルボン酸ではないため直ちに発泡しない','無水酢酸はアルコールやフェノールをアセチル化するのに使われる'],
 
-  // --- or2 (16問) ---
-  ['or_2_01','or2','ベンゼンに濃硝酸と濃硫酸の混酸を加えて約60℃で反応させると得られる物質は？','ニトロベンゼン（淡黄色液体）','アニリン','ベンゼンスルホン酸','トリニトロトルエン','置換反応（ニトロ化）によりニトロベンゼンが生成','濃硫酸は硝酸からニトロニウムイオンNO2^+を生じさせる触媒として働く','ニトロベンゼンはアーモンド臭がし水より重い液体', 'benzene_sub'],
-  ['or_2_02','or2','ニトロベンゼンを「スズ（Sn）と濃塩酸」で還元し、さらに水酸化ナトリウム（NaOH）水溶液を加えると得られる物質は？','アニリン（C6H5NH2）','フェノール','ベンゼン','ニトロソベンゼン','Sn+HClで還元されるとアニリン塩酸塩(C6H5NH3Cl)が生成','塩基性のNaOHで弱塩基アニリンを遊離させる','アニリンにサラシ粉水溶液を加えると赤紫色に呈色する', 'benzene_sub'],
+  ['or_2_01','or2','ベンゼンに濃硝酸と濃硫酸の混酸を加えて約60℃で反応させると得られる物質は？','ニトロベンゼン（淡黄色液体）','アニリン','ベンゼンスルホン酸','トリニトロトルエン','置換反応（ニトロ化）によりニトロベンゼンが生成','濃硫酸は硝酸からニトロニウムイオンNO2^+を生じさせる触媒として働く','ニトロベンゼンはアーモンド臭がし水より重い液体','benzene_sub'],
+  ['or_2_02','or2','ニトロベンゼンを「スズ（Sn）と濃塩酸」で還元し、さらに水酸化ナトリウム（NaOH）水溶液を加えると得られる物質は？','アニリン（C6H5NH2）','フェノール','ベンゼン','ニトロソベンゼン','Sn+HClで還元されるとアニリン塩酸塩(C6H5NH3Cl)が生成','塩基性のNaOHで弱塩基アニリンを遊離させる','アニリンにサラシ粉水溶液を加えると赤紫色に呈色する','benzene_sub'],
   ['or_2_03','or2','アニリンを塩酸に溶かし、氷冷下（0〜5℃）で亜硝酸ナトリウム（NaNO2）を加えると生じるものは？','塩化ベンゼンジアゾニウム（C6H5N2^+Cl^-）','フェノール','ニトロベンゼン','アセトアニリド','ジアゾ化：0〜5℃で低温を保つのが絶対条件','5℃以上に温めると水と反応しN2を発生してフェノールになってしまう','冷やしたままナトリウムフェノキシドを加えると橙赤色のアゾ色素(カップリング)ができる'],
-  ['or_2_04','or2','ベンゼンからフェノールを工業的に合成する「クメン法」の中間生成物は何か？','クメン と クメンヒドロペルオキシド','クロロベンゼン','ベンゼンスルホン酸','安息香酸','ベンゼン＋プロペン→クメン→O2酸化→クメンヒドロペルオキシド→酸分解','フェノールと同時に「アセトン」が副生するのが超重要ポイント','副生するアセトンはヨードホルム反応が陽性'],
+  ['or_2_04','or2','ベンゼンからフェノールを工業的に合成する「クメン法」の中間生成物は何か？','クメン と クメンヒドロペルオキシド','クロロベンゼン','ベンゼンスルホン酸','安息香酸','ベンゼン＋プロペン->クメン->O2酸化->クメンヒドロペルオキシド->酸分解','フェノールと同時に「アセトン」が副生するのが超重要ポイント','副生するアセトンはヨードホルム反応が陽性'],
   ['or_2_05','or2','フェノール水溶液に臭素水（Br2水）を十分に加えるとどうなるか？','臭素の赤褐色が消え、2,4,6-トリブロモフェノールの白色沈殿が生じる','何も起こらない','黄色沈殿ができる','黒色沈殿ができる','-OHの強い電子供与性によりベンゼン環のo,p位に3つBrが置換する','2,4,6-トリブロモフェノールは白色沈殿','同じ芳香族アミンのアニリンも臭素水で2,4,6-トリブロモアニリンの白色沈殿をつくる'],
-  ['or_2_06','or2','酸の強さの正しい順列はどれか？','スルホン酸 ＞ カルボン酸 ＞ 炭酸 ＞ フェノール','カルボン酸 ＞ 炭酸 ＞ スルホン酸 ＞ フェノール','フェノール ＞ 炭酸 ＞ カルボン酸','炭酸 ＞ カルボン酸 ＞ フェノール','強い順：R-SO3H ＞ R-COOH ＞ H2CO3 ＞ C6H5OH','そのため炭酸より強いカルボン酸だけがNaHCO3と反応してCO2を出す','ナトリウムフェノキシド水溶液にCO2を通じるとフェノールが遊離する', 'sep_funnel'],
-  ['or_2_07','or2','アニリン・サリチル酸・フェノールのエーテル溶液を分液漏斗で分離するとき、最初に「希塩酸（HClaq）」を加えて振り混ぜると水層に移るのは？','アニリン（アニリン塩酸塩として）','サリチル酸','フェノール','すべてエーテル層に残る','塩基性のアニリンだけが強酸HClと塩(C6H5NH3^+Cl^-)をつくり水層へ移動','水層AにNaOHaqを加えるとアニリンが遊離して戻る','酸性のサリチル酸とフェノールはエーテル層に残る', 'sep_funnel'],
-  ['or_2_08','or2','上記のエーテル層（サリチル酸とフェノール）に次に「炭酸水素ナトリウム（NaHCO3）水溶液」を加えると水層に移るのは？','サリチル酸（サリチル酸ナトリウムとして）','フェノール','どちらも移らない','両方水層に移る','炭酸より強いカルボン酸(-COOH)をもつサリチル酸だけが塩をつくり水層Bへ移動','フェノールは炭酸より弱酸なのでNaHCO3とは反応せずエーテル層に残る','水層BにHClを加えるとサリチル酸が遊離する', 'sep_funnel'],
-  ['or_2_09','or2','分液漏斗で分離した後のアニリンを検出する代表的な呈色反応は？','さらし粉水溶液で赤紫色に呈色','塩化鉄(III)水溶液で青紫色に呈色','ヨウ素液で青紫色','フェーリング液で赤色沈殿','アニリン＋さらし粉(CaCl(ClO)) → 赤紫色','フェノールやサリチル酸はFeCl3aqで青紫〜赤紫色に呈色','サリチル酸をアセチル化したアスピリンはフェノール性-OHがなくFeCl3呈色しない', 'sep_funnel'],
-  ['or_2_10','or2','サリチル酸に無水酢酸（(CH3CO)2O）を作用させて得られる解熱鎮痛剤は？','アセチルサリチル酸（アスピリン）','サリチル酸メチル','サリチル酸ナトリウム','アセトアニリド','サリチル酸のフェノール性-OHがアセチル化されてエステルになる','FeCl3水溶液を加えても呈色しない（-OHがなくなったため）','サリチル酸＋メタノール(濃H2SO4触媒)なら消炎塗布薬のサリチル酸メチル', 'salicylic'],
+  ['or_2_06','or2','酸の強さの正しい順列はどれか？','スルホン酸 ＞ カルボン酸 ＞ 炭酸 ＞ フェノール','カルボン酸 ＞ 炭酸 ＞ スルホン酸 ＞ フェノール','フェノール ＞ 炭酸 ＞ カルボン酸','炭酸 ＞ カルボン酸 ＞ フェノール','強い順：R-SO3H ＞ R-COOH ＞ H2CO3 ＞ C6H5OH','そのため炭酸より強いカルボン酸だけがNaHCO3と反応してCO2を出す','ナトリウムフェノキシド水溶液にCO2を通じるとフェノールが遊離する','sep_funnel'],
+  ['or_2_07','or2','アニリン・サリチル酸・フェノールのエーテル溶液を分液漏斗で分離するとき、最初に「希塩酸（HClaq）」を加えて振り混ぜると水層に移るのは？','アニリン（アニリン塩酸塩として）','サリチル酸','フェノール','すべてエーテル層に残る','塩基性のアニリンだけが強酸HClと塩(C6H5NH3^+Cl^-)をつくり水層へ移動','水層AにNaOHaqを加えるとアニリンが遊離して戻る','酸性のサリチル酸とフェノールはエーテル層に残る','sep_funnel'],
+  ['or_2_08','or2','上記のエーテル層（サリチル酸とフェノール）に次に「炭酸水素ナトリウム（NaHCO3）水溶液」を加えると水層に移るのは？','サリチル酸（サリチル酸ナトリウムとして）','フェノール','どちらも移らない','両方水層に移る','炭酸より強いカルボン酸(-COOH)をもつサリチル酸だけが塩をつくり水層Bへ移動','フェノールは炭酸より弱酸なのでNaHCO3とは反応せずエーテル層に残る','水層BにHClを加えるとサリチル酸が遊離する','sep_funnel'],
+  ['or_2_09','or2','分液漏斗で分離した後のアニリンを検出する代表的な呈色反応は？','さらし粉水溶液で赤紫色に呈色','塩化鉄(III)水溶液で青紫色に呈色','ヨウ素液で青紫色','フェーリング液で赤色沈殿','アニリン＋さらし粉(CaCl(ClO)) -> 赤紫色','フェノールやサリチル酸はFeCl3aqで青紫〜赤紫色に呈色','サリチル酸をアセチル化したアスピリンはフェノール性-OHがなくFeCl3呈色しない','sep_funnel'],
+  ['or_2_10','or2','サリチル酸に無水酢酸（(CH3CO)2O）を作用させて得られる解熱鎮痛剤は？','アセチルサリチル酸（アスピリン）','サリチル酸メチル','サリチル酸ナトリウム','アセトアニリド','サリチル酸のフェノール性-OHがアセチル化されてエステルになる','FeCl3水溶液を加えても呈色しない（-OHがなくなったため）','サリチル酸＋メタノール(濃H2SO4触媒)なら消炎塗布薬のサリチル酸メチル','salicylic'],
   ['or_2_11','or2','ベンゼンに鉄粉（Fe）触媒下で塩素（Cl2）を作用させた反応と、紫外線下で塩素を作用させた反応の違いは？','鉄触媒: 置換反応(クロロベンゼン)、紫外線: 付加反応(ヘキサクロロシクロヘキサン)','鉄触媒: 付加反応、紫外線: 置換反応','両方とも置換反応','両方とも付加反応','Fe(またはFeCl3)触媒でHがClに置換、光照射で二重結合が切れ6個付加','ベンゼンは安定なため通常は付加より置換を起こしやすい','ナフタレンやトルエンも重要'],
   ['or_2_12','or2','トルエン（C6H5-CH3）を過マンガン酸カリウム（KMnO4）の塩基性水溶液で酸化し、後に酸性化すると得られる物質は？','安息香酸（C6H5-COOH）','フェノール','ベンズアルデヒド','サリチル酸','ベンゼン環に直接ついた炭化水素基(側鎖)はCの数に関係なく酸化されて-COOHになる','エチルベンゼンやo-キシレンからそれぞれ安息香酸・フタル酸ができる','キシレンの酸化では-CH3の数だけ-COOHができる(テレフタル酸など)'],
   ['or_2_13','or2','フタル酸（o-ベンゼンジカルボン酸）を加熱すると容易に分子内脱水してできる物質は？','無水フタル酸','テレフタル酸','イソフタル酸','フェノール','o-位の2つの-COOHが近いため加熱だけで脱水環化する','m-位のイソフタル酸やp-位のテレフタル酸は分子内脱水できない','ペットボトルの原料PETはテレフタル酸＋エチレングリコール'],
   ['or_2_14','or2','アニリンに無水酢酸を反応させると得られる物質と、その反応の目的は？','アセトアニリド（アミノ基の保護）','アニリンブラック','ジアゾニウム塩','アゾベンゼン','C6H5-NH-COCH3(アセトアニリド)が生成','酸化されやすい-NH2を一時的に保護してからニトロ化などを行うため','塩酸や水酸化ナトリウムと加熱すると加水分解してアニリンに戻る'],
   ['or_2_15','or2','フェノールに濃硝酸と濃硫酸の混酸を反応させると生じる黄色結晶（爆薬）は？','2,4,6-トリニトロフェノール（ピクリン酸）','ニトロベンゼン','TNT（トリニトロトルエン）','アニリン塩酸塩','フェノールの-OHによりo,p位に3つのニトロ基(-NO2)が入る','ピクリン酸は3つの-NO2の電子吸引性により非常に強い酸性を示す','フェノールに希硝酸を低温で反応させるとo-およびp-ニトロフェノールになる'],
-  ['or_2_16','or2','ベンゼンスルホン酸ナトリウムを固体NaOHと約300℃で融解（アルカリ融解）し、さらにCO2を通じると得られる物質は？','フェノール','安息香酸','アニリン','サリチル酸','アルカリ融解でナトリウムフェノキシドができ、CO2でフェノールを遊離','ベンゼン→ベンゼンスルホン酸→ナトリウム塩→アルカリ融解の古典的フェノール製法','塩化ベンゼンの高温高圧加水分解法もある'],
+  ['or_2_16','or2','ベンゼンスルホン酸ナトリウムを固体NaOHと約300℃で融解（アルカリ融解）し、さらにCO2を通じると得られる物質は？','フェノール','安息香酸','アニリン','サリチル酸','アルカリ融解でナトリウムフェノキシドができ、CO2でフェノールを遊離','ベンゼン->ベンゼンスルホン酸->ナトリウム塩->アルカリ融解の古典的フェノール製法','塩化ベンゼンの高温高圧加水分解法もある'],
 
-  // --- or3 (16問) ---
   ['or_3_01','or3','【条件反射】「炭酸水素ナトリウム（NaHCO3）水溶液を加えると発泡した」→ 確定する部分構造は？','カルボキシ基（-COOH）','フェノール性-OH','アルコール性-OH','エステル結合','炭酸より強い酸(-COOH)が存在する決定的証拠','ピクリン酸など例外を除き高校化学では-COOH確定でOK','フェノールはNaHCO3では発泡しない'],
   ['or_3_02','or3','【条件反射】「塩化鉄(III)（FeCl3）水溶液を加えると青紫〜赤紫色に呈色した」→ 確定する構造は？','フェノール性ヒドロキシ基（ベンゼン環直結の-OH）','ベンジルアルコール（-CH2OH）','カルボキシ基（-COOH）','アミノ基（-NH2）','ベンゼン環に直接-OHがついた構造（フェノール類・サリチル酸など）の検出','サリチル酸メチルは呈色するが、アスピリン(アセチルサリチル酸)は呈色しない','ベンジルアルコール(C6H5CH2OH)は脂肪族アルコール扱いなので呈色しない'],
   ['or_3_03','or3','【条件反射】「金属ナトリウム（Na）を加えると水素（H2）が発生し、NaHCO3とは反応しない」→ 考えられる構造は？','アルコール性-OH または フェノール性-OH','カルボキシ基（-COOH）','エステル結合（-COO-）','エーテル結合（-O-）','活性水素はあるが炭酸より弱い酸（アルコールかフェノール）','もしNaOHaqに溶ければフェノール類、溶けなければアルコールと判別できる','両反応とも無反応ならエーテル・ケトン・エステルなど'],
@@ -595,59 +626,109 @@ const QUESTIONS = RAW_Q.map(r=>({
   c:r[7], p:r[8], t:r[9], svg:r[10]||''
 }));
 
-// ===== 5. フローチャート連続穴埋め (10問) =====
+// ===== 5. フローチャート連続穴埋め (19問・全9単元対応) =====
 const FLOW_DATA = [
-  {id:'fl_th1', unit:'th1', title:'結晶の分類と性質チェック', svg:'', steps:[
+  {id:'fl_th1_1', unit:'th1', title:'結晶の4分類と性質チェック', svg:'', steps:[
     {q:'共有結合だけで網目状につながり、極めて硬く電気を通さない結晶は？', opts:['ダイヤモンド','黒鉛','二酸化炭素','塩化ナトリウム'], ans:'ダイヤモンド'},
     {q:'同じ共有結合結晶だが、層間に自由電子があり電気を通すものは？', opts:['黒鉛','ダイヤモンド','ヨウ素','ケイ素'], ans:'黒鉛'},
     {q:'分子間力で結合し、昇華性をもつ紫黒色の結晶は？', opts:['ヨウ素（I2）','塩化ナトリウム','鉄','二酸化ケイ素'], ans:'ヨウ素（I2）'}
   ], exp:'結晶の4分類（イオン・共有結合・金属・分子）の性質を対比しよう。'},
-  {id:'fl_th2', unit:'th2', title:'銅と硝酸の反応・気体の変化', svg:'gas_collect', steps:[
+  {id:'fl_th1_2', unit:'th1', title:'周期表のトレンドと等電子イオン', svg:'', steps:[
+    {q:'同周期（左→右、貴ガス除く）で第一イオン化エネルギーはどう変化するか？', opts:['大きくなる','小さくなる','変わらない'], ans:'大きくなる'},
+    {q:'全元素中で電気陰性度が最大の元素は？', opts:['F（フッ素）','O（酸素）','Cl（塩素）'], ans:'F（フッ素）'},
+    {q:'Ne型電子配置をもつ O^2-, F^-, Na^+, Mg^2+ でイオン半径が最小のものは？', opts:['Mg^2+','O^2-','Na^+'], ans:'Mg^2+'}
+  ], exp:'原子番号が大きいMg^2+ほど核電荷が大きく電子雲を強く引き寄せるため最小になる。'},
+  {id:'fl_th2_1', unit:'th2', title:'銅と硝酸の反応・気体の変化', svg:'gas_collect', steps:[
     {q:'Cuに「希硝酸」を加えたときに発生する無色の気体は？', opts:['NO','NO2','H2','SO2'], ans:'NO'},
     {q:'その気体の適切な捕集法は？', opts:['水上置換','上方置換','下方置換'], ans:'水上置換'},
     {q:'この気体が空気中のO2と触れると何色の何に変化するか？', opts:['赤褐色の NO2','黄緑色の Cl2','無色の N2O','褐色の Br2'], ans:'赤褐色の NO2'}
   ], exp:'NOは無色・難溶（水上置換）、空気に触れると直ちに赤褐色のNO2になる。'},
-  {id:'fl_th3', unit:'th3', title:'ダニエル電池の動作フロー', svg:'daniell', steps:[
-    {q:'負極の亜鉛板(Zn)で起こる反応は？', opts:['Zn → Zn^2+ + 2e^-','Zn^2+ + 2e^- → Zn','Cu → Cu^2+ + 2e^-'], ans:'Zn → Zn^2+ + 2e^-'},
-    {q:'発生した電子(e^-)は外部導線をどちら向きに流れるか？', opts:['負極(Zn) → 正極(Cu)','正極(Cu) → 負極(Zn)','素焼き板の中を通る'], ans:'負極(Zn) → 正極(Cu)'},
+  {id:'fl_th2_2', unit:'th2', title:'塩の液性と指示薬の選択', svg:'', steps:[
+    {q:'強酸HClと弱塩基NH3の中和で生じる塩 NH4Cl 水溶液の液性は？', opts:['酸性','塩基性','中性'], ans:'酸性'},
+    {q:'この中和滴定（HCl＋NH3）で変色域が一致する適切な指示薬は？', opts:['メチルオレンジ','フェノールフタレイン','どちらでも不可'], ans:'メチルオレンジ'},
+    {q:'逆に弱酸CH3COOHと強塩基NaOHの中和滴定で使う指示薬は？', opts:['フェノールフタレイン','メチルオレンジ','リトマス'], ans:'フェノールフタレイン'}
+  ], exp:'「強い方の性質」に中和点が寄るため、酸性ならメチルオレンジ、塩基性ならフェノールフタレイン。'},
+  {id:'fl_th3_1', unit:'th3', title:'ダニエル電池の動作フロー', svg:'daniell', steps:[
+    {q:'負極の亜鉛板(Zn)で起こる反応は？', opts:['Zn -> Zn^2+ + 2e^-','Zn^2+ + 2e^- -> Zn','Cu -> Cu^2+ + 2e^-'], ans:'Zn -> Zn^2+ + 2e^-'},
+    {q:'発生した電子(e^-)は外部導線をどちら向きに流れるか？', opts:['負極(Zn) -> 正極(Cu)','正極(Cu) -> 負極(Zn)','素焼き板の中を通る'], ans:'負極(Zn) -> 正極(Cu)'},
     {q:'正極の銅板(Cu)側の質量変化はどうなるか？', opts:['Cuが析出して増加する','溶けて減少する','変化しない'], ans:'Cuが析出して増加する'}
   ], exp:'電流の向きは電子(e^-)と逆（正極→負極）。素焼き板はイオンのみ通過する。'},
-  {id:'fl_in1', unit:'in1', title:'塩素(Cl2)の実験室的製法と精製', svg:'gas_collect', steps:[
+  {id:'fl_th3_2', unit:'th3', title:'鉛蓄電池の放電と充電', svg:'lead_bat', steps:[
+    {q:'放電時、負極(Pb)と正極(PbO2)のどちらに PbSO4(白) が付着するか？', opts:['両極とも付着する','負極のみ','正極のみ'], ans:'両極とも付着する'},
+    {q:'放電が進むと電解液の希硫酸(H2SO4)の濃度はどうなるか？', opts:['薄くなる（低下する）','濃くなる','変わらない'], ans:'薄くなる（低下する）'},
+    {q:'充電するとき、外部電源の(+)極には電池のどちらの極をつなぐか？', opts:['正極（PbO2側）','負極（Pb側）','どちらでもよい'], ans:'正極（PbO2側）'}
+  ], exp:'放電では両極の質量が増加しH2SO4が消費される。充電時は(+)と(+)、(−)と(−)をつなぐ。'},
+  {id:'fl_in1_1', unit:'in1', title:'塩素(Cl2)の実験室的製法と精製', svg:'cl2_prep', steps:[
     {q:'MnO2に濃塩酸を加えて加熱すると発生する黄緑色の気体は？', opts:['Cl2','HCl','O2','H2'], ans:'Cl2'},
     {q:'混ざったHClガスを除くために最初に通す洗気びんの液体は？', opts:['水','濃硫酸','NaOH水溶液'], ans:'水'},
     {q:'次に水蒸気を取り除くために通す乾燥剤は？', opts:['濃硫酸','ソーダ石灰','生石灰'], ans:'濃硫酸'}
   ], exp:'必ず「水（HCl除去）→ 濃硫酸（乾燥）」の順に通し、下方置換で集める。'},
-  {id:'fl_in2_1', unit:'in2', title:'オストワルト法（硝酸の工業製法）', svg:'', steps:[
+  {id:'fl_in1_2', unit:'in1', title:'気体の発生装置・乾燥剤・捕集法', svg:'kipp', steps:[
+    {q:'キップの装置で石灰石(CaCO3)と希塩酸から発生する気体は？', opts:['CO2','NH3','Cl2'], ans:'CO2'},
+    {q:'塩基性気体であるアンモニア(NH3)の乾燥に使えるものは？', opts:['ソーダ石灰','濃硫酸','塩化カルシウム'], ans:'ソーダ石灰'},
+    {q:'還元力が強く濃硫酸を乾燥剤に使えない腐卵臭の気体は？', opts:['H2S','SO2','HCl'], ans:'H2S'}
+  ], exp:'NH3にはソーダ石灰（CaCl2も濃H2SO4も不可）。H2Sには濃H2SO4不可。'},
+  {id:'fl_in2_1', unit:'in2', title:'オストワルト法（硝酸の工業製法）', svg:'ostwald', steps:[
     {q:'NH3をPt触媒・約800℃でO2酸化して最初にできる気体は？', opts:['NO','NO2','N2','N2O'], ans:'NO'},
     {q:'これがさらにO2と反応してできる赤褐色気体は？', opts:['NO2','N2O4','HNO2'], ans:'NO2'},
     {q:'これを温水に吸収させるとHNO3とともに副生（回収再利用）される気体は？', opts:['NO','NH3','H2','O2'], ans:'NO'}
-  ], exp:'4NH3+5O2→4NO+6H2O、2NO+O2→2NO2、3NO2+H2O→2HNO3+NO。'},
-  {id:'fl_in2_2', unit:'in2', title:'両性水酸化物の沈殿と再溶解', svg:'amp', steps:[
+  ], exp:'4NH3+5O2->4NO+6H2O、2NO+O2->2NO2、3NO2+H2O->2HNO3+NO。'},
+  {id:'fl_in2_2', unit:'in2', title:'接触法とソルベー法のポイント', svg:'', steps:[
+    {q:'接触法で SO2 を SO3 に酸化する反応に用いる触媒は？', opts:['V2O5','Fe3O4','Pt'], ans:'V2O5'},
+    {q:'接触法でできた SO3 を直接水に溶かさず吸収させる液体は？', opts:['濃硫酸','希硫酸','NaOH水溶液'], ans:'濃硫酸'},
+    {q:'ソルベー法（アンモニアソーダ法）で最終的に製造される塩は？', opts:['Na2CO3','NaOH','CaCl2'], ans:'Na2CO3'}
+  ], exp:'接触法はV2O5触媒→濃硫酸に吸収→発煙硫酸。ソルベー法はNaClとCaCO3からNa2CO3をつくる。'},
+  {id:'fl_in2_3', unit:'in2', title:'両性水酸化物の沈殿と再溶解', svg:'amp', steps:[
     {q:'Al^3+水溶液に少量のNH3水を加えると生じる沈殿は？', opts:['Al(OH)3（白色）','Al2O3（白色）','[Al(OH)4]^-'], ans:'Al(OH)3（白色）'},
     {q:'同じ沈殿に「過剰のNaOHaq」を加えるとどうなるか？', opts:['無色の[Al(OH)4]^-となり溶ける','溶けずに残る','赤褐色になる'], ans:'無色の[Al(OH)4]^-となり溶ける'},
     {q:'もし「過剰のNH3水」を加えた場合、溶けるのはAlとZnのどちらか？', opts:['Zn(OH)2のみ溶ける','Al(OH)3のみ溶ける','両方溶ける'], ans:'Zn(OH)2のみ溶ける'}
   ], exp:'「あ(Al)あ(亜鉛)す(Sn)んなり(Pb)」は過剰NaOHに溶ける。過剰NH3は「ぎ(Ag)んどう(Cu)あ(Zn)えん」。'},
-  {id:'fl_in2_3', unit:'in2', title:'アルミニウムの精錬（融解塩電解）', svg:'electrolysis', steps:[
+  {id:'fl_in2_4', unit:'in2', title:'アルミニウムの精錬（融解塩電解）', svg:'electrolysis', steps:[
     {q:'ボーキサイトから得たアルミナ(Al2O3)の融点を下げるために混ぜる物質は？', opts:['氷晶石（Na3AlF6）','コークス','石灰石'], ans:'氷晶石（Na3AlF6）'},
     {q:'電気分解の陰極に析出する単体は？', opts:['Al（融解状態）','H2','Na'], ans:'Al（融解状態）'},
     {q:'炭素陽極ではO^2-が反応して何が生成・消費されるか？', opts:['COやCO2が発生し陽極が消耗する','H2Oができる','変化しない'], ans:'COやCO2が発生し陽極が消耗する'}
   ], exp:'バイヤー法で精製したAl2O3を氷晶石に溶かし約950℃で融解塩電解（ホール・エルー法）。'},
-  {id:'fl_in3', unit:'in3', title:'金属イオンの系統分離（1〜5属）', svg:'sep_ion', steps:[
+  {id:'fl_in3_1', unit:'in3', title:'金属イオンの系統分離（1〜5属）', svg:'sep_ion', steps:[
     {q:'混合溶液にまず希塩酸(HCl)を加えたとき白色沈殿する第1属は？', opts:['AgCl, PbCl2','CuS, PbS','Fe(OH)3, Al(OH)3'], ans:'AgCl, PbCl2'},
     {q:'第1属のろ液（酸性）にH2Sを通じると黒色沈殿する代表イオンは？', opts:['Cu^2+（CuS黒）','Zn^2+（ZnS白）','Fe^3+'], ans:'Cu^2+（CuS黒）'},
     {q:'第3属操作で煮沸・HNO3酸化のあと過剰NH3水で赤褐色沈殿するのは？', opts:['Fe(OH)3','Al(OH)3','ZnS'], ans:'Fe(OH)3'},
     {q:'第4属（塩基性＋H2S）で生じる唯一の白色硫化物沈殿は？', opts:['ZnS','FeS','BaCO3'], ans:'ZnS'}
-  ], exp:'HCl→H2S(酸性)→煮沸+HNO3+NH3→H2S(塩基性)→(NH4)2CO3 の順を完璧に！'},
+  ], exp:'HCl->H2S(酸性)->煮沸+HNO3+NH3->H2S(塩基性)->(NH4)2CO3 の順を完璧に！'},
+  {id:'fl_in3_2', unit:'in3', title:'鉄イオン(Fe^2+/Fe^3+)と銅イオンの検出', svg:'', steps:[
+    {q:'Fe^2+水溶液に K3[Fe(CN)6]（赤血塩）を加えたときの変化は？', opts:['濃青色沈殿','血赤色溶液','変化なし'], ans:'濃青色沈殿'},
+    {q:'Fe^3+水溶液に KSCN（チオシアン酸カリウム）を加えたときの変化は？', opts:['血赤色溶液','濃青色沈殿','赤褐色沈殿'], ans:'血赤色溶液'},
+    {q:'Cu^2+水溶液に過剰のアンモニア水を加えたときの溶液の色は？', opts:['深青色（[Cu(NH3)4]^2+）','淡青色','無色透明'], ans:'深青色（[Cu(NH3)4]^2+）'}
+  ], exp:'2価にはK3(赤血塩)、3価にはK4(黄血塩)とKSCN(血赤色溶液)。'},
+  {id:'fl_or1_1', unit:'or1', title:'エタノールの脱水と酸化ルート', svg:'ethanol', steps:[
+    {q:'エタノールに濃硫酸を加えて「約170℃」で加熱するとできる気体は？', opts:['エチレン（C2H4）','ジエチルエーテル','アセトアルデヒド'], ans:'エチレン（C2H4）'},
+    {q:'エタノールに濃硫酸を加えて「約130℃」で加熱するとできる物質は？', opts:['ジエチルエーテル','エチレン','酢酸エチル'], ans:'ジエチルエーテル'},
+    {q:'エタノールを穏やかに酸化すると生じ、銀鏡・ヨードホルム両陽性の物質は？', opts:['アセトアルデヒド','酢酸','アセトン'], ans:'アセトアルデヒド'}
+  ], exp:'170℃は分子内脱水(エチレン)、130℃は分子間脱水(ジエチルエーテル)。'},
+  {id:'fl_or1_2', unit:'or1', title:'アセチレン水和とカルボン酸の還元性', svg:'', steps:[
+    {q:'アセチレン(C2H2)にHgSO4触媒でH2Oを付加させると最終的に何ができるか？', opts:['アセトアルデヒド','エタノール','酢酸'], ans:'アセトアルデヒド'},
+    {q:'銀鏡反応・フェーリング反応が陽性となる唯一のカルボン酸は？', opts:['ギ酸（HCOOH）','酢酸（CH3COOH）','シュウ酸'], ans:'ギ酸（HCOOH）'},
+    {q:'フェーリング液と加熱したときに生じる赤色沈殿の化学式は？', opts:['Cu2O','CuO','Cu(OH)2'], ans:'Cu2O'}
+  ], exp:'ビニルアルコール→アセトアルデヒド（互変異性）。ギ酸は-CHO構造をもつため還元性あり。'},
   {id:'fl_or2_1', unit:'or2', title:'分液漏斗による芳香族3種の分離', svg:'sep_funnel', steps:[
     {q:'アニリン・サリチル酸・フェノールのエーテル溶液にHClaqを加えると水層Aに移るのは？', opts:['アニリン（塩酸塩）','サリチル酸','フェノール'], ans:'アニリン（塩酸塩）'},
     {q:'残りのエーテル層にNaHCO3aqを加えると水層Bに移るのは？', opts:['サリチル酸（Na塩）','フェノール','アニリン'], ans:'サリチル酸（Na塩）'},
     {q:'最後にエーテル層に残った物質を検出する試薬と色は？', opts:['FeCl3aqで青紫色','さらし粉で赤紫色','NaHCO3で発泡'], ans:'FeCl3aqで青紫色'}
-  ], exp:'酸・塩基の強弱（塩基性アニリン→HCl、カルボン酸サリチル酸→NaHCO3、弱酸フェノール→残留）を利用。'},
+  ], exp:'塩基性(アニリン)→HCl、強めの酸(サリチル酸)→NaHCO3、弱酸(フェノール)→エーテル残留。'},
   {id:'fl_or2_2', unit:'or2', title:'サリチル酸の誘導体合成', svg:'salicylic', steps:[
     {q:'サリチル酸に無水酢酸を反応させて得られる解熱鎮痛剤は？', opts:['アセチルサリチル酸','サリチル酸メチル','サリチル酸ナトリウム'], ans:'アセチルサリチル酸'},
     {q:'サリチル酸にメタノールと濃硫酸を加えて加熱するとできる物質は？', opts:['サリチル酸メチル','アセチルサリチル酸','フェノール'], ans:'サリチル酸メチル'},
     {q:'上記2物質のうち、FeCl3水溶液で赤紫色に呈色するのはどちらか？', opts:['サリチル酸メチルのみ','アセチルサリチル酸のみ','両方'], ans:'サリチル酸メチルのみ'}
-  ], exp:'フェノール性-OHが残っているサリチル酸メチルのみFeCl3呈色を示す。'}
+  ], exp:'フェノール性-OHが残っているサリチル酸メチルのみFeCl3呈色を示す。'},
+  {id:'fl_or3_1', unit:'or3', title:'芳香族エステルの構造決定フロー', svg:'', steps:[
+    {q:'C8H8O2のエステルをけん化後、酸性化して「FeCl3呈色する」成分ができた。この成分は？', opts:['フェノール（C6H5OH）','ベンジルアルコール','メタノール'], ans:'フェノール（C6H5OH）'},
+    {q:'もう一方の成分は「NaHCO3aqで発泡した」。この成分は？', opts:['酢酸（CH3COOH）','安息香酸','エタノール'], ans:'酢酸（CH3COOH）'},
+    {q:'したがって元の芳香族エステルの名称は？', opts:['酢酸フェニル','安息香酸メチル','ギ酸ベンジル'], ans:'酢酸フェニル'}
+  ], exp:'フェノール性-OHをもつフェノールと-COOHをもつ酢酸が合体した「酢酸フェニル(CH3COOC6H5)」。'},
+  {id:'fl_or3_2', unit:'or3', title:'脂肪族異性体の条件反射フロー', svg:'', steps:[
+    {q:'C4H10Oの化合物Aに金属Naを加えたがH2は発生しなかった。Aの官能基は？', opts:['エーテル結合（-O-）','ヒドロキシ基（-OH）','カルボキシ基（-COOH）'], ans:'エーテル結合（-O-）'},
+    {q:'異性体BはNaと反応し、酸化するとケトンになった。Bは何級アルコールか？', opts:['第二級アルコール','第一級アルコール','第三級アルコール'], ans:'第二級アルコール'},
+    {q:'したがってC4H10OにおけるBの構造名称は？', opts:['2-ブタノール','1-ブタノール','2-メチル-2-プロパノール'], ans:'2-ブタノール'}
+  ], exp:'Naと無反応ならエーテル。酸化してケトンになる2級アルコールは2-ブタノール。'}
 ];
 
 // ===== 6. 複数選択「すべて選べ」 (27問・全9単元×3問) =====
@@ -655,35 +736,27 @@ const MULTI_DATA = [
   {id:'mu_th1_1', unit:'th1', q:'常温・常圧（25℃, 1atm）で「気体」である単体をすべて選べ。', opts:['F2','Cl2','Br2','N2','O2'], ans:[0,1,3,4], exp:'ハロゲンの気体はF2(淡黄)とCl2(黄緑)。Br2は赤褐色液体、I2は黒紫色固体。'},
   {id:'mu_th1_2', unit:'th1', q:'次の結晶のうち、「共有結合の結晶」に分類されるものをすべて選べ。', opts:['ダイヤモンド（C）','黒鉛（C）','二酸化ケイ素（SiO2）','ドライアイス（CO2）','ケイ素（Si）'], ans:[0,1,2,4], exp:'C(ダイヤ・黒鉛), Si, SiO2, SiCが共有結合結晶の代表。CO2は分子結晶。'},
   {id:'mu_th1_3', unit:'th1', q:'次の組み合わせのうち、「同素体」の関係にあるものをすべて選べ。', opts:['酸素とオゾン','黒鉛とダイヤモンド','単斜硫黄とゴム状硫黄','軽水と重水','赤リンと黄リン'], ans:[0,1,2,4], exp:'SCOP(S,C,O,P)の単体。軽水と重水は同位体(HとD)を含む化合物。'},
-
   {id:'mu_th2_1', unit:'th2', q:'水溶液が「塩基性」を示す塩をすべて選べ。', opts:['CH3COONa','Na2CO3','NH4Cl','NaHCO3','NaHSO4'], ans:[0,1,3], exp:'弱酸＋強塩基の塩(CH3COONa, Na2CO3, NaHCO3)は塩基性。NH4ClとNaHSO4は酸性。'},
   {id:'mu_th2_2', unit:'th2', q:'濃硝酸（濃HNO3）に入れると「不動態」をつくる金属をすべて選べ。', opts:['Fe','Al','Ni','Cu','Cr'], ans:[0,1,2,4], exp:'Fe, Al, Ni, Cr, Coは濃硝酸で不動態。Cuは溶けてNO2を発生する。'},
   {id:'mu_th2_3', unit:'th2', q:'酸化剤としても還元剤としても働くことがある物質をすべて選べ。', opts:['H2O2','SO2','KMnO4','HNO2','Cl2'], ans:[0,1,3], exp:'中間の酸化数をとるH2O2(O:-1), SO2(S:+4), HNO2(N:+3)は両方の働きができる。'},
-
   {id:'mu_th3_1', unit:'th3', q:'充電して繰り返し使える「二次電池」をすべて選べ。', opts:['鉛蓄電池','リチウムイオン電池','ダニエル電池','マンガン乾電池','ニッケル水素電池'], ans:[0,1,4], exp:'鉛蓄電池・Liイオン電池・Ni-MH電池は二次電池。ダニエル・乾電池は一次電池。'},
   {id:'mu_th3_2', unit:'th3', q:'鉛蓄電池を「放電」したときに起こる現象として正しいものをすべて選べ。', opts:['負極の質量が増える','正極の質量が増える','電解液のH2SO4濃度が下がる','両極にPbSO4が付着する','H2気体が発生する'], ans:[0,1,2,3], exp:'両極とも難溶性のPbSO4になって質量増、H2SO4は消費されて薄くなる。'},
-  {id:'mu_th3_3', unit:'th3', q:'気体の平衡 N2 + 3H2 ⇄ 2NH3 + 92kJ を「右(NH3増加)」へ移動させる操作をすべて選べ。', opts:['圧力を高くする','温度を下げる','N2を追加する','触媒を加える','体積を大きくする'], ans:[0,1,2], exp:'圧力を高く(分子数減方向)・温度を下げる(発熱方向)・原料追加で右へ移動。触媒は移動させない。'},
-
+  {id:'mu_th3_3', unit:'th3', q:'気体の平衡 N2 + 3H2 <-> 2NH3 + 92kJ を「右(NH3増加)」へ移動させる操作をすべて選べ。', opts:['圧力を高くする','温度を下げる','N2を追加する','触媒を加える','体積を大きくする'], ans:[0,1,2], exp:'圧力を高く(分子数減方向)・温度を下げる(発熱方向)・原料追加で右へ移動。触媒は移動させない。'},
   {id:'mu_in1_1', unit:'in1', q:'水によく溶ける（易溶）ため、水上置換では集められない気体をすべて選べ。', opts:['NH3','HCl','NO2','H2','NO'], ans:[0,1,2], exp:'NH3(上方)、HCl(下方)、NO2(下方)は水に溶けやすいため水上置換不可。'},
   {id:'mu_in1_2', unit:'in1', q:'「濃硫酸（H2SO4）」を乾燥剤として使えない気体をすべて選べ。', opts:['NH3','H2S','CO2','Cl2','HCl'], ans:[0,1], exp:'塩基性のNH3とは中和し、還元性のH2Sとは酸化還元反応を起こすため不可。'},
   {id:'mu_in1_3', unit:'in1', q:'ハロゲン化銀のうち、「水に難溶」で沈殿するものをすべて選べ。', opts:['AgF','AgCl','AgBr','AgI'], ans:[1,2,3], exp:'AgFのみ水に溶けやすい。AgCl(白)、AgBr(淡黄)、AgI(黄)は難溶。'},
-
   {id:'mu_in2_1', unit:'in2', q:'両性元素（酸にも強塩基にも溶けてH2を発生する金属）をすべて選べ。', opts:['Al','Zn','Sn','Pb','Cu'], ans:[0,1,2,3], exp:'「あ(Al)あ(Zn)す(Sn)んなり(Pb)」の4元素が高校化学の両性元素。'},
-  {id:'mu_in2_2', unit:'in2', q:'希塩酸に過剰のNaOHaqを加えたとき、水酸化物の沈殿が「再溶解して消える」イオンをすべて選べ。', opts:['Al^3+','Zn^2+','Cu^2+','Fe^3+','Pb^2+'], ans:[0,1,4], exp:'両性元素であるAl^3+, Zn^2+, Pb^2+(Sn^2+も)は過剰NaOHで錯イオンになり溶ける。'},
+  {id:'mu_in2_2', unit:'in2', q:'過剰のNaOHaqを加えたとき、水酸化物の沈殿が「再溶解して消える」イオンをすべて選べ。', opts:['Al^3+','Zn^2+','Cu^2+','Fe^3+','Pb^2+'], ans:[0,1,4], exp:'両性元素であるAl^3+, Zn^2+, Pb^2+(Sn^2+も)は過剰NaOHで錯イオンになり溶ける。'},
   {id:'mu_in2_3', unit:'in2', q:'アンモニアソーダ法（ソルベー法）で原料または再利用物質として登場するものをすべて選べ。', opts:['NaCl','CaCO3','NH3','CO2','H2SO4'], ans:[0,1,2,3], exp:'NaClとCaCO3が主原料で、NH3とCO2は回収再利用される。硫酸は使わない。'},
-
   {id:'mu_in3_1', unit:'in3', q:'「黒色」の硫化物沈殿をつくるイオンをすべて選べ（H2S通気時）。', opts:['Cu^2+','Pb^2+','Ag^+','Zn^2+','Cd^2+'], ans:[0,1,2], exp:'CuS, PbS, Ag2S, FeSは黒色。ZnSは白色、CdSは黄色。'},
   {id:'mu_in3_2', unit:'in3', q:'過剰の「アンモニア水」を加えると錯イオンとなって再溶解するものをすべて選べ。', opts:['Ag^+','Cu^2+','Zn^2+','Al^3+','Fe^3+'], ans:[0,1,2], exp:'「ぎ(Ag)んどう(Cu)あ(Zn)えん」。AlとFeは過剰アンモニア水に溶けない。'},
   {id:'mu_in3_3', unit:'in3', q:'第1属（＋希HCl）で「白色沈殿」を生じるイオンをすべて選べ。', opts:['Ag^+','Pb^2+','Ba^2+','Cu^2+','Ca^2+'], ans:[0,1], exp:'塩化物の白色沈殿はAgClとPbCl2（Hg2^2+も）。Ba^2+, Ca^2+はSO4^2-やCO3^2-で沈殿。'},
-
   {id:'mu_or1_1', unit:'or1', q:'「ヨードホルム反応（I2＋NaOHaqで黄色沈殿）」が陽性となる物質をすべて選べ。', opts:['エタノール','アセトアルデヒド','アセトン','メタノール','酢酸'], ans:[0,1,2], exp:'CH3-CO-またはCH3-CH(OH)-構造が必要。メタノール(C1)と酢酸(-COOH)は陰性。'},
   {id:'mu_or1_2', unit:'or1', q:'「銀鏡反応」を示す（還元性がある）物質をすべて選べ。', opts:['ホルムアルデヒド','ギ酸','ギ酸メチル','アセトン','グルコース'], ans:[0,1,2,4], exp:'アルデヒド(-CHO)、ギ酸(HCOOH)、ギ酸エステル(HCOOR)、還元糖は陽性。ケトン(アセトン)は陰性。'},
   {id:'mu_or1_3', unit:'or1', q:'金属ナトリウム（Na）と反応して「水素（H2）を発生する」物質をすべて選べ。', opts:['エタノール','酢酸','ジエチルエーテル','フェノール','アセトン'], ans:[0,1,3], exp:'-OHや-COOHをもつ物質が反応する。エーテルやケトンは反応しない。'},
-
   {id:'mu_or2_1', unit:'or2', q:'臭素水（Br2水）を加えると「白色沈殿」を生じる芳香族化合物をすべて選べ。', opts:['フェノール','アニリン','ベンゼン','トルエン','サリチル酸'], ans:[0,1], exp:'-OHや-NH2の強い活性化でo,p位に3置換し白色沈殿(トリブロモ体)をつくる。'},
   {id:'mu_or2_2', unit:'or2', q:'塩化鉄(III)（FeCl3）水溶液で「青紫〜赤紫色」に呈色するものをすべて選べ。', opts:['フェノール','サリチル酸','サリチル酸メチル','アセチルサリチル酸','アニリン'], ans:[0,1,2], exp:'フェノール性-OHが残っている3つが呈色。アスピリン(-OHがエステル化)は呈色しない。'},
   {id:'mu_or2_3', unit:'or2', q:'「NaHCO3水溶液」を加えるとCO2を発生して発泡するものをすべて選べ。', opts:['酢酸','安息香酸','サリチル酸','フェノール','ピクリン酸'], ans:[0,1,2,4], exp:'炭酸より強い酸(-COOHと強酸ピクリン酸)が発泡する。フェノールは炭酸より弱酸なので発泡しない。'},
-
   {id:'mu_or3_1', unit:'or3', q:'【条件反射】「Naに反応してH2を発生し、NaOHaqには溶けず、ヨードホルム反応陽性」に当てはまるアルコールをすべて選べ。', opts:['エタノール','2-プロパノール','2-ブタノール','1-プロパノール','メタノール'], ans:[0,1,2], exp:'CH3-CH(OH)-構造をもつエタノール・2-プロパノール・2-ブタノールが該当。'},
   {id:'mu_or3_2', unit:'or3', q:'【条件反射】加水分解すると「FeCl3で呈色する物質」が生じる芳香族エステルをすべて選べ。', opts:['酢酸フェニル','サリチル酸メチル','サリチル酸フェニル','安息香酸メチル','フタル酸ジエチル'], ans:[0,1,2], exp:'加水分解後にフェノールやサリチル酸(フェノール性-OH)が生じるエステルを選ぶ。'},
   {id:'mu_or3_3', unit:'or3', q:'不斉炭素原子をもち「鏡像異性体（光学異性体）」が存在する物質をすべて選べ。', opts:['2-ブロモブタン','2-ブタノール','乳酸（2-ヒドロキシプロパン酸）','グリシン（アミノ酢酸）','アラニン'], ans:[0,1,2,4], exp:'グリシン(H2N-CH2-COOH)はCH2にHが2つあり不斉炭素をもたない唯一のα-アミノ酸。'}
@@ -703,7 +776,7 @@ const PT_DATA = [
   [19,'K','カリウム',4,1,'mt','0.8','炎色:赤紫・水と激しく反応'],[20,'Ca','カルシウム',4,2,'mt','1.0','炎色:橙赤・石灰石CaCO3'],
   [21,'Sc','スカンジウム',4,3,'tr','1.4','遷移元素の始まり'],[22,'Ti','チタン',4,4,'tr','1.5','軽量高強度・TiO2白'],
   [23,'V','バナジウム',4,5,'tr','1.6','接触法触媒V2O5'],[24,'Cr','クロム',4,6,'tr','1.7','不動態・Cr2O7^2-(橙赤)'],
-  [25,'Mn','マンガン',4,7,'tr','1.6','MnO4^-(赤紫)→Mn^2+(無)'],[26,'Fe','鉄',4,8,'tr','1.8','不動態・Fe^2+(淡緑)/Fe^3+(黄褐)'],
+  [25,'Mn','マンガン',4,7,'tr','1.6','MnO4^-(赤紫)->Mn^2+(無)'],[26,'Fe','鉄',4,8,'tr','1.8','不動態・Fe^2+(淡緑)/Fe^3+(黄褐)'],
   [27,'Co','コバルト',4,9,'tr','1.9','CoCl2(青⇄桃)・不動態'],[28,'Ni','ニッケル',4,10,'tr','1.9','不動態・水素付加触媒'],
   [29,'Cu','銅',4,11,'tr','1.9','赤褐色・炎色:青緑・Cu^2+(青)'],[30,'Zn','亜鉛',4,12,'mt','1.7','両性元素・ZnS(白色)'],
   [31,'Ga','ガリウム',4,13,'mt','1.8','融点約30℃'],[32,'Ge','ゲルマニウム',4,14,'mt','2.0','半導体'],
@@ -732,20 +805,21 @@ const REF_SHEETS = [
   {id:'r_th2', title:'電池・酸化還元', html:()=>`
     <div class="card"><div style="font-weight:800;margin-bottom:6px">🔋 頻出6大電池まとめ</div>
       <table class="ref-tbl"><tr><th>電池</th><th>起電力</th><th>負極(酸化)</th><th>正極(還元)</th></tr>
-      <tr><td>ボルタ</td><td>1V</td><td>Zn→Zn^2++2e^-</td><td>{{2H^++2e^-→H2}}</td></tr>
-      <tr><td>ダニエル</td><td>1.1V</td><td>Zn→Zn^2++2e^-</td><td>{{Cu^2++2e^-→Cu}}</td></tr>
-      <tr><td>乾電池</td><td>1.5V</td><td>Zn→Zn^2++2e^-</td><td>MnO2→MnO(OH)</td></tr>
-      <tr><td>鉛蓄電池</td><td>{{2.0V}}</td><td>Pb+SO4^2-→{{PbSO4}}+2e^-</td><td>PbO2+4H^++SO4^2-+2e^-→{{PbSO4}}+2H2O</td></tr>
-      <tr><td>燃料電池</td><td>1.2V</td><td>H2→2H^++2e^-</td><td>O2+4H^++4e^-→2H2O</td></tr>
+      <tr><td>ボルタ</td><td>1V</td><td>Zn->Zn^2++2e^-</td><td>{{2H^++2e^-->H2}}</td></tr>
+      <tr><td>ダニエル</td><td>1.1V</td><td>Zn->Zn^2++2e^-</td><td>{{Cu^2++2e^-->Cu}}</td></tr>
+      <tr><td>乾電池</td><td>1.5V</td><td>Zn->Zn^2++2e^-</td><td>MnO2->MnO(OH)</td></tr>
+      <tr><td>鉛蓄電池</td><td>{{2.0V}}</td><td>Pb+SO4^2-->{{PbSO4}}+2e^-</td><td>PbO2+4H^++SO4^2-+2e^-->{{PbSO4}}+2H2O</td></tr>
+      <tr><td>燃料電池</td><td>1.2V</td><td>H2->2H^++2e^-</td><td>O2+4H^++4e^-->2H2O</td></tr>
       <tr><td>Liイオン</td><td>{{3.7V}}</td><td>{{LiC6}}</td><td>{{Li1-xCoO2}}</td></tr></table>
       <div class="svg-box">${SVG_LIB.daniell()}</div>
       <div class="svg-box">${SVG_LIB.lead_bat()}</div>
+      <div class="svg-box">${SVG_LIB.li_ion()}</div>
     </div>
     <div class="card"><div style="font-weight:800;margin-bottom:6px">🎨 酸化剤・還元剤の色変化</div>
       <table class="ref-tbl"><tr><th>物質</th><th>変化前</th><th>変化後</th></tr>
       <tr><td>KMnO4(酸性)</td><td>[[#9333ea]]{{赤紫色}}</td><td>無色 ({{Mn^2+}})</td></tr>
       <tr><td>K2Cr2O7(酸性)</td><td>[[#ea580c]]{{橙赤色}}</td><td>[[#16a34a]]{{緑色}} ({{Cr^3+}})</td></tr>
-      <tr><td>H2O2</td><td colspan="2">通常は酸化剤(→H2O)、相手がKMnO4等なら還元剤(→{{O2}})</td></tr></table>
+      <tr><td>H2O2</td><td colspan="2">通常は酸化剤(->H2O)、相手がKMnO4等なら還元剤(->{{O2}})</td></tr></table>
     </div>`},
 
   {id:'r_in1', title:'気体製法・乾燥', html:()=>`
@@ -772,18 +846,19 @@ const REF_SHEETS = [
       <tr><td>Zn^2+</td><td>[[#ffffff]]{{Zn(OH)2(白)}}</td><td>溶({{[Zn(NH3)4]^2+}})</td><td>溶({{[Zn(OH)4]^2-}})</td></tr>
       <tr><td>Al^3+</td><td>[[#ffffff]]{{Al(OH)3(白)}}</td><td>不溶</td><td>溶({{[Al(OH)4]^-}})</td></tr>
       <tr><td>Fe^2+/Fe^3+</td><td>[[#86efac]]Fe(OH)2緑白 / [[#9a3412]]Fe(OH)3赤褐</td><td>不溶</td><td>不溶</td></tr></table>
+      <div class="svg-box">${SVG_LIB.amp()}</div>
       <div class="svg-box">${SVG_LIB.sep_ion()}</div>
       <div style="font-size:13px"><b>硫化物の色：</b>[[#0f172a]]黒(CuS,PbS,Ag2S,FeS) / [[#ffffff]]{{白(ZnS)}} / [[#facc15]]{{黄(CdS)}} / [[#fda4af]]淡赤(MnS)<br>
-      <b>鉄イオン検出：</b>Fe^2++K3[Fe(CN)6]→濃青、Fe^3++K4[Fe(CN)6]→濃青、Fe^3++{{KSCN}}→[[#b91c1c]]血赤色溶液</div>
+      <b>鉄イオン検出：</b>Fe^2++K3[Fe(CN)6]->濃青、Fe^3++K4[Fe(CN)6]->濃青、Fe^3++{{KSCN}}->[[#b91c1c]]血赤色溶液</div>
     </div>`},
 
   {id:'r_or1', title:'脂肪族経路', html:()=>`
     <div class="card"><div style="font-weight:800;margin-bottom:6px">🧬 脂肪族化合物の変換ルート</div>
       <table class="ref-tbl"><tr><th>変換</th><th>条件・試薬</th><th>生成物</th></tr>
-      <tr><td>アルケン→アルコール</td><td>+H2O (H3PO4)</td><td>マルコフニコフ則({{2級優位}})</td></tr>
+      <tr><td>アルケン->アルコール</td><td>+H2O (H3PO4)</td><td>マルコフニコフ則({{2級優位}})</td></tr>
       <tr><td>エタノール脱水</td><td>濃H2SO4 {{170℃}} / {{130℃}}</td><td>エチレン / ジエチルエーテル</td></tr>
-      <tr><td>アセチレン+H2O</td><td>HgSO4触媒</td><td>ビニルアルコール→{{アセトアルデヒド}}</td></tr>
-      <tr><td>1級アルコール酸化</td><td>K2Cr2O7/H2SO4</td><td>{{アルデヒド}} → {{カルボン酸}}</td></tr>
+      <tr><td>アセチレン+H2O</td><td>HgSO4触媒</td><td>ビニルアルコール->{{アセトアルデヒド}}</td></tr>
+      <tr><td>1級アルコール酸化</td><td>K2Cr2O7/H2SO4</td><td>{{アルデヒド}} -> {{カルボン酸}}</td></tr>
       <tr><td>2級アルコール酸化</td><td>K2Cr2O7/H2SO4</td><td>{{ケトン}} (3級は酸化されない)</td></tr>
       <tr><td>酢酸カルシウム乾留</td><td>強熱</td><td>{{アセトン}} + CaCO3</td></tr></table>
       <div style="font-size:13px;margin-top:6px"><b>ヨードホルム反応：</b>{{CH3-CO-}} または {{CH3-CH(OH)-}} (CHI3 [[#facc15]]黄沈)<br>
@@ -796,7 +871,7 @@ const REF_SHEETS = [
       <div class="svg-box">${SVG_LIB.benzene_sub()}</div>
       <div class="svg-box">${SVG_LIB.salicylic()}</div>
       <div style="font-size:13px"><b>酸の強さ：</b>{{R-SO3H &gt; R-COOH &gt; H2CO3 &gt; C6H5OH}}<br>
-      <b>クメン法：</b>ベンゼン+プロペン→クメン→O2→クメンヒドロペルオキシド→{{フェノール + アセトン}}</div>
+      <b>クメン法：</b>ベンゼン+プロペン->クメン->O2->クメンヒドロペルオキシド->{{フェノール + アセトン}}</div>
     </div>`},
 
   {id:'r_or3', title:'構造決定・DBE', html:()=>`
@@ -964,7 +1039,7 @@ function renderEx(){
   const body = document.getElementById('ex-body');
   const ft = document.getElementById('ex-ft');
   const uName = UNITS.find(u=>u.id===item.unit)?.name || '追加問題';
-  const svgHtml = item.svg && SVG_LIB[item.svg] ? `<div class="svg-box">${SVG_LIB[item.svg]()}</div>` : '';
+  const svgHtml = item.svg && SVG_LIB[item.svg] ? `<div class="svg-box">${SVG_LIB[item.svg](SES.mode==='flow' ? SES.flowStep : undefined)}</div>` : '';
 
   if(SES.mode==='card'){
     body.innerHTML = `
@@ -1063,7 +1138,7 @@ function renderEx(){
       <div class="q-meta"><span class="q-tag">${esc(item.title)}</span><span style="font-size:12px;color:var(--tx2)">Step ${Math.min(SES.flowStep+1, item.steps.length)} / ${item.steps.length}</span></div>
       ${svgHtml}
       <div class="flow-steps">${item.steps.map((s,i)=>{
-        if(i < SES.flowDone.length) return `<span class="flow-node done">①②③④⑤⑥[i] ${fmtChem(SES.flowDone[i])}</span>`.replace('①②③④⑤⑥[i]', `(${i+1})`);
+        if(i < SES.flowDone.length) return `<span class="flow-node done">(${i+1}) ${fmtChem(SES.flowDone[i])}</span>`;
         if(i === SES.flowStep) return `<span class="flow-node cur">(${i+1}) [ ？ ]</span>`;
         return `<span class="flow-node">(${i+1}) [ 　 ]</span>`;
       }).join('<span>→</span>')}</div>
@@ -1161,11 +1236,10 @@ function showResult(){
       <div style="font-weight:700;margin-top:4px">${SES.okCount} / ${total} 問 習得・正解</div>
       <div style="font-size:13px;color:var(--tx2);margin-top:6px">要復習マーク: ${SES.wrongIds.length} 問</div>
     </div>`;
-  const rBtn = document.getElementById('btn-res-retry');
-  rBtn.disabled = SES.wrongIds.length===0;
+  document.getElementById('btn-res-retry').disabled = SES.wrongIds.length===0;
 }
 
-// ===== 10. 資料・検索・周期表・DBE =====
+// ===== 10. 資料・検索・周期表・DBE (SVG領域を保護して変換) =====
 function renderRef(){
   const kw = document.getElementById('ref-search').value.trim().toLowerCase();
   document.getElementById('ref-tabs').innerHTML = REF_SHEETS.map(s=>
@@ -1188,15 +1262,27 @@ function renderRef(){
 }
 
 function fmtRefSafe(htmlStr){
-  // テーブル・テキスト中の化学式と[[#hex]]・{{...}}を壊さずにHTMLタグを保持する
-  return htmlStr.replace(/(>[^<]+<)/g, m => '>'+fmtRefTextOnly(m.slice(1,-1))+'<');
+  // <svg>...</svg> ブロックを一時退避してからテキストノードだけ整形する
+  const svgs = [];
+  const masked = htmlStr.replace(/<svg[\s\S]*?<\/svg>/g, m => {
+    svgs.push(m);
+    return `@@SVG_${svgs.length-1}@@`;
+  });
+  const formatted = masked.replace(/(>[^<]+<)/g, m => '>' + fmtRefTextOnly(m.slice(1,-1)) + '<');
+  return formatted.replace(/@@SVG_(\d+)@@/g, (_, idx) => svgs[Number(idx)]);
 }
+
 function fmtRefTextOnly(txt){
-  let t = txt.replace(/<->/g,'⇄').replace(/->/g,'→');
+  const sw = [];
+  let t = txt.replace(/\[\[(#[0-9a-fA-F]{3,6})\]\]/g, (_, hex) => {
+    sw.push(hex);
+    return `@@SW_${sw.length-1}@@`;
+  });
+  t = t.replace(/<->/g,'⇄').replace(/->/g,'→');
   t = t.replace(/\^([0-9]*[+\-])/g,'<sup>$1</sup>');
   t = t.replace(/([A-Za-z\)\]])([0-9]+)/g,'$1<sub>$2</sub>');
-  t = t.replace(/\[\[(#[0-9a-fA-F]{3,6})\]\]/g,'<span class="swatch" style="background:$1"></span>');
   t = t.replace(/\{\{([\s\S]*?)\}\}/g,'<span class="mk" onclick="this.classList.toggle(\'rev\')">$1</span>');
+  t = t.replace(/@@SW_(\d+)@@/g, (_, i) => `<span class="swatch" style="background:${sw[Number(i)]}"></span>`);
   return t;
 }
 
@@ -1207,7 +1293,7 @@ function bindRefWidgets(){
       document.querySelectorAll('#pt-grid .pt-el').forEach(x=>x.classList.toggle('sel', Number(x.dataset.z)===z));
       const d = PT_DATA.find(x=>x[0]===z);
       const box = document.getElementById('pt-detail');
-      if(d && box) box.innerHTML = `<b>${d[0]} ${d[1]}（${d[2]}）</b> / 電気陰性度: <b>${d[6]}</b><br>${esc(d[7])}`;
+      if(d && box) box.innerHTML = `<b>${d[0]} ${d[1]}（${d[2]}）</b> / 電気陰性度: <b>${d[6]}</b><br>${fmtChem(d[7])}`;
     });
   });
   const calcDBE = ()=>{
