@@ -1,1 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="受験化学マスター">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>受験化学マスター | 体系ロードマップ演習</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpolygon points='50,18 78,34 78,66 50,82 22,66 22,34' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='16' fill='none' stroke='%2334d399' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpolygon points='50,18 78,34 78,66 50,82 22,66 22,34' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='16' fill='none' stroke='%2334d399' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%8F%97%E9%A8%93%E5%8C%96%E5%AD%A6%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%22%2C%22short_name%22%3A%22%E5%8C%96%E5%AD%A6%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #273549;
+      --bg-sub: #0b1120;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --border: #334155;
+      --radius: 14px;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 化学式の上付き・下付き調整 */
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+
+    /* 画面切り替え制御 */
+    .screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    /* ========================
+       1. ホーム画面（設定・ロードマップ）
+    ======================== */
+    .home-header {
+      padding: 18px 18px 12px;
+      background: var(--bg-sub);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .app-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* モード切替スイッチ（フラッシュカード vs 4択） */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-main);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--accent-blue);
+      color: #0f172a;
+    }
+
+    /* 分野タブ */
+    .field-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .field-tab {
+      flex: 1;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .field-tab.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .home-body {
+      padding: 16px 18px 90px;
+      flex: 1;
+    }
+
+    /* クイック演習バナー */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .quick-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .quick-card:active { transform: scale(0.98); }
+    .quick-label {
+      font-size: 0.75rem;
+      color: var(--accent-amber);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .quick-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* ロードマップ表示 */
+    .section-heading {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .unit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      position: relative;
+    }
+    .unit-card:active {
+      background: var(--bg-card-hover);
+    }
+    .unit-card.recommended {
+      border-color: var(--accent-emerald);
+    }
+    .unit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .unit-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .badge-theory { background: rgba(56, 189, 248, 0.2); color: var(--accent-blue); }
+    .badge-inorganic { background: rgba(251, 191, 36, 0.2); color: var(--accent-amber); }
+    .badge-organic { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); }
+    .rec-badge {
+      font-size: 0.68rem;
+      background: var(--accent-emerald);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .unit-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .unit-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .progress-bar-bg {
+      height: 6px;
+      background: var(--bg-sub);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .unit-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================
+       2. 演習画面（集中モード・設定非表示）
+    ======================== */
+    .study-header {
+      padding: 12px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quit-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .session-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .pin-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pin-btn.pinned {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .top-progress {
+      height: 4px;
+      background: var(--bg-card);
+      width: 100%;
+    }
+    .top-progress-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      transition: width 0.25s;
+    }
+
+    .study-main {
+      flex: 1;
+      padding: 14px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-tag {
+      font-size: 0.74rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--accent-blue);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .q-mode-pill {
+      font-size: 0.74rem;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-emerald);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    /* SVG図解コンテナ */
+    .diagram-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 解説エリア（情報量を増やしつつ3段階整理） */
+    .explanation-box {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-blue);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+    .explanation-box.show {
+      display: block;
+    }
+    .ans-headline {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    .exp-block {
+      margin-bottom: 10px;
+    }
+    .exp-block:last-child { margin-bottom: 0; }
+    .exp-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 2px;
+    }
+    .exp-label.warn {
+      color: var(--accent-amber);
+    }
+    .exp-text {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+
+    /* 親指エリア（下部操作ゾーン） */
+    .thumb-zone {
+      padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
+      background: var(--bg-sub);
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    /* 4択ボタン */
+    .choices-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .choice-btn:active:not(:disabled) {
+      background: var(--bg-card-hover);
+    }
+    .choice-btn.correct {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent-emerald);
+      color: #fff;
+    }
+    .choice-btn.wrong {
+      background: rgba(251, 113, 133, 0.2);
+      border-color: var(--accent-rose);
+      color: #fff;
+    }
+    .choice-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-sub);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* アクションボタン */
+    .primary-btn {
+      width: 100%;
+      background: var(--accent-blue);
+      color: #0f172a;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary-btn:active { opacity: 0.9; }
+
+    .card-judge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-again {
+      background: rgba(251, 113, 133, 0.18);
+      border: 1.5px solid var(--accent-rose);
+      color: var(--accent-rose);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-good {
+      background: var(--accent-emerald);
+      border: none;
+      color: #0f172a;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ========================
+       3. リザルト画面
+    ======================== */
+    .result-box {
+      padding: 32px 20px;
+      text-align: center;
+    }
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 6px solid var(--accent-emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      background: var(--bg-card);
+    }
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+    .score-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .mistake-list {
+      text-align: left;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mistake-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* ========================
+       4. データ管理・問題追加画面
+    ======================== */
+    .data-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .data-section h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--accent-blue);
+    }
+    .data-section p {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    textarea.csv-input {
+      width: 100%;
+      height: 120px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sec-btn {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       画面1: ホーム（ロードマップ＆モード設定）
+  ========================================== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <div class="header-top">
+        <div class="app-title">
+          <span>⚗️ 受験化学マスター</span>
+        </div>
+        <button class="icon-btn" onclick="openDataScreen()">＋問題追加 / 保存</button>
+      </div>
+
+      <!-- 出題モード切替 -->
+      <div class="mode-selector">
+        <button id="mode-card" class="mode-btn active" onclick="setStudyMode('card')">🗂️ 短文フラッシュカード</button>
+        <button id="mode-quiz" class="mode-btn" onclick="setStudyMode('quiz')">📝 4択・実践演習</button>
+      </div>
+
+      <!-- 分野フィルター -->
+      <div class="field-tabs">
+        <button class="field-tab active" data-field="all" onclick="setFieldFilter('all', this)">すべて</button>
+        <button class="field-tab" data-field="theory" onclick="setFieldFilter('theory', this)">理論化学</button>
+        <button class="field-tab" data-field="inorganic" onclick="setFieldFilter('inorganic', this)">無機化学</button>
+        <button class="field-tab" data-field="organic" onclick="setFieldFilter('organic', this)">有機化学</button>
+      </div>
+    </div>
+
+    <div class="home-body">
+      <!-- クイック復習 -->
+      <div class="quick-actions">
+        <div class="quick-card" onclick="startSpecialSession('weak')">
+          <div class="quick-label">⚡ 効率アップ</div>
+          <div class="quick-title">苦手・未習を集中演習</div>
+        </div>
+        <div class="quick-card" onclick="startSpecialSession('pinned')">
+          <div class="quick-label">★ 要復習リスト</div>
+          <div class="quick-title">ピン留め問題 (<span id="pinned-count">0</span>問)</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span>学習ロードマップ（基礎 → 応用順）</span>
+        <span id="total-mastery">全体習得率: 0%</span>
+      </div>
+
+      <div id="roadmap-container" class="roadmap-list">
+        <!-- JSでステップ順の単元カードを生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       画面2: 演習画面（全画面集中・設定非表示）
+  ========================================== -->
+  <div id="screen-study" class="screen">
+    <div class="study-header">
+      <button class="quit-btn" onclick="quitSession()">✕ 終了</button>
+      <div class="session-counter" id="session-progress-text">1 / 10</div>
+      <button class="pin-btn" id="study-pin-btn" onclick="toggleCurrentPin()">☆ 要復習</button>
+    </div>
+    <div class="top-progress">
+      <div class="top-progress-fill" id="study-progress-bar" style="width: 10%;"></div>
+    </div>
+
+    <div class="study-main" id="study-scroll-area">
+      <div class="q-meta">
+        <span class="q-mode-pill" id="study-mode-label">フラッシュカード</span>
+        <span class="q-tag" id="study-unit-label">Step 1</span>
+        <span class="q-tag" id="study-tag-label">基本</span>
+      </div>
+
+      <!-- 問題表示カード -->
+      <div class="question-box" id="question-card-area" onclick="handleCardTap()">
+        <div class="question-text" id="question-text"></div>
+        <!-- 問題側の図解（流れ図など） -->
+        <div class="diagram-box" id="question-diagram-box" style="display:none;">
+          <div id="question-diagram-svg"></div>
+          <div class="diagram-caption" id="question-diagram-caption"></div>
+        </div>
+      </div>
+
+      <!-- 回答後の解説・裏面エリア -->
+      <div class="explanation-box" id="explanation-box">
+        <div class="ans-headline" id="answer-headline"></div>
+
+        <!-- 解説側の図解（構造式・現象図など） -->
+        <div class="diagram-box" id="answer-diagram-box" style="display:none; margin-bottom:12px;">
+          <div id="answer-diagram-svg"></div>
+          <div class="diagram-caption" id="answer-diagram-caption"></div>
+        </div>
+
+        <div class="exp-block" id="exp-principle-block">
+          <div class="exp-label">【なぜそうなる？（原理・反応式）】</div>
+          <div class="exp-text" id="exp-principle-text"></div>
+        </div>
+
+        <div class="exp-block" id="exp-note-block">
+          <div class="exp-label warn">【入試のひっかけ・補足】</div>
+          <div class="exp-text" id="exp-note-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 親指操作ゾーン -->
+    <div class="thumb-zone" id="thumb-zone">
+      <!-- JSでモードに応じたボタンを描画 -->
+    </div>
+  </div>
+
+  <!-- ==========================================
+       画面3: リザルト画面
+  ========================================== -->
+  <div id="screen-result" class="screen">
+    <div class="result-box">
+      <h2 style="margin-top:0;">セット完了！</h2>
+      <div class="score-circle">
+        <div class="score-num" id="result-rate">100%</div>
+        <div class="score-sub" id="result-detail">10 / 10 習得</div>
+      </div>
+      <div class="btn-row" style="justify-content:center; margin-bottom:16px;">
+        <button class="primary-btn" style="max-width:260px;" onclick="goHome()">ロードマップへ戻る</button>
+      </div>
+      <button id="retry-mistakes-btn" class="sec-btn" style="display:none; margin:0 auto;" onclick="retryMistakes()">間違えた問題だけ復習する</button>
+
+      <div id="mistake-list" class="mistake-list"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       画面4: 問題追加・データ管理画面
+  ========================================== -->
+  <div id="screen-data" class="screen">
+    <div class="home-header">
+      <div class="header-top" style="margin-bottom:0;">
+        <div class="app-title">📦 問題追加 & データ引き継ぎ</div>
+        <button class="icon-btn" onclick="goHome()">戻る</button>
+      </div>
+    </div>
+    <div class="home-body">
+      <div class="data-section">
+        <h3>1. CSVで問題を追加する</h3>
+        <p>AIに作らせたCSVデータを貼り付けると、既存データに追記されます。<br>
+        <strong>列順：</strong><code>分野(theory/inorganic/organic),ステップ番号(1~3),単元名,タグ,問題文,正解,ダミー1,ダミー2,ダミー3,原理解説,ひっかけ補足</code></p>
+        <textarea id="csv-paste-area" class="csv-input" placeholder='例:&#10;inorganic,1,Step 1 気体の製法と性質,発生原理,銅に濃硝酸を加えたときに発生する気体は？,NO2（赤褐色）,NO（無色）,H2（無色）,SO2（刺激臭）,濃硝酸は酸化力が強く自身が還元されてNO2になる。,希硝酸の場合はNO（無色）が発生する。'></textarea>
+        <div class="btn-row">
+          <button class="primary-btn" style="padding:10px; font-size:0.9rem;" onclick="importCSVText()">CSVを追加登録する</button>
+          <button class="sec-btn" onclick="copyCSVPromptTemplate()">AI用CSV作成プロンプトをコピー</button>
+        </div>
+        <p id="csv-status-msg" style="color:var(--accent-emerald); margin-top:8px; font-weight:700;"></p>
+      </div>
+
+      <div class="data-section">
+        <h3>2. 学習履歴・追加問題のバックアップ（JSON）</h3>
+        <p>コード修正時や機種変更時の保険として、全データをファイル保存できます。現在登録済みの追加問題：<strong id="custom-q-count">0</strong>問</p>
+        <div class="btn-row">
+          <button class="sec-btn" onclick="exportBackupJSON()">💾 バックアップ保存 (JSON)</button>
+          <label class="sec-btn" style="display:inline-block;">
+            📂 バックアップ復元
+            <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * ============================================================
+ * 1. ストレージ・バージョン管理（データ引き継ぎ保証）
+ * ※今後アップデートしてもこのキー名は変更しないこと
+ * ============================================================
+ */
+const STORAGE_KEYS = {
+  PROGRESS: 'chem_app_progress_v1',   // { [qId]: { status: 0|1|2|3, pinned: bool, updated: number } }
+  CUSTOM_Q: 'chem_app_custom_q_v1',   // Array<Question>
+  SETTINGS: 'chem_app_settings_v1'    // { mode: 'card'|'quiz', field: 'all'|... }
+};
+
+/**
+ * ============================================================
+ * 2. ロードマップ（学習の積み上げ順序）定義
+ * ============================================================
+ */
+const ROADMAP_UNITS = [
+  // 理論化学
+  { field: 'theory', step: 1, unit: 'Step 1 物質量と化学反応式', desc: 'mol計算・係数比・濃度の換算などすべての土台' },
+  { field: 'theory', step: 2, unit: 'Step 2 酸・塩基と酸化還元', desc: '電離度・pH近似・電子e^-の授受と半反応式' },
+  { field: 'theory', step: 3, unit: 'Step 3 電池・電気分解と平衡', desc: 'ダニエル電池の電子移動・ルシャトリエの原理' },
+  // 無機化学
+  { field: 'inorganic', step: 1, unit: 'Step 1 気体の製法と性質', desc: '弱酸遊離・酸化還元・発生装置と捕集法の原理' },
+  { field: 'inorganic', step: 2, unit: 'Step 2 非金属・典型金属の反応', desc: '両性金属(Al,Zn)・不動態・沈殿の色と溶解' },
+  { field: 'inorganic', step: 3, unit: 'Step 3 金属イオンの系統分離', desc: '試薬を加える順序と沈殿分離の全体フロー' },
+  // 有機化学
+  { field: 'organic', step: 1, unit: 'Step 1 脂肪族と官能基の基本', desc: 'アルコール酸化・ヨードホルム反応・エステル化' },
+  { field: 'organic', step: 2, unit: 'Step 2 芳香族化合物の反応系統', desc: 'ベンゼン・フェノール・アニリンの変換ルート' },
+  { field: 'organic', step: 3, unit: 'Step 3 構造決定の条件反射', desc: '実験結果（銀鏡・呈色・NaHCO3）からの逆引き' }
+];
+
+/**
+ * ============================================================
+ * 3. SVG図解ライブラリ（軽量呼び出し方式）
+ * ============================================================
+ */
+const DIAGRAMS = {
+  daniell_cell: {
+    place: 'answer',
+    caption: 'ダニエル電池の電子とイオンの移動模式図',
+    svg: `<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="35" width="320" height="105" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+      <line x1="180" y1="35" x2="180" y2="140" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="180" y="152" fill="#94a3b8" font-size="10" text-anchor="middle">素焼き板（SO4^2-が右→左へ移動）</text>
+      <!-- 負極 Zn -->
+      <rect x="55" y="25" width="22" height="90" rx="3" fill="#38bdf8"/>
+      <text x="66" y="20" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">負極 Zn</text>
+      <text x="95" y="88" fill="#e2e8f0" font-size="11">Zn → Zn²⁺ + 2e⁻</text>
+      <!-- 正極 Cu -->
+      <rect x="283" y="25" width="22" height="90" rx="3" fill="#fb923c"/>
+      <text x="294" y="20" fill="#fb923c" font-size="11" font-weight="bold" text-anchor="middle">正極 Cu</text>
+      <text x="200" y="88" fill="#e2e8f0" font-size="11">Cu²⁺ + 2e⁻ → Cu</text>
+      <!-- 導線と電子 -->
+      <polyline points="66,25 66,8 294,8 294,25" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <text x="180" y="21" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">e⁻ の流れ（Zn → Cu）</text>
+    </svg>`
+  },
+  system_separation: {
+    place: 'question',
+    caption: '混合水溶液（Ag⁺, Cu²⁺, Fe³⁺, Zn²⁺）の分離フロー',
+    svg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="130" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="75" y="30" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">Ag⁺, Cu²⁺, Fe³⁺, Zn²⁺</text>
+      <line x1="140" y1="26" x2="210" y2="26" stroke="#94a3b8" stroke-width="1.5"/>
+      <polygon points="210,26 203,22 203,30" fill="#94a3b8"/>
+      <text x="175" y="20" fill="#fbbf24" font-size="10" text-anchor="middle">+ 希HCl</text>
+      <rect x="215" y="10" width="135" height="32" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+      <text x="282" y="30" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">沈殿①：AgCl (白)</text>
+      <line x1="75" y1="42" x2="75" y2="75" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="115" y="63" fill="#fbbf24" font-size="10">ろ液 + H₂S(酸性)</text>
+      <rect x="10" y="75" width="130" height="32" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+      <text x="75" y="95" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">沈殿②：CuS (黒)</text>
+      <line x1="140" y1="91" x2="210" y2="91" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="175" y="84" fill="#fbbf24" font-size="10" text-anchor="middle">+ 過剰NH₃</text>
+      <rect x="215" y="75" width="135" height="32" rx="6" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+      <text x="282" y="95" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">沈殿③：[ ？ ]</text>
+      <text x="282" y="128" fill="#94a3b8" font-size="10" text-anchor="middle">※Zn²⁺は錯イオンになり溶解</text>
+    </svg>`
+  },
+  phenol_br2: {
+    place: 'answer',
+    caption: 'フェノールと臭素水の置換反応（2,4,6位がすべて置換）',
+    svg: `<svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg">
+      <!-- 左：フェノール -->
+      <polygon points="65,35 90,50 90,80 65,95 40,80 40,50" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <circle cx="65" cy="65" r="14" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+      <line x1="65" y1="35" x2="65" y2="18" stroke="#38bdf8" stroke-width="2"/>
+      <text x="65" y="14" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">OH</text>
+      <text x="145" y="69" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">+ 3Br₂ →</text>
+      <!-- 右：2,4,6-トリブロモフェノール -->
+      <polygon points="245,35 270,50 270,80 245,95 220,80 220,50" fill="none" stroke="#34d399" stroke-width="2"/>
+      <circle cx="245" cy="65" r="14" fill="none" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="245" y1="35" x2="245" y2="18" stroke="#34d399" stroke-width="2"/>
+      <text x="245" y="14" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">OH</text>
+      <!-- Br x 3 -->
+      <line x1="270" y1="50" x2="286" y2="42" stroke="#34d399" stroke-width="2"/>
+      <text x="298" y="44" fill="#fb7185" font-size="11" font-weight="bold">Br</text>
+      <line x1="220" y1="50" x2="204" y2="42" stroke="#34d399" stroke-width="2"/>
+      <text x="186" y="44" fill="#fb7185" font-size="11" font-weight="bold">Br</text>
+      <line x1="245" y1="95" x2="245" y2="112" stroke="#34d399" stroke-width="2"/>
+      <text x="245" y="124" fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">Br</text>
+    </svg>`
+  },
+  aromatic_flow: {
+    place: 'question',
+    caption: 'アニリンからのジアゾ化・カップリング反応系統図',
+    svg: `<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="20" width="82" height="34" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="49" y="41" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">アニリン</text>
+      <line x1="90" y1="37" x2="142" y2="37" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="116" y="29" fill="#fbbf24" font-size="9" text-anchor="middle">NaNO₂+HCl</text>
+      <text x="116" y="50" fill="#38bdf8" font-size="9" text-anchor="middle">0〜5℃冷却</text>
+      <rect x="145" y="15" width="115" height="44" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="202" y="34" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">塩化ベンゼン</text>
+      <text x="202" y="49" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">ジアゾニウム</text>
+      <line x1="260" y1="37" x2="295" y2="37" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="295" y="20" width="58" height="34" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+      <text x="324" y="41" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">[ ？ ]</text>
+      <text x="202" y="85" fill="#94a3b8" font-size="10" text-anchor="middle">※この溶液を温めるとN₂が発生してフェノールになる</text>
+    </svg>`
+  },
+  iodoform_struct: {
+    place: 'answer',
+    caption: 'ヨードホルム反応を示す2つの部分構造（RはHまたは炭化水素基）',
+    svg: `<svg viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="14" width="160" height="86" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="92" y="34" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">① 2級アルコール型</text>
+      <text x="92" y="64" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">CH₃ - CH(OH) - R</text>
+      <text x="92" y="86" fill="#94a3b8" font-size="10" text-anchor="middle">※R=H（エタノール）も陽性</text>
+
+      <rect x="188" y="14" width="160" height="86" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+      <text x="268" y="34" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">② メチルケトン型</text>
+      <text x="268" y="64" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">CH₃ - C(=O) - R</text>
+      <text x="268" y="86" fill="#94a3b8" font-size="10" text-anchor="middle">※R=H（アセトアルデヒド）も陽性</text>
+    </svg>`
+  }
+};
+
+/**
+ * ============================================================
+ * 4. 初期内蔵問題データ（最低限の精選20問・全ステップ網羅）
+ * ============================================================
+ */
+const BUILTIN_QUESTIONS = [
+  // --- 理論化学 Step 1 ---
+  {
+    id: 'th_1_01', field: 'theory', step: 1, unit: 'Step 1 物質量と化学反応式', tag: '気体の体積',
+    q: '標準状態（0℃, 1.013×10^5 Pa）において、気体 1.0 mol が占める体積はおよそ何 L か。',
+    a: '22.4 L',
+    choices: ['11.2 L', '24.8 L', '6.02 L'],
+    principle: 'アボガドロの法則により、気体の種類に関わらず標準状態では 1.0 mol あたり 22.4 L を占める。',
+    note: '問題文が「25℃, 1.0×10^5 Pa」など標準状態以外の場合は 22.4 L を使わず状態方程式 PV = nRT を使うこと。'
+  },
+  {
+    id: 'th_1_02', field: 'theory', step: 1, unit: 'Step 1 物質量と化学反応式', tag: '濃度換算',
+    q: '密度 d [g/cm^3]、質量パーセント濃度 c [%]、溶質のモル質量 M [g/mol] の水溶液のモル濃度 [mol/L] を表す式はどれか。',
+    a: '10cd / M',
+    choices: ['cd / 10M', '100cd / M', 'cd / M'],
+    principle: '水溶液 1 L（1000 cm^3）の質量は 1000d [g]。このうち溶質の質量は 1000d × (c/100) = 10cd [g] なので、M で割るとモル濃度になる。',
+    note: '丸暗記ではなく「1 L（1000 cm^3）あたりで考える」と 10 倍のズレを防げる。'
+  },
+
+  // --- 理論化学 Step 2 ---
+  {
+    id: 'th_2_01', field: 'theory', step: 2, unit: 'Step 2 酸・塩基と酸化還元', tag: '電離平衡の近似',
+    q: '濃度 c [mol/L] の一価の弱酸（電離定数 Ka）において、電離度 α が 1 に比べて十分小さい（α ≪ 1）とき、水素イオン濃度 [H^+] の近似式はどれか。',
+    a: '√(cKa)',
+    choices: ['cKa', '√(Ka / c)', 'c / Ka'],
+    principle: 'Ka = cα^2 / (1 - α) において 1 - α ≒ 1 と近似すると α = √(Ka / c)。よって [H^+] = cα = √(cKa) となる。',
+    note: '近似が使える目安は α ≦ 0.05。非常に希薄な弱酸では水の電離（1.0×10^-7 mol/L）も無視できなくなる。'
+  },
+  {
+    id: 'th_2_02', field: 'theory', step: 2, unit: 'Step 2 酸・塩基と酸化還元', tag: '酸化剤・還元剤',
+    q: '過マンガン酸カリウム KMnO4 を硫酸酸性水溶液中で酸化剤として働かせたとき、MnO4^- は何に変化するか。',
+    a: 'Mn^2+（無色〜淡桃色）',
+    choices: ['MnO2（黒褐色沈殿）', 'MnO4^2-（緑色）', 'Mn（単体）'],
+    principle: '半反応式：MnO4^- + 8H^+ + 5e^- -> Mn^2+ + 4H2O。酸化数が +7 から +2 へ 5 減少する。',
+    note: '中性・塩基性条件では MnO2（黒褐色沈殿、酸化数+4）までしか還元されない点に注意！'
+  },
+
+  // --- 理論化学 Step 3 ---
+  {
+    id: 'th_3_01', field: 'theory', step: 3, unit: 'Step 3 電池・電気分解と平衡', tag: '電池の原理',
+    q: 'ダニエル電池（(-) Zn | ZnSO4aq | CuSO4aq | Cu (+)）が放電するとき、負極で起こる反応と電子の移動方向はどれか。',
+    a: 'Zn -> Zn^2+ + 2e^- （電子は Zn → Cu）',
+    choices: [
+      'Cu -> Cu^2+ + 2e^- （電子は Cu → Zn）',
+      'Zn^2+ + 2e^- -> Zn （電子は Cu → Zn）',
+      'Cu^2+ + 2e^- -> Cu （電子は Zn → Cu）'
+    ],
+    diagram: 'daniell_cell',
+    principle: 'イオン化傾向が Zn > Cu のため、Zn が電子を放出して溶け出し（負極）、導線を通って Cu 極へ電子が流れる。',
+    note: '素焼き板を通って陰イオン（SO4^2-）は負極側へ、陽イオン（Zn^2+）は正極側へ移動し電気的中性を保つ。'
+  },
+  {
+    id: 'th_3_02', field: 'theory', step: 3, unit: 'Step 3 電池・電気分解と平衡', tag: '化学平衡',
+    q: 'N2 + 3H2 <-> 2NH3 （ΔH < 0：発熱反応）の平衡状態において、NH3 の収率を高める条件の組み合わせはどれか。',
+    a: '低温・高圧',
+    choices: ['高温・高圧', '低温・低圧', '高温・低圧'],
+    principle: 'ルシャトリエの原理より、発熱反応なので「低温」にすると発熱方向（右）へ進み、分子数が 4→2 と減る方向なので「高圧」にすると右へ進む。',
+    note: '実際の工業的製法（ハーバー・ボッシュ法）では反応速度を保つため、触媒を用いて約500℃の高温条件で行う。'
+  },
+
+  // --- 無機化学 Step 1 ---
+  {
+    id: 'in_1_01', field: 'inorganic', step: 1, unit: 'Step 1 気体の製法と性質', tag: '弱酸の遊離',
+    q: '硫化鉄(II) FeS に希硫酸を加えると発生する、腐卵臭をもつ有毒な気体は何か。',
+    a: 'H2S（硫化水素）',
+    choices: ['SO2（二酸化硫黄）', 'H2（水素）', 'COS（硫化カルボニル）'],
+    principle: 'FeS + H2SO4 -> FeSO4 + H2S(気体)。強酸（H2SO4）によって弱酸（H2S）が塩から追い出される「弱酸の遊離」反応。',
+    note: '加熱不要で発生する気体なので、キップの装置や二股試験管を用いて発生させる。下方置換で捕集。'
+  },
+  {
+    id: 'in_1_02', field: 'inorganic', step: 1, unit: 'Step 1 気体の製法と性質', tag: '酸化還元による発生',
+    q: '酸化マンガン(IV) MnO2 に濃塩酸を加えて加熱すると発生する、黄緑色の気体は何か。',
+    a: 'Cl2（塩素）',
+    choices: ['HCl（塩化水素）', 'O2（酸素）', 'MnCl2（塩化マンガン）'],
+    principle: 'MnO2 + 4HCl -> MnCl2 + 2H2O + Cl2(気体)。酸化剤 MnO2 が HCl 中の Cl^- を酸化して単体の Cl2 にする。',
+    note: '発生した Cl2 には未反応の HCl と水蒸気が混じるため、まず「水」で HCl を除き、次に「濃硫酸」で乾燥させる順序が頻出！'
+  },
+
+  // --- 無機化学 Step 2 ---
+  {
+    id: 'in_2_01', field: 'inorganic', step: 2, unit: 'Step 2 非金属・典型金属の反応', tag: '両性金属',
+    q: '単体が酸とも強塩基水溶液とも反応して水素 H2 を発生する「両性元素（ああすんなり）」4つはどれか。',
+    a: 'Al, Zn, Sn, Pb',
+    choices: ['Al, Fe, Cu, Zn', 'Zn, Pb, Ag, Mg', 'Al, Cr, Mn, Sn'],
+    principle: 'Al（アルミニウム）、Zn（亜鉛）、Sn（スズ）、Pb（鉛）は両性元素であり、強塩基とも錯イオンを形成して溶ける。',
+    note: 'Fe や Cu は両性元素ではないため、水酸化ナトリウム水溶液とは反応しない。'
+  },
+  {
+    id: 'in_2_02', field: 'inorganic', step: 2, unit: 'Step 2 非金属・典型金属の反応', tag: '沈殿と錯イオン',
+    q: 'Cu^2+ を含む水溶液にアンモニア水を少量加えると青白色沈殿が生じるが、さらに過剰に加えると何色の溶液になるか。',
+    a: '深青色（[Cu(NH3)4]^2+）',
+    choices: ['無色透明（[Cu(NH3)2]^+）', '赤褐色（Cu2O）', '濃緑色（[CuCl4]^2-）'],
+    principle: 'まず Cu(OH)2 の青白色沈殿が生じ、過剰の NH3 が配位してテトラアンミン銅(II)イオン [Cu(NH3)4]^2+ となり溶ける。',
+    note: '過剰の NaOH 水溶液を加えても Cu(OH)2 は溶けない（NH3 だけが錯イオンを作る）。'
+  },
+
+  // --- 無機化学 Step 3 ---
+  {
+    id: 'in_3_01', field: 'inorganic', step: 3, unit: 'Step 3 金属イオンの系統分離', tag: '系統分離フロー',
+    q: '図のように Ag^+, Cu^2+, Fe^3+, Zn^2+ の混合溶液から AgCl, CuS を順に分離したあと、過剰のアンモニア水を加えたときに生じる「沈殿③」は何か。',
+    a: 'Fe(OH)3（赤褐色沈殿）',
+    choices: ['Zn(OH)2（白色沈殿）', 'FeS（黒色沈殿）', 'Cu(OH)2（青白色沈殿）'],
+    diagram: 'system_separation',
+    principle: '酸性条件で H2S を通じるとイオン化傾向の小さい Cu^2+ だけが CuS として沈殿する。その後、H2S を煮沸除去して過剰の NH3 を加えると、Fe^3+ は Fe(OH)3 として沈殿し、Zn^2+ は [Zn(NH3)4]^2+ となってろ液に残る。',
+    note: 'NH3 を加える前に、残存する H2S を煮沸して追い出しておかないと ZnS が沈殿してしまう点に注意！'
+  },
+  {
+    id: 'in_3_02', field: 'inorganic', step: 3, unit: 'Step 3 金属イオンの系統分離', tag: 'イオン検出反応',
+    q: 'Fe^3+ を含む水溶液にヘキサシアノ鉄(II)酸カリウム K4[Fe(CN)6] 水溶液を加えると生じる変化はどれか。',
+    a: '濃青色沈殿が生じる',
+    choices: ['血赤色溶液になる', '白色沈殿が生じる', '変化しない'],
+    principle: 'Fe^3+ と [Fe(CN)6]^4- が反応して濃青色沈殿（ベルリン青）を生じる。',
+    note: 'チオシアン酸カリウム KSCN を加えた場合は沈殿ではなく「血赤色溶液」になる。混同注意！'
+  },
+
+  // --- 有機化学 Step 1 ---
+  {
+    id: 'or_1_01', field: 'organic', step: 1, unit: 'Step 1 脂肪族と官能基の基本', tag: 'アルコールの酸化',
+    q: '第二級アルコール（R-CH(OH)-R\'）を二クロム酸カリウムで酸化すると何が生じるか。',
+    a: 'ケトン（R-CO-R\'）',
+    choices: ['カルボン酸（R-COOH）', 'アルデヒド（R-CHO）', 'エステル（R-COO-R\'）'],
+    principle: '第一級アルコールは「アルデヒド → カルボン酸」と2段階酸化されるが、第二級アルコールは「ケトン」になりそれ以上酸化されない。',
+    note: '第三級アルコールは C-H 結合を持たないため、通常の酸化剤では酸化されない。'
+  },
+  {
+    id: 'or_1_02', field: 'organic', step: 1, unit: 'Step 1 脂肪族と官能基の基本', tag: 'ヨードホルム反応',
+    q: 'ヨウ素と水酸化ナトリウム水溶液を加えて温めると黄色沈殿（CHI3）を生じる「ヨードホルム反応」を示す化合物はどれか。',
+    a: 'エタノール（CH3CH2OH）',
+    choices: ['メタノール（CH3OH）', '1-プロパノール（CH3CH2CH2OH）', 'ギ酸（HCOOH）'],
+    diagram: 'iodoform_struct',
+    principle: 'CH3-CH(OH)-R または CH3-C(=O)-R の構造を持つ物質が反応する。エタノールは R=H の場合に当てはまる唯一の一級アルコール。',
+    note: '酢酸 CH3COOH は CH3-C(=O)-OH だが、OH基が隣接しているためヨードホルム反応は示さない！'
+  },
+
+  // --- 有機化学 Step 2 ---
+  {
+    id: 'or_2_01', field: 'organic', step: 2, unit: 'Step 2 芳香族化合物の反応系統', tag: 'フェノールの反応',
+    q: 'フェノール水溶液に臭素水を加えると、どの位置が置換されて白色沈殿が生じるか。',
+    a: '2,4,6-トリブロモフェノール（オルト・パラ位すべて）',
+    choices: [
+      '3,5-ジブロモフェノール（メタ位）',
+      '4-ブロモフェノール（パラ位のみ）',
+      'ブロモベンゼン'
+    ],
+    diagram: 'phenol_br2',
+    principle: 'ヒドロキシ基（-OH）は強いオルト・パラ配向性を持ち、ベンゼン環を活性化するため触媒なしでも 2, 4, 6 位の 3 か所が一気に臭素化される。',
+    note: '塩化鉄(III) FeCl3 水溶液を加えたときの「青〜紫色呈色」と並ぶフェノールの最重要検出反応。'
+  },
+  {
+    id: 'or_2_02', field: 'organic', step: 2, unit: 'Step 2 芳香族化合物の反応系統', tag: 'ジアゾ化と温度管理',
+    q: '図のようにアニリンを 0〜5℃ に冷却しながら NaNO2 と希塩酸でジアゾ化したあと、さらにフェノールナトリウム水溶液を加えると「[ ？ ]」で何が生じるか。',
+    a: 'p-ヒドロキシアゾベンゼン（赤橙色沈殿）',
+    choices: [
+      'サリチル酸ナトリウム（無色）',
+      'アセトアニリド（白色結晶）',
+      'ニトロベンゼン（淡黄色油状）'
+    ],
+    diagram: 'aromatic_flow',
+    principle: '塩化ベンゼンジアゾニウムとフェノールナトリウムがカップリング反応を起こし、アゾ基（-N=N-）をもつ赤橙色のアゾ染料ができる。',
+    note: 'ジアゾ化で温度を 5℃ 以下に保たないと、塩化ベンゼンジアゾニウムが水と反応してフェノールに分解してしまう。'
+  },
+
+  // --- 有機化学 Step 3 ---
+  {
+    id: 'or_3_01', field: 'organic', step: 3, unit: 'Step 3 構造決定の条件反射', tag: '酸の強さ比較',
+    q: '炭酸水素ナトリウム NaHCO3 水溶液を加えると二酸化炭素 CO2 を発生して溶ける官能基はどれか。',
+    a: 'カルボキシ基（-COOH）',
+    choices: [
+      'フェノール性ヒドロキシ基（Ar-OH）',
+      'アルコール性ヒドロキシ基（R-OH）',
+      'エステル結合（-COO-）'
+    ],
+    principle: '酸の強さは「カルボン酸 ＞ 炭酸 ＞ フェノール ＞ 水 ＞ アルコール」。弱酸の遊離により、炭酸より強いカルボン酸だけが CO2 を追い出せる。',
+    note: 'フェノールは NaOH 水溶液には溶けるが、NaHCO3 水溶液には溶けない。この差が芳香族の分離で必ず問われる！'
+  },
+  {
+    id: 'or_3_02', field: 'organic', step: 3, unit: 'Step 3 構造決定の条件反射', tag: '還元性の検出',
+    q: 'カルボン酸でありながらアルデヒド基（-CHO）の構造もあわせ持ち、銀鏡反応を示す物質は何か。',
+    a: 'ギ酸（HCOOH）',
+    choices: ['酢酸（CH3COOH）', 'シュウ酸（(COOH)2）', '安息香酸（C6H5COOH）'],
+    principle: 'ギ酸 H-COOH は左側から見ると H-CO-（アルデヒド基）の構造を持つため、酸化されて CO2 と H2O になり銀鏡反応やフェーリング反応を示す。',
+    note: '「酸性を示し、かつ銀鏡反応を示す」と問題文にあれば、ほぼ確実にギ酸またはギ酸エステル！'
+  }
+];
+
+/**
+ * ============================================================
+ * 5. アプリ状態管理 & ユーティリティ関数
+ * ============================================================
+ */
+let appState = {
+  mode: 'card',        // 'card' | 'quiz'
+  fieldFilter: 'all',  // 'all' | 'theory' | 'inorganic' | 'organic'
+  progress: {},        // { [id]: { status: 0..3, pinned: bool } }
+  customQuestions: [],
+  session: {
+    queue: [],
+    index: 0,
+    correctCount: 0,
+    mistakes: [],
+    isAnswered: false,
+    selectedChoice: null
+  }
+};
+
+// 全問題リスト取得（内蔵 + カスタム追加分）
+function getAllQuestions() {
+  return [...BUILTIN_QUESTIONS, ...appState.customQuestions];
+}
+
+// 化学式自動フォーマッタ（普通の数値や位置番号を壊さず化学式だけ変換）
+function formatChem(str) {
+  if (!str) return '';
+  // HTMLエスケープ
+  let s = String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  // 矢印の変換（エスケープ後の &lt;-&gt; と -&gt;）
+  s = s.replace(/&lt;-&gt;/g, '⇄');
+  s = s.replace(/-&gt;/g, '→');
+
+  // イオン上付き変換: Fe^3+, SO4^2-, OH^-, H^+, e^-
+  s = s.replace(/([A-Za-z0-9\)\]])\^(\d*[+-])/g, '$1<sup>$2</sup>');
+
+  // 化学式の下付き数字変換: 英字または閉じ括弧の直後の数字のみ（2 mol や 2,4,6- には反応しない）
+  s = s.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>');
+
+  return s;
+}
+
+// データの読み込み・保存
+function loadData() {
+  try {
+    const p = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+    if (p) appState.progress = JSON.parse(p);
+
+    const c = localStorage.getItem(STORAGE_KEYS.CUSTOM_Q);
+    if (c) appState.customQuestions = JSON.parse(c);
+
+    const st = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    if (st) {
+      const parsed = JSON.parse(st);
+      if (parsed.mode) appState.mode = parsed.mode;
+      if (parsed.fieldFilter) appState.fieldFilter = parsed.fieldFilter;
+    }
+  } catch (e) {
+    console.error('Load error:', e);
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(appState.progress));
+  } catch (e) {
+    console.error('Save progress error:', e);
+  }
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+      mode: appState.mode,
+      fieldFilter: appState.fieldFilter
+    }));
+  } catch (e) {}
+}
+
+/**
+ * ============================================================
+ * 6. ホーム画面（ロードマップ描画）
+ * ============================================================
+ */
+function setStudyMode(mode) {
+  appState.mode = mode;
+  saveSettings();
+  document.getElementById('mode-card').classList.toggle('active', mode === 'card');
+  document.getElementById('mode-quiz').classList.toggle('active', mode === 'quiz');
+}
+
+function setFieldFilter(field, btnEl) {
+  appState.fieldFilter = field;
+  saveSettings();
+  document.querySelectorAll('.field-tab').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderHome();
+}
+
+function renderHome() {
+  // モード・タブUI同期
+  document.getElementById('mode-card').classList.toggle('active', appState.mode === 'card');
+  document.getElementById('mode-quiz').classList.toggle('active', appState.mode === 'quiz');
+  document.querySelectorAll('.field-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.field === appState.fieldFilter);
+  });
+
+  const allQ = getAllQuestions();
+
+  // O(N) で単元ごとの集計＆ピン留め数を高速計算（数千問でも一瞬）
+  const unitStats = {};
+  let pinnedTotal = 0;
+  let masteredTotal = 0;
+
+  allQ.forEach(q => {
+    const prog = appState.progress[q.id] || { status: 0, pinned: false };
+    if (prog.pinned) pinnedTotal++;
+    if (prog.status >= 3) masteredTotal++;
+
+    const key = `${q.field}_${q.step}`;
+    if (!unitStats[key]) {
+      unitStats[key] = { total: 0, mastered: 0, weak: 0 };
+    }
+    unitStats[key].total++;
+    if (prog.status >= 3) unitStats[key].mastered++;
+    if (prog.status === 1) unitStats[key].weak++;
+  });
+
+  document.getElementById('pinned-count').textContent = pinnedTotal;
+  const overallRate = allQ.length ? Math.round((masteredTotal / allQ.length) * 100) : 0;
+  document.getElementById('total-mastery').textContent = `全体習得率: ${overallRate}% (${masteredTotal}/${allQ.length})`;
+
+  const container = document.getElementById('roadmap-container');
+  container.innerHTML = '';
+
+  const filteredUnits = ROADMAP_UNITS.filter(u =>
+    appState.fieldFilter === 'all' || u.field === appState.fieldFilter
+  );
+
+  let foundFirstIncomplete = false;
+
+  filteredUnits.forEach(u => {
+    const key = `${u.field}_${u.step}`;
+    const st = unitStats[key] || { total: 0, mastered: 0, weak: 0 };
+    const rate = st.total > 0 ? Math.round((st.mastered / st.total) * 100) : 0;
+
+    // 次に進めるべきおすすめ単元判定
+    let isRec = false;
+    if (!foundFirstIncomplete && st.total > 0 && rate < 100) {
+      isRec = true;
+      foundFirstIncomplete = true;
+    }
+
+    const fieldLabel = u.field === 'theory' ? '理論' : u.field === 'inorganic' ? '無機' : '有機';
+    const badgeClass = `badge-${u.field}`;
+
+    const card = document.createElement('div');
+    card.className = `unit-card ${isRec ? 'recommended' : ''}`;
+    card.onclick = () => startUnitSession(u.field, u.step);
+    card.innerHTML = `
+      <div class="unit-top">
+        <div class="unit-badge-group">
+          <span class="field-badge ${badgeClass}">${fieldLabel}</span>
+          ${isRec ? '<span class="rec-badge">NEXT おすすめ</span>' : ''}
+        </div>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--accent-emerald);">${rate}%</span>
+      </div>
+      <div class="unit-title">${u.unit}</div>
+      <div class="unit-desc">${u.desc}</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width:${rate}%"></div>
+      </div>
+      <div class="unit-stats">
+        <span>問題数: ${st.total}問（習得 ${st.mastered}問）</span>
+        <span>${st.weak > 0 ? `要復習: ${st.weak}問` : 'タップして開始 →'}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/**
+ * ============================================================
+ * 7. 演習セッション構築（連続ループ防止キュー）
+ * ============================================================
+ */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// 優先度（未習0 ＞ 苦手1 ＞ あやふや2 ＞ 習得済3）ごとにシャッフルしてキュー化
+function buildSmartQueue(questions, maxCount = 15) {
+  const buckets = { 0: [], 1: [], 2: [], 3: [] };
+  questions.forEach(q => {
+    const status = (appState.progress[q.id]?.status) ?? 0;
+    buckets[status].push(q);
+  });
+
+  const ordered = [
+    ...shuffleArray(buckets[1]), // まず苦手
+    ...shuffleArray(buckets[0]), // 次に未学習
+    ...shuffleArray(buckets[2]), // あやふや
+    ...shuffleArray(buckets[3])  // 習得済み
+  ];
+
+  return ordered.slice(0, maxCount);
+}
+
+function startUnitSession(field, step) {
+  const allQ = getAllQuestions();
+  const targets = allQ.filter(q => q.field === field && q.step === step);
+  if (targets.length === 0) {
+    alert('この単元にはまだ問題がありません。「＋問題追加」からCSVで追加できます。');
+    return;
+  }
+  launchSession(buildSmartQueue(targets, 20));
+}
+
+function startSpecialSession(type) {
+  const allQ = getAllQuestions();
+  let targets = [];
+  if (type === 'pinned') {
+    targets = allQ.filter(q => appState.progress[q.id]?.pinned);
+    if (targets.length === 0) {
+      alert('ピン留め（☆要復習）された問題はまだありません。');
+      return;
+    }
+  } else if (type === 'weak') {
+    targets = allQ.filter(q => {
+      const s = appState.progress[q.id]?.status ?? 0;
+      return s < 3 && (appState.fieldFilter === 'all' || q.field === appState.fieldFilter);
+    });
+    if (targets.length === 0) {
+      targets = allQ.filter(q => appState.fieldFilter === 'all' || q.field === appState.fieldFilter);
+    }
+  }
+  launchSession(buildSmartQueue(targets, 15));
+}
+
+function retryMistakes() {
+  if (appState.session.mistakes.length === 0) return;
+  launchSession(shuffleArray(appState.session.mistakes));
+}
+
+function launchSession(queue) {
+  appState.session = {
+    queue: queue,
+    index: 0,
+    correctCount: 0,
+    mistakes: [],
+    isAnswered: false,
+    selectedChoice: null
+  };
+  switchScreen('screen-study');
+  renderCurrentQuestion();
+}
+
+/**
+ * ============================================================
+ * 8. 演習画面の描画と操作
+ * ============================================================
+ */
+function renderCurrentQuestion() {
+  const s = appState.session;
+  const q = s.queue[s.index];
+  if (!q) {
+    finishSession();
+    return;
+  }
+
+  s.isAnswered = false;
+  s.selectedChoice = null;
+
+  // スクロール位置をトップへ戻す
+  document.getElementById('study-scroll-area').scrollTop = 0;
+
+  // ヘッダー情報更新
+  document.getElementById('session-progress-text').textContent = `${s.index + 1} / ${s.queue.length}`;
+  const pct = Math.round(((s.index + 1) / s.queue.length) * 100);
+  document.getElementById('study-progress-bar').style.width = `${pct}%`;
+
+  const isPinned = !!(appState.progress[q.id]?.pinned);
+  const pinBtn = document.getElementById('study-pin-btn');
+  pinBtn.classList.toggle('pinned', isPinned);
+  pinBtn.textContent = isPinned ? '★ 要復習中' : '☆ 要復習';
+
+  // メタタグ
+  document.getElementById('study-mode-label').textContent =
+    appState.mode === 'card' ? '🗂️ フラッシュカード' : '📝 4択演習';
+  document.getElementById('study-unit-label').textContent = q.unit;
+  document.getElementById('study-tag-label').textContent = q.tag || '重要';
+
+  // 問題文
+  const qText = (appState.mode === 'card' && q.cardQ) ? q.cardQ : q.q;
+  document.getElementById('question-text').innerHTML = formatChem(qText);
+
+  // 図解リセット＆問題側図解の表示判定
+  const qDiagBox = document.getElementById('question-diagram-box');
+  const aDiagBox = document.getElementById('answer-diagram-box');
+  qDiagBox.style.display = 'none';
+  aDiagBox.style.display = 'none';
+
+  if (q.diagram && DIAGRAMS[q.diagram]) {
+    const diag = DIAGRAMS[q.diagram];
+    if (diag.place === 'question') {
+      document.getElementById('question-diagram-svg').innerHTML = diag.svg;
+      document.getElementById('question-diagram-caption').textContent = diag.caption;
+      qDiagBox.style.display = 'block';
+    }
+  }
+
+  // 解説エリアを隠す
+  document.getElementById('explanation-box').classList.remove('show');
+
+  // 親指エリアの描画
+  const thumb = document.getElementById('thumb-zone');
+  if (appState.mode === 'card') {
+    thumb.innerHTML = `
+      <button class="primary-btn" onclick="revealCardAnswer()">答えを見る（カードをめくる）</button>
+    `;
+  } else {
+    // 4択の選択肢をシャッフル生成
+    const allChoices = shuffleArray([q.a, ...(q.choices || [])]);
+    const labels = ['A', 'B', 'C', 'D'];
+    const grid = document.createElement('div');
+    grid.className = 'choices-grid';
+
+    allChoices.forEach((choiceText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<span class="choice-index">${labels[idx]}</span><span>${formatChem(choiceText)}</span>`;
+      btn.onclick = () => selectQuizChoice(choiceText, btn, grid);
+      grid.appendChild(btn);
+    });
+    thumb.innerHTML = '';
+    thumb.appendChild(grid);
+  }
+}
+
+// カード画面タップでも答えを開けるようにする
+function handleCardTap() {
+  if (appState.mode === 'card' && !appState.session.isAnswered) {
+    revealCardAnswer();
+  }
+}
+
+// フラッシュカード：答え表示
+function revealCardAnswer() {
+  if (appState.session.isAnswered) return;
+  appState.session.isAnswered = true;
+
+  const q = appState.session.queue[appState.session.index];
+  showExplanationPanel(q, `正解：${q.a}`);
+
+  const thumb = document.getElementById('thumb-zone');
+  thumb.innerHTML = `
+    <div class="card-judge-grid">
+      <button class="btn-again" onclick="judgeCard(false)">🔄 まだ（数問後に再出題）</button>
+      <button class="btn-good" onclick="judgeCard(true)">✅ 覚えた（次へ）</button>
+    </div>
+  `;
+}
+
+// フラッシュカード：自己判定
+function judgeCard(isGood) {
+  const s = appState.session;
+  const q = s.queue[s.index];
+
+  recordAnswerResult(q, isGood);
+
+  if (!isGood) {
+    // 「まだ」の場合、3問後ろ（または末尾）に再挿入して定着させる
+    const insertPos = Math.min(s.index + 3, s.queue.length);
+    s.queue.splice(insertPos, 0, q);
+  }
+
+  s.index++;
+  renderCurrentQuestion();
+}
+
+// 4択演習：選択肢タップ
+function selectQuizChoice(selectedText, btnEl, gridEl) {
+  if (appState.session.isAnswered) return;
+  appState.session.isAnswered = true;
+
+  const q = appState.session.queue[appState.session.index];
+  const isCorrect = (selectedText === q.a);
+
+  // 全ボタンを無効化し正誤ハイライト
+  const buttons = gridEl.querySelectorAll('.choice-btn');
+  buttons.forEach(b => {
+    b.disabled = true;
+    const textContent = b.querySelector('span:last-child').innerHTML;
+    if (textContent === formatChem(q.a)) {
+      b.classList.add('correct');
+    } else if (b === btnEl && !isCorrect) {
+      b.classList.add('wrong');
+    }
+  });
+
+  recordAnswerResult(q, isCorrect);
+
+  const prefix = isCorrect ? '⭕ 正解！' : '❌ 不正解… 正解：';
+  showExplanationPanel(q, isCorrect ? `⭕ 正解：${q.a}` : `❌ 正解：${q.a}`);
+
+  const thumb = document.getElementById('thumb-zone');
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'primary-btn';
+  nextBtn.style.marginTop = '10px';
+  nextBtn.textContent = (appState.session.index + 1 < appState.session.queue.length) ? '次の問題へ →' : '結果を見る';
+  nextBtn.onclick = () => {
+    appState.session.index++;
+    renderCurrentQuestion();
+  };
+  thumb.appendChild(nextBtn);
+}
+
+// 解説パネル展開
+function showExplanationPanel(q, headlineText) {
+  document.getElementById('answer-headline').innerHTML = formatChem(headlineText);
+
+  // 解説側図解がある場合
+  if (q.diagram && DIAGRAMS[q.diagram] && DIAGRAMS[q.diagram].place === 'answer') {
+    const diag = DIAGRAMS[q.diagram];
+    document.getElementById('answer-diagram-svg').innerHTML = diag.svg;
+    document.getElementById('answer-diagram-caption').textContent = diag.caption;
+    document.getElementById('answer-diagram-box').style.display = 'block';
+  }
+
+  const pBlock = document.getElementById('exp-principle-block');
+  if (q.principle) {
+    document.getElementById('exp-principle-text').innerHTML = formatChem(q.principle);
+    pBlock.style.display = 'block';
+  } else {
+    pBlock.style.display = 'none';
+  }
+
+  const nBlock = document.getElementById('exp-note-block');
+  if (q.note) {
+    document.getElementById('exp-note-text').innerHTML = formatChem(q.note);
+    nBlock.style.display = 'block';
+  } else {
+    nBlock.style.display = 'none';
+  }
+
+  const box = document.getElementById('explanation-box');
+  box.classList.add('show');
+  setTimeout(() => {
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 50);
+}
+
+// 学習履歴の軽量記録（1問ごとに高速保存）
+function recordAnswerResult(q, isCorrect) {
+  const s = appState.session;
+  const prev = appState.progress[q.id] || { status: 0, pinned: false };
+
+  let nextStatus = prev.status;
+  if (isCorrect) {
+    s.correctCount++;
+    nextStatus = prev.status === 0 ? 3 : Math.min(3, prev.status + 1);
+  } else {
+    nextStatus = 1; // 苦手フラグ
+    if (!s.mistakes.some(m => m.id === q.id)) {
+      s.mistakes.push(q);
+    }
+  }
+
+  appState.progress[q.id] = {
+    status: nextStatus,
+    pinned: prev.pinned,
+    updated: Date.now()
+  };
+  saveProgress();
+}
+
+function toggleCurrentPin() {
+  const q = appState.session.queue[appState.session.index];
+  if (!q) return;
+  const prev = appState.progress[q.id] || { status: 0, pinned: false };
+  const nextPin = !prev.pinned;
+  appState.progress[q.id] = {
+    status: prev.status,
+    pinned: nextPin,
+    updated: Date.now()
+  };
+  saveProgress();
+
+  const pinBtn = document.getElementById('study-pin-btn');
+  pinBtn.classList.toggle('pinned', nextPin);
+  pinBtn.textContent = nextPin ? '★ 要復習中' : '☆ 要復習';
+}
+
+function quitSession() {
+  goHome();
+}
+
+/**
+ * ============================================================
+ * 9. リザルト画面 & 画面遷移
+ * ============================================================
+ */
+function finishSession() {
+  const s = appState.session;
+  const total = s.queue.length;
+  const rate = total > 0 ? Math.round((s.correctCount / total) * 100) : 0;
+
+  document.getElementById('result-rate').textContent = `${rate}%`;
+  document.getElementById('result-detail').textContent = `${s.correctCount} / ${total} 習得`;
+
+  const retryBtn = document.getElementById('retry-mistakes-btn');
+  const listEl = document.getElementById('mistake-list');
+  listEl.innerHTML = '';
+
+  if (s.mistakes.length > 0) {
+    retryBtn.style.display = 'inline-block';
+    const title = document.createElement('div');
+    title.style.fontWeight = '700';
+    title.style.fontSize = '0.9rem';
+    title.textContent = `今回間違えた・要復習の問題（${s.mistakes.length}問）`;
+    listEl.appendChild(title);
+
+    s.mistakes.forEach(m => {
+      const item = document.createElement('div');
+      item.className = 'mistake-item';
+      item.innerHTML = `
+        <div style="color:var(--text-muted); font-size:0.75rem;">${m.unit}</div>
+        <div style="font-weight:600; margin:4px 0;">${formatChem(m.q)}</div>
+        <div style="color:var(--accent-emerald); font-weight:700;">正解：${formatChem(m.a)}</div>
+      `;
+      listEl.appendChild(item);
+    });
+  } else {
+    retryBtn.style.display = 'none';
+  }
+
+  switchScreen('screen-result');
+}
+
+function switchScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  renderHome();
+  switchScreen('screen-home');
+}
+
+function openDataScreen() {
+  document.getElementById('custom-q-count').textContent = appState.customQuestions.length;
+  document.getElementById('csv-status-msg').textContent = '';
+  switchScreen('screen-data');
+}
+
+/**
+ * ============================================================
+ * 10. CSVインポート & JSONバックアップ機能
+ * ============================================================
+ */
+function parseCSVLine(line) {
+  const result = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      result.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  result.push(cur.trim());
+  return result;
+}
+
+function importCSVText() {
+  const raw = document.getElementById('csv-paste-area').value.trim();
+  if (!raw) return;
+
+  const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+  let added = 0;
+
+  lines.forEach((line, idx) => {
+    const cols = parseCSVLine(line);
+    // ヘッダー行スキップ判定
+    if (cols[0] === '分野' || cols[0] === 'field') return;
+    if (cols.length < 6) return;
+
+    const field = ['theory', 'inorganic', 'organic'].includes(cols[0]) ? cols[0] : 'theory';
+    const step = parseInt(cols[1], 10) || 1;
+    const unit = cols[2] || `Step ${step} 追加単元`;
+    const tag = cols[3] || '追加問題';
+    const q = cols[4];
+    const a = cols[5];
+    const choices = [cols[6] || '選択肢B', cols[7] || '選択肢C', cols[8] || '選択肢D'];
+    const principle = cols[9] || '';
+    const note = cols[10] || '';
+
+    appState.customQuestions.push({
+      id: `custom_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+      field, step, unit, tag, q, a, choices, principle, note
+    });
+    added++;
+  });
+
+  if (added > 0) {
+    localStorage.setItem(STORAGE_KEYS.CUSTOM_Q, JSON.stringify(appState.customQuestions));
+    document.getElementById('csv-paste-area').value = '';
+    document.getElementById('custom-q-count').textContent = appState.customQuestions.length;
+    document.getElementById('csv-status-msg').textContent = `✅ ${added}問を追加しました！ロードマップに反映されています。`;
+  } else {
+    document.getElementById('csv-status-msg').textContent = '⚠️ 読み込める行がありませんでした（カンマ区切りを確認してください）。';
+  }
+}
+
+function copyCSVPromptTemplate() {
+  const promptText = `大学受験化学の問題を以下のCSV形式で15問作成してください。ヘッダー行は不要で、コードブロック内にCSVのみ出力してください。
+列順: field,step,unit,tag,q,a,dummy1,dummy2,dummy3,principle,note
+- field: theory / inorganic / organic のいずれか
+- step: 1〜3の数字
+- unit: 以下のいずれかに完全一致させる
+  Step 1 物質量と化学反応式 / Step 2 酸・塩基と酸化還元 / Step 3 電池・電気分解と平衡 / Step 1 気体の製法と性質 / Step 2 非金属・典型金属の反応 / Step 3 金属イオンの系統分離 / Step 1 脂肪族と官能基の基本 / Step 2 芳香族化合物の反応系統 / Step 3 構造決定の条件反射
+- 化学式は H2SO4 や Fe^3+ のように書いてOKです。文章内にカンマを含む場合はセル全体を "" で囲んでください。`;
+
+  navigator.clipboard.writeText(promptText).then(() => {
+    document.getElementById('csv-status-msg').textContent = '📋 AI用CSV作成プロンプトをクリップボードにコピーしました！';
+  });
+}
+
+function exportBackupJSON() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    progress: appState.progress,
+    customQuestions: appState.customQuestions
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `chem_master_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackupJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.progress) {
+        appState.progress = { ...appState.progress, ...data.progress };
+        saveProgress();
+      }
+      if (Array.isArray(data.customQuestions)) {
+        appState.customQuestions = data.customQuestions;
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_Q, JSON.stringify(appState.customQuestions));
+      }
+      alert('バックアップの復元が完了しました！');
+      goHome();
+    } catch (err) {
+      alert('ファイルの読み込みに失敗しました。正しいJSONファイルか確認してください。');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// 初期化実行
+loadData();
+renderHome();
+</script>
+</body>
+</html>
